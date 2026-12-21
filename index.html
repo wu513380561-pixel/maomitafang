@@ -239,6 +239,28 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 .cat-card .skill-line{margin-top:7px;text-align:left}
 .cat-card .pass{text-align:left}
 .modal .btns.sticky{position:sticky;bottom:-20px;background:var(--paper);padding:12px 0 2px;margin-top:14px}
+/* 主英雄取名：名字不限字数，长名在卡片/图鉴里换行、顶栏小名牌省略 */
+.hero-card h3,.cat-card h3{overflow-wrap:anywhere}
+.hero-meta .nm{display:flex;align-items:baseline;gap:3px}
+.hero-meta .nm .hn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hero-meta .nm .lv{flex:none;margin-left:0}
+#heroNameBar{display:flex;align-items:center;gap:11px;margin-top:11px;background:#e3f0fc;border:2.5px solid var(--line);border-radius:16px;padding:9px 10px 9px 14px;font-size:13px;font-weight:700;color:var(--ink2)}
+#heroNameBar[hidden]{display:none}
+#heroNameBar span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.55}
+#heroNameBar b{color:#2b5d94}
+#heroNameBar .big-btn{flex:none;min-height:40px;padding:6px 16px;font-size:14px}
+.name-hero{display:flex;gap:13px;align-items:center}
+.name-hero canvas{width:102px;height:102px;flex:none;background:linear-gradient(180deg,#eaf4ff,#cfe4f8);border:2.5px solid var(--line);border-radius:20px}
+.name-hero h2{margin:0 0 4px}
+#heroNameInput{width:100%;box-sizing:border-box;min-height:56px;margin-top:15px;border:3px solid var(--line);border-radius:15px;padding:9px 15px;font:inherit;font-weight:900;font-size:20px;background:#fff;color:var(--ink)}
+#heroNameInput:focus{outline:3px solid #7db8ea;outline-offset:1px}
+.name-preview{margin:9px 2px 0;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.6;overflow-wrap:anywhere;min-height:21px}
+.name-preview b{color:#2b5d94}
+.settings-name{display:flex;align-items:center;gap:11px;margin-top:15px;background:#e3f0fc;border:2.5px solid var(--line);border-radius:16px;padding:9px 10px 9px 14px;font-size:13px;font-weight:700;color:var(--ink2)}
+.settings-name span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.55}
+.settings-name b{color:#2b5d94}
+.settings-name .big-btn{flex:none;min-height:40px;padding:6px 16px;font-size:14px}
+@media (max-width:460px){.name-hero canvas{width:82px;height:82px}}
 
 /* modals */
 .veil{position:fixed;inset:0;background:rgba(24,16,44,.68);z-index:40;display:grid;place-items:center;padding:16px;overflow:auto}
@@ -644,6 +666,7 @@ textarea{width:100%;min-height:74px;border:2.5px solid var(--line);border-radius
     <h2 id="heroPickTitle">选一位英雄出战</h2>
     <p class="sub">英雄免费上场，自动攻击、能随时移动站位，打怪攒经验升到 5 级，大招随等级变强。</p>
     <div class="hero-pick" id="heroPick"></div>
+    <div id="heroNameBar" hidden></div>
     <h3 style="margin:16px 0 0;font-size:19px">这一局的天气</h3>
     <div class="weather-pick" id="weatherPick" role="group" aria-label="选择天气"></div>
     <div id="weatherDesc"></div>
@@ -680,7 +703,7 @@ textarea{width:100%;min-height:74px;border:2.5px solid var(--line);border-radius
     </ul>
     <h3>英雄</h3>
     <ul>
-      <li>开局四选一：<b>雪乃</b>全屏冰封回血，<b>布丁</b>金币雨，<b>芝麻</b>影分身，<b>奶盖</b>治疗护盾加速全塔。</li>
+      <li>开局四选一：<b id="helpHeroName">主英雄</b>（名字你自己取，不限字数，随时能改）全屏冰封回血，<b>布丁</b>金币雨，<b>芝麻</b>影分身，<b>奶盖</b>治疗护盾加速全塔。</li>
       <li>点英雄或「移动」按钮，再点草地<b>换站位</b>；英雄打怪攒经验，最高 5 级，大招按钮亮了就能放。</li>
       <li>护盾会先替咖啡馆挡漏怪，顶栏红心旁边的蓝数字就是剩余护盾。</li>
     </ul>
@@ -837,6 +860,10 @@ textarea{width:100%;min-height:74px;border:2.5px solid var(--line);border-radius
       <span class="pct" id="volPct"></span>
     </div>
     <p id="volNote"></p>
+    <div class="settings-name">
+      <span>主英雄名字：<b id="settingsHeroName">还没取（暂时叫主英雄）</b></span>
+      <button class="big-btn teal" id="settingsRename">取名 / 改名</button>
+    </div>
     <div class="btns">
       <button class="big-btn gold" id="soundTest">试听一声</button>
       <button class="big-btn go" data-close="soundVeil">好了</button>
@@ -861,6 +888,25 @@ textarea{width:100%;min-height:74px;border:2.5px solid var(--line);border-radius
     <p class="sub" id="resultSub"></p>
     <div class="result-grid" id="resultGrid"></div>
     <div class="btns" id="resultBtns"></div>
+  </div>
+</div>
+
+<div class="veil" id="nameVeil" hidden>
+  <div class="modal" role="dialog" aria-label="给主英雄取名">
+    <div class="name-hero">
+      <canvas id="nameHeroCv" width="208" height="208"></canvas>
+      <div>
+        <h2 id="nameTitle">给主英雄取个名字</h2>
+        <p class="sub" style="margin:0">冰原之主，绝对零度一开全屏冰封。叫什么你说了算——不限字数、不限字符，以后随时能改。</p>
+      </div>
+    </div>
+    <input type="text" id="heroNameInput" placeholder="想叫它什么？" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="主英雄名字">
+    <p class="name-preview" id="namePreview"></p>
+    <div class="btns">
+      <button class="big-btn gold" id="nameRandom">随机来一个</button>
+      <button class="big-btn go" id="nameOk" style="flex:2">就叫这个</button>
+      <button class="big-btn plain" id="nameCancel">先等等</button>
+    </div>
   </div>
 </div>
 
@@ -1076,11 +1122,11 @@ function fusionPartners(type){
 }
 
 var HEROES={
- yukino:{name:"雪乃", title:"冰原公主", color:"#3d7fc4", dmg:17, rate:1.5, range:2.9,
+ yukino:{name:"主英雄", title:"冰原之主", color:"#3d7fc4", dmg:17, rate:1.5, range:2.9,
    skill:"绝对零度", cd:45, skillDesc:"全屏冰封 3 秒并造成大额冰伤，同时回复 2 点生命。",
    passive:"被动 · 普攻冰棱附带减速",
    quote:"「别靠近咖啡馆。会冻伤的。」",
-   lines:{intro:"雪乃，参上。",skill:"绝对零度。",level:"又冷了一点呢。",wave:"来了。站好别动。",hurt:"……大意了。"}},
+   lines:{intro:"主英雄，参上。",skill:"绝对零度。",level:"又冷了一点呢。",wave:"来了。站好别动。",hurt:"……大意了。"}},
  pudding:{name:"布丁", title:"招财店长", color:"#e08e00", dmg:13, rate:1.8, range:2.5,
    skill:"金币雨", cd:60, skillDesc:"天上掉金币，立刻到账，金额随波次和等级成长。",
    passive:"被动 · 亲手击杀多掉 60% 金币",
@@ -1100,6 +1146,7 @@ var HEROES={
 var HERO_KEYS=["yukino","pudding","zhima","naigai"];
 var HERO_XP=[0,28,70,130,210]; /* cumulative kills-ish xp per level */
 var chosenHero="yukino", pendingLevel=null, pendingMode="normal";
+var heroName=""; /* 主英雄名字：玩家自己取，不限字数/字符；空字符串 = 还没取，显示「主英雄」 */
 var LV_DMG=[1,1.7,2.9], LV_RANGE=[0,0.18,0.38], LV_RATE=[1,1.12,1.28];
 
 /* 敌人：属性 / 技能（主动）/ 被动 / 克制，图鉴和战斗共用这一份数据 */
@@ -4577,7 +4624,7 @@ function renderMenu(){
     drawCat(c,104,110,172,k,1,1.4,0);
     d.appendChild(cv);
     var rest=document.createElement("div");
-    rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+b.title+"</span>"+
+    rest.innerHTML="<h3>"+escapeHtml(b.name)+'</h3><span class="role" style="background:'+b.color+'">'+b.title+"</span>"+
       '<p>'+b.quote+'</p><div class="skill-line"><b style="background:'+b.color+'">'+b.skill+"</b> "+b.skillDesc+"</div>"+
       '<div class="pass">'+b.passive+"</div>";
     d.appendChild(rest); hcx.appendChild(d);
@@ -4705,6 +4752,108 @@ function selectPlacing(k){
   refreshUI(); renderSheet(); refreshHeroBar();
 }
 
+/* ---------- 主英雄取名：玩家自己取，不限字数/字符，随时可改 ---------- */
+function mainHeroName(){ return heroName||"主英雄"; }
+function syncHeroName(){
+  HEROES.yukino.name=mainHeroName();
+  HEROES.yukino.lines.intro=mainHeroName()+"，参上。";
+  var hn=$("helpHeroName"); if(hn) hn.textContent=mainHeroName();
+  var sn=$("settingsHeroName"); if(sn) sn.textContent=heroName||"还没取（暂时叫主英雄）";
+}
+function setHeroName(v){ heroName=typeof v==="string"?v:""; syncHeroName(); }
+function refreshHeroNameUI(){
+  syncHeroName();
+  var card=document.querySelector('#heroPick [data-hero="yukino"] .hero-nm');
+  if(card) card.textContent=mainHeroName();
+  if(chosenHero==="yukino"&&!$("heroVeil").hidden)
+    $("heroGoBtn").textContent="带"+mainHeroName()+"开战！";
+  renderHeroNameBar();
+  if(G&&G.hero&&G.hero.key==="yukino"&&!$("game").hidden){
+    buildHeroBar(); if(G.selectedHero) renderSheet();
+  }
+  if(!$("menu").hidden) renderMenu();
+}
+function renderHeroNameBar(){
+  var bar=$("heroNameBar"); if(!bar) return;
+  if(chosenHero!=="yukino"){ bar.hidden=true; bar.innerHTML=""; return; }
+  bar.hidden=false; bar.innerHTML="";
+  var t=document.createElement("span");
+  if(heroName){ t.innerHTML="主英雄叫 <b></b>，不满意随时改。"; t.querySelector("b").textContent=heroName; }
+  else t.textContent="主英雄还没名字，开战前你来取——不限字数、不限字符。";
+  var b=document.createElement("button"); b.className="big-btn teal";
+  b.textContent=heroName?"改名":"取个名字";
+  b.addEventListener("click",function(){ audio(); openNameModal(!heroName,null); });
+  bar.appendChild(t); bar.appendChild(b);
+}
+var RANDOM_HERO_NAMES=["霜降","小寒","大寒","冰糖","白露","凛冬","雪团","冰棍","寒酥","冻冻",
+  "霜霜","北北","极光","冰河","雪糕","冷萃","冰美式","薄荷","霜月","冰魄","雪豹","白虎",
+  "冬冬","冰冰","凉凉","雪球","冰川","寒潮","冷锋","霜花","冰晶","雪原","凛","寒","霜",
+  "冰原猫王","咖啡馆大当家","鼠鼠克星","冰箱守护者","冷酷无情小猫咪","空调本调","绝对零度本度",
+  "一杯去冰美式","冬天里的一把冰","小鱼干守护者","北极圈在逃猫咪"];
+var NAME_A=["霜","冰","雪","寒","凛","冷","冻","北","极","冬","凉","白","银","月","星"];
+var NAME_B=["团","球","糖","糕","棍","河","月","魄","花","晶","爪","尾","耳","须","饼","酥","露","锋","川","原"];
+var NAME_C=["","","","猫王","大人","队长","将军","店长","陛下","小朋友","本猫"];
+function randomHeroName(){
+  var cur=$("heroNameInput").value, n="";
+  for(var i=0;i<12;i++){
+    n=Math.random()<0.55
+      ? RANDOM_HERO_NAMES[Math.floor(Math.random()*RANDOM_HERO_NAMES.length)]
+      : NAME_A[Math.floor(Math.random()*NAME_A.length)]+NAME_B[Math.floor(Math.random()*NAME_B.length)]+
+        NAME_C[Math.floor(Math.random()*NAME_C.length)];
+    if(n!==cur) break;
+  }
+  return n;
+}
+var nameOnDone=null, namePausedRun=null;
+function namePreview(){
+  var v=$("heroNameInput").value, show=v.trim()?v:"主英雄";
+  var el=$("namePreview"); el.innerHTML="";
+  el.appendChild(document.createTextNode(v.trim()?"上场台词：「":"空着就先叫「主英雄」。上场台词：「"));
+  var b=document.createElement("b"); b.textContent=show; el.appendChild(b);
+  el.appendChild(document.createTextNode("，参上。」"));
+}
+function openNameModal(first,onDone){
+  nameOnDone=onDone||null;
+  /* 战斗中改名先暂停，关掉再恢复（本来就暂停的不动它） */
+  namePausedRun=(G&&!$("game").hidden&&!G.paused&&!G.over)?G:null;
+  if(namePausedRun) G.paused=true;
+  var cv=$("nameHeroCv"), c=cv.getContext("2d");
+  c.clearRect(0,0,cv.width,cv.height); drawCat(c,104,112,176,"yukino",1,1.4,0);
+  $("nameTitle").textContent=first?"给主英雄取个名字":"给主英雄改个名字";
+  $("nameOk").textContent=onDone?"就叫这个，开战！":"就叫这个";
+  $("heroNameInput").value=heroName;
+  namePreview();
+  $("nameVeil").hidden=false;
+  setTimeout(function(){ var i=$("heroNameInput"); i.focus(); i.select(); },60);
+}
+function closeNameModal(){
+  $("nameVeil").hidden=true; nameOnDone=null;
+  if(namePausedRun&&G===namePausedRun&&!G.over) G.paused=false;
+  namePausedRun=null;
+}
+$("heroNameInput").addEventListener("input",namePreview);
+$("heroNameInput").addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"){ ev.preventDefault(); $("nameOk").click(); }
+  else if(ev.key==="Escape"){ ev.preventDefault(); closeNameModal(); }
+});
+$("nameRandom").addEventListener("click",function(){
+  audio(); $("heroNameInput").value=randomHeroName(); namePreview(); SND.click();
+  $("heroNameInput").focus();
+});
+$("nameCancel").addEventListener("click",closeNameModal);
+$("nameVeil").addEventListener("click",function(ev){ if(ev.target===$("nameVeil")) closeNameModal(); });
+$("nameOk").addEventListener("click",function(){
+  var v=$("heroNameInput").value, done=nameOnDone;
+  setHeroName(v.trim()?v:"主英雄"); /* 原样保存，不裁字数、不滤字符；全空才给默认名 */
+  closeNameModal();
+  saveNow(true);            /* 自动存档 + 云同步都带上名字 */
+  refreshHeroNameUI();
+  SND.meow();
+  if(done) done();
+});
+$("settingsRename").addEventListener("click",function(){ audio(); openNameModal(!heroName,null); });
+syncHeroName();
+
 /* ---------- hero pick ---------- */
 function openHeroPick(idx,mode){
   pendingLevel=idx; pendingMode=mode||"normal";
@@ -4714,12 +4863,12 @@ function openHeroPick(idx,mode){
   var box=$("heroPick"); box.innerHTML="";
   HERO_KEYS.forEach(function(k){
     var b=HEROES[k], btn=document.createElement("button");
-    btn.className="hero-card"+(chosenHero===k?" sel":"");
+    btn.className="hero-card"+(chosenHero===k?" sel":""); btn.dataset.hero=k;
     btn.setAttribute("aria-label",b.name+"，"+b.title+"，技能"+b.skill);
     var cv=miniCanvas(200,200); drawCat(cv.getContext("2d"),100,106,168,k,1,1.4,0);
     btn.appendChild(cv);
     var d=document.createElement("div");
-    d.innerHTML="<h3>"+b.name+"<small>"+b.title+'</small></h3><div class="quote">'+b.quote+"</div>"+
+    d.innerHTML='<h3><span class="hero-nm">'+escapeHtml(b.name)+"</span><small>"+b.title+'</small></h3><div class="quote">'+b.quote+"</div>"+
       '<div class="skill-line"><b style="background:'+b.color+'">'+b.skill+"</b> "+b.skillDesc+"</div>"+
       '<div class="pass">'+b.passive+" · 伤害 "+b.dmg+" · 射程 "+b.range.toFixed(1)+"</div>";
     btn.appendChild(d);
@@ -4728,15 +4877,15 @@ function openHeroPick(idx,mode){
       box.querySelectorAll(".hero-card").forEach(function(el){el.classList.remove("sel")});
       btn.classList.add("sel");
       $("heroGoBtn").textContent="带"+b.name+"开战！";
+      renderHeroNameBar();
     });
     box.appendChild(btn);
   });
   $("heroGoBtn").textContent="带"+HEROES[chosenHero].name+"开战！";
-  pendingWeather=null; renderWeatherPick();
+  pendingWeather=null; renderWeatherPick(); renderHeroNameBar();
   $("heroVeil").hidden=false;
 }
 $("heroGoBtn").addEventListener("click",function(){
-  $("heroVeil").hidden=true;
   if(pendingLevel!==null) startLevel(pendingLevel,chosenHero,pendingMode);
 });
 function closeHeroPick(){
@@ -4761,7 +4910,8 @@ function buildHeroBar(){
     SND.click(); refreshUI(); renderSheet(); refreshHeroBar();
   });
   var meta=document.createElement("div"); meta.className="hero-meta";
-  meta.innerHTML='<div class="nm">'+b.name+'<span class="lv"></span></div><div class="xpbar"><i></i></div>';
+  meta.innerHTML='<div class="nm"><span class="hn">'+escapeHtml(b.name)+'</span><span class="lv"></span></div><div class="xpbar"><i></i></div>';
+  meta.querySelector(".hn").title=b.name;
   var move=document.createElement("button"); move.className="move-btn"; move.textContent="移动";
   move.setAttribute("aria-label","移动英雄站位");
   move.addEventListener("click",function(){ audio(); startHeroMove(); });
@@ -4895,7 +5045,7 @@ function renderSheet(){
     hrow.appendChild(hcv);
     var hmid=document.createElement("div");
     var xpTxt=h.level>=5?"已满级":"经验 "+h.xp+" / "+HERO_XP[h.level];
-    hmid.innerHTML="<h3>"+hb.name+' <span style="color:var(--gold-d)">Lv.'+h.level+"</span></h3>"+
+    hmid.innerHTML="<h3>"+escapeHtml(hb.name)+' <span style="color:var(--gold-d)">Lv.'+h.level+"</span></h3>"+
       '<div class="stats">伤害 <b>'+Math.round(hs.dmg)+"</b> · 攻速 <b>"+hs.rate.toFixed(1)+"/秒</b> · 射程 <b>"+(hs.range/TILE).toFixed(1)+"</b>"+
       (hs.crit>0.005?" · 暴击 <b>"+Math.round(hs.crit*100)+"% ×"+hs.critMul.toFixed(1)+"</b>":"")+" · "+xpTxt+
       "<br><b>"+hb.skill+"</b>："+hb.skillDesc+"<br>"+hb.passive+"</div>";
@@ -4911,7 +5061,13 @@ function renderSheet(){
     sk.textContent=h.cdSkill>0.05?hb.skill+" · 还差 "+Math.ceil(h.cdSkill)+" 秒":"放"+hb.skill+"！";
     sk.disabled=h.cdSkill>0.05;
     sk.addEventListener("click",function(){ castHeroSkill(); renderSheet(); });
-    hbtns.appendChild(mv); hbtns.appendChild(sk); sh.appendChild(hbtns);
+    hbtns.appendChild(mv); hbtns.appendChild(sk);
+    if(h.key==="yukino"){
+      var rn=document.createElement("button"); rn.className="big-btn plain"; rn.textContent="改名";
+      rn.addEventListener("click",function(){ audio(); openNameModal(!heroName,null); });
+      hbtns.appendChild(rn);
+    }
+    sh.appendChild(hbtns);
     sh.appendChild(buildTrainBox(h,100,function(tr){ return heroStats(tr); },
       function(){ return {x:h.x,y:h.y}; }));
     return;
@@ -6282,7 +6438,10 @@ function render(){
       /* name tag */
       c.save();
       c.font="900 17px 'Noto Sans SC',sans-serif"; c.textAlign="center"; c.textBaseline="middle";
-      var tag=HEROES[hh.key].name+" Lv."+hh.level+(trainTotal(hh.train)?" · 训"+trainTotal(hh.train):""), tw=c.measureText(tag).width+18;
+      var tag=HEROES[hh.key].name+" Lv."+hh.level+(trainTotal(hh.train)?" · 训"+trainTotal(hh.train):"");
+      var tw0=c.measureText(tag).width;
+      if(tw0>330) c.font="900 "+Math.max(8,17*330/tw0)+"px 'Noto Sans SC',sans-serif";
+      var tw=c.measureText(tag).width+18;
       rrect(c,hh.x-tw/2,hh.y+52,tw,24,12,HEROES[hh.key].color);
       c.strokeStyle="rgba(44,33,64,.9)"; c.lineWidth=2.4;
       rrect(c,hh.x-tw/2,hh.y+52,tw,24,12,null); c.stroke();
@@ -6482,6 +6641,8 @@ function render(){
   if(G.hero&&G.say&&G.time<G.say.until){
     c.save();
     c.font="900 20px 'Noto Sans SC',sans-serif";
+    var sw0=c.measureText(G.say.text).width;
+    if(sw0>W-70) c.font="900 "+Math.max(9,20*(W-70)/sw0)+"px 'Noto Sans SC',sans-serif";
     var bw2=c.measureText(G.say.text).width+30;
     var bx3=clamp(G.hero.x-bw2/2,8,W-bw2-8), by3=Math.max(10,G.hero.y-128);
     c.shadowColor="rgba(30,20,52,.35)"; c.shadowBlur=0; c.shadowOffsetY=4;
@@ -6833,6 +6994,10 @@ $("backBtn").addEventListener("click",function(){
 });
 
 function startLevel(idx,heroKey,mode){
+  if((heroKey||chosenHero)==="yukino"&&!heroName){
+    openNameModal(true,function(){ startLevel(idx,heroKey,mode); });
+    return;
+  }
   newGame(idx,heroKey||chosenHero,mode||"normal");
   chosenHero=G.hero.key;
   $("menu").hidden=true; $("game").hidden=false; $("resultVeil").hidden=true; $("pauseVeil").hidden=true; $("heroVeil").hidden=true;
@@ -6948,7 +7113,7 @@ document.querySelectorAll("[data-close]").forEach(function(b){
 });
 $("helpBtn").addEventListener("click",function(){ $("helpVeil").hidden=false; });
 function makeSave(){
-  progress.hero=chosenHero;
+  progress.hero=chosenHero; progress.heroName=heroName;
   return "CATTD1."+btoa(unescape(encodeURIComponent(JSON.stringify(progress))));
 }
 $("saveBtn").addEventListener("click",function(){
@@ -6971,6 +7136,7 @@ $("importSave").addEventListener("click",function(){
     if(!Array.isArray(data.stars)||data.stars.length<3) throw new Error("bad"); /* 老存档 3/13 关、新存档 30 关都认 */
     progress=normalizeProgress(data);
     if(HEROES[data.hero]) chosenHero=data.hero;
+    if(typeof data.heroName==="string") setHeroName(data.heroName);
     saveNow(true); renderMenu();
     $("saveMsg").textContent="导入成功，星星都回来了，已自动存档。"; SND.upgrade();
   }catch(e){ $("saveMsg").textContent="这串码对不上，检查一下有没有漏复制。"; }
@@ -6997,7 +7163,7 @@ var cloudSession=null, cloudCfg={url:"",key:""};
 var cloudNote="", cloudBusy=false, cloudTimer=null;
 
 function saveBlob(){
-  return {v:2,progress:progress,hero:chosenHero,speed:preferredSpeed,
+  return {v:2,progress:progress,hero:chosenHero,heroName:heroName,speed:preferredSpeed,
     weatherChoice:weatherChoice,
     sound:{on:soundOn,music:musicOn,sfxVol:sfxVol,musicVol:musicVol,masterVol:masterVol,muted:muted},
     updatedAt:saveUpdatedAt};
@@ -7009,6 +7175,7 @@ function applySaveData(d){
   if(!d) return false;
   progress=normalizeProgress(d.progress||d);
   if(HEROES[d.hero]) chosenHero=d.hero;
+  setHeroName(typeof d.heroName==="string"?d.heroName:""); /* 老存档没名字：下次带主英雄开战时现取 */
   if(d.speed) preferredSpeed=clamp(Math.round(d.speed),1,3);
   if(d.weatherChoice==="random"||WEATHERS[d.weatherChoice]) weatherChoice=d.weatherChoice;
   if(d.sound){
@@ -7072,7 +7239,7 @@ function accountMsg(t,ok){
 function loadSessionSave(freshProgress){
   var d=LS.get("save."+session.id);
   if(d&&applySaveData(d)) return;
-  if(freshProgress) progress=defaultProgress();
+  if(freshProgress){ progress=defaultProgress(); setHeroName(""); }
   saveUpdatedAt=0; lastSavedJson="";
 }
 function switchSession(next,carryData){
