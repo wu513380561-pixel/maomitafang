@@ -8254,7 +8254,7 @@ function damage(e,amount,src){
     e.dmgFloatT=G.time;
     var dc=src==="poison"||src==="dot"?"#2e7d4f":src==="frost"||src==="yukino"?"#1d7fb8":
       src==="eel"||src==="lightning"?"#57487e":src==="laser"?"#7a3fc0":"#c22f3d";
-    addFloat(e.x+(Math.random()-0.5)*26,ecy(e)-44,"-"+Math.round(amount),dc,amount>=90?27:amount>=40?22:18);
+    addFloat(e.x+(Math.random()-0.5)*22,ecy(e)-36,"-"+Math.round(amount),dc,amount>=90?27:amount>=40?22:18);
   }
   if(e.hp<=0) kill(e,src);
 }
@@ -8269,7 +8269,7 @@ function kill(e,src){
   gainHeroXp(boss?20:(e.type==="tank"||e.type==="armor"||e.type==="summoner")?3:e.type==="cheese"?2:1);
   G.streak=(G.time-G.streakT<3)?G.streak+1:1; G.streakT=G.time;
   progress.stats.streak=Math.max(progress.stats.streak,G.streak);
-  addFloat(e.x,ecy(e)-34,"+"+gold,"#e08e00",boss?38:20);
+  addFloat(e.x,ecy(e)-28,"+"+gold,"#e08e00",boss?38:20);
   burst(e.x,ecy(e),e.type==="crow"?"#5b548c":"#f6c8ce",boss?46:12,boss?"star":"puff");
   fxFlash(e.x,ecy(e),boss?"#ffd166":"#ffffff",boss?90:42);
   for(var di=0;di<(boss?16:6)&&G.parts.length<460;di++)
@@ -9096,7 +9096,7 @@ function render(){
     if(stunned){ c.save(); c.translate(tcx,tcy); c.rotate(Math.sin(G.time*7)*0.09); c.translate(-tcx,-tcy); }
     if(trainTotal(t.train)>=trainCap()&&trainTotal(t.train)>0){ /* 满特训：脚下金圈 */
       c.save();
-      c.beginPath(); c.ellipse(tcx,tcy+38,42,13,0,0,7);
+      c.beginPath(); c.ellipse(tcx,tcy+30,34,10.5,0,0,7);
       c.strokeStyle="rgba(255,183,3,.95)"; c.lineWidth=4;
       c.setLineDash([9,7]); c.lineDashOffset=-G.time*30; c.stroke();
       c.restore();
@@ -9106,20 +9106,20 @@ function render(){
     if(trainTotal(t.train)>0){ /* 特训徽章：边框是点得最多的分支 */
       var dom=TRAIN_KEYS.slice().sort(function(a,b){ return (t.train[b]||0)-(t.train[a]||0); })[0];
       c.save();
-      rrect(c,tcx-48,tcy+26,48,23,11.5,"#2c2140");
+      rrect(c,tcx-48,tcy+20,48,23,11.5,"#2c2140");
       c.strokeStyle=TRAIN_BRANCHES[dom].color; c.lineWidth=3;
-      rrect(c,tcx-48,tcy+26,48,23,11.5,null); c.stroke();
-      circ(c,tcx-38,tcy+37.5,6,"#ffb703");
+      rrect(c,tcx-48,tcy+20,48,23,11.5,null); c.stroke();
+      circ(c,tcx-38,tcy+31.5,6,"#ffb703");
       c.fillStyle="#ffe2a0"; c.font="900 14px 'Noto Sans SC',sans-serif";
       c.textAlign="center"; c.textBaseline="middle";
-      c.fillText("训"+trainTotal(t.train),tcx-14,tcy+38.5);
+      c.fillText("训"+trainTotal(t.train),tcx-14,tcy+32.5);
       c.restore();
     }
     if(stunned){
       c.restore();
       for(var di=0;di<3;di++){
         var da=G.time*4.5+di*2.1;
-        c.save(); c.translate(tcx+Math.cos(da)*30,tcy-58+Math.sin(da)*8);
+        c.save(); c.translate(tcx+Math.cos(da)*24,tcy-46+Math.sin(da)*7);
         c.rotate(da); c.fillStyle="#ffd166"; c.beginPath();
         for(var dk=0;dk<10;dk++){ var dr=dk%2?4:9.5, dn=dk/10*6.28;
           dk?c.lineTo(Math.cos(dn)*dr,Math.sin(dn)*dr):c.moveTo(dr,0); }
@@ -9132,11 +9132,11 @@ function render(){
       var ge=t.grabbedBy, frac=clamp(ge.grabT/ge.grabTotal,0,1);
       var urgent=ge.grabT<=8;
       c.save();
-      c.beginPath(); c.ellipse(tcx,tcy+38,46+Math.sin(G.time*(urgent?14:7))*4,14,0,0,7);
+      c.beginPath(); c.ellipse(tcx,tcy+30,37+Math.sin(G.time*(urgent?14:7))*3.2,11.5,0,0,7);
       c.strokeStyle=urgent&&(Math.sin(G.time*14)>0)?"#ffffff":"#e03a4c";
       c.lineWidth=4.4; c.setLineDash([10,7]); c.lineDashOffset=-G.time*40; c.stroke();
       c.setLineDash([]);
-      var bw=92, bx=clamp(tcx-bw/2,6,W-bw-6), by=Math.max(30,tcy-96);
+      var bw=92, bx=clamp(tcx-bw/2,6,W-bw-6), by=Math.max(30,tcy-78);
       rrect(c,bx-3,by-3,bw+6,15,8,"rgba(44,33,64,.88)");
       if(frac>0) rrect(c,bx,by,Math.max(9,bw*frac),9,5,frac>0.45?"#f2495c":"#e03a4c");
       c.font="900 17px 'Noto Sans SC',sans-serif"; c.textAlign="center"; c.textBaseline="middle";
@@ -9160,10 +9160,10 @@ function render(){
   G.enemies.forEach(function(e){
     drawables.push({y:e.y/TILE+(e.type==="flyer"?0.6:0.2),fn:function(){
       var boss=isBossType(e.type);
-      var size=(boss?(ENEMIES[e.type].final?194:168):(ESIZE[e.type]||88))*((e.elite&&e.elite.length)?1.15:1)*(boss?Math.min(unitScale,1.07):unitScale);
+      var size=(boss?(ENEMIES[e.type].final?194:168):(ESIZE[e.type]||88))*((e.elite&&e.elite.length)?1.15:1)*(boss?Math.min(unitScale/0.78,1.07)*0.84:unitScale);
       drawEnemy(c,e.x,e.y,size,e.type,G.time+e.wob,e.dx<-0.3,e.flash,frozen||G.time<e.freezeUntil,G.time<e.slowUntil,G.time<e.dotUntil,e);
       if((e.hp<e.maxHp||e.type==="burrower")&&!boss&&!e.hidden&&e.state!=="emerge"){
-        var w2=(e.type==="tank"||e.type==="armor")?64:50, bx=e.x-w2/2, by=ecy(e)-size*0.62;
+        var w2=(e.type==="tank"||e.type==="armor")?54:42, bx=e.x-w2/2, by=ecy(e)-size*0.62;
         rrect(c,bx-2,by-2,w2+4,11,6,"rgba(44,33,64,.75)");
         var frac=clamp(e.hp/e.maxHp,0,1);
         if(frac>0) rrect(c,bx,by,Math.max(7,w2*frac),7,4,frac>0.5?"#57c96b":frac>0.25?"#ffb703":"#f2495c");
@@ -9173,7 +9173,7 @@ function render(){
         c.save();
         e.elite.forEach(function(k,ki){
           c.beginPath();
-          c.ellipse(e.x,e.y+34,42+ki*7,13+ki*2.4,0,0,7);
+          c.ellipse(e.x,e.y+27,34+ki*6,10.5+ki*2,0,0,7);
           c.strokeStyle=ELITE_AFFIXES[k].color; c.lineWidth=4;
           c.setLineDash([10,7]); c.lineDashOffset=-G.time*34-ki*9; c.stroke();
         });
@@ -9191,12 +9191,12 @@ function render(){
       if(e.ate&&!e.hidden){
         c.save();
         var ay=ecy(e)-size*0.62-((e.elite&&e.elite.length)?44:18)+Math.sin(G.time*6+e.wob)*2.4;
-        circ(c,e.x+30,ay,13,"#e03a4c");
+        circ(c,e.x+24,ay,13,"#e03a4c");
         c.strokeStyle="#fff8ec"; c.lineWidth=2.6;
-        c.beginPath(); c.arc(e.x+30,ay,13,0,7); c.stroke();
-        drawFeatureItem(c,G.map.pool,e.x+30,ay,19,G.time);
+        c.beginPath(); c.arc(e.x+24,ay,13,0,7); c.stroke();
+        drawFeatureItem(c,G.map.pool,e.x+24,ay,19,G.time);
         if(e.ate>1){ c.fillStyle="#fff"; c.font="900 14px sans-serif"; c.textAlign="center";
-          c.fillText("×"+e.ate,e.x+50,ay+5); }
+          c.fillText("×"+e.ate,e.x+44,ay+5); }
         c.restore();
       }
       if(e.type==="roller"&&e.state==="roll"&&!e.hidden){ /* 滚动中：头顶盾牌牌子 */
@@ -9274,7 +9274,7 @@ function render(){
         c.save(); c.globalAlpha=cl.perm?0.9:0.62;
         drawCat(c,cl.x,cl.y,112*unitScale,hh.key,hh.level,G.time+cl.ox,cl.recoil||0);
         c.restore();
-        c.save(); c.globalAlpha=0.5; ell(c,cl.x,cl.y+34,34,8,"rgba(46,42,58,.5)"); c.restore();
+        c.save(); c.globalAlpha=0.5; ell(c,cl.x,cl.y+27,27,6.5,"rgba(46,42,58,.5)"); c.restore();
       }});
     });
     drawables.push({y:hh.y/TILE+0.18,fn:function(){
@@ -9283,14 +9283,14 @@ function render(){
       if(G.time<G.buffUntil){ /* speed lines while buffed */
         c.save(); c.strokeStyle="rgba(242,139,180,.8)"; c.lineWidth=3.4; c.lineCap="round";
         for(var bi2=0;bi2<5;bi2++){ var ba=bi2/5*6.28+G.time*2;
-          line(c,hh.x+Math.cos(ba)*52,hh.y+Math.sin(ba)*44,hh.x+Math.cos(ba)*66,hh.y+Math.sin(ba)*56,"rgba(242,139,180,.8)",3.4); }
+          line(c,hh.x+Math.cos(ba)*42,hh.y+Math.sin(ba)*35,hh.x+Math.cos(ba)*53,hh.y+Math.sin(ba)*45,"rgba(242,139,180,.8)",3.4); }
         c.restore();
       }
       if(G.hexList&&G.hexList.some(function(x){return x.tier==="prism"})){ /* 有棱彩卡：英雄脚下棱彩光圈 */
         c.save();
         ["#7cc7e8","#c9a8f5","#f28bb4","#ffd166"].forEach(function(col,ci){
           c.beginPath();
-          c.ellipse(hh.x,hh.y+42,50,15,0,G.time*1.4+ci*1.57,G.time*1.4+ci*1.57+1.15);
+          c.ellipse(hh.x,hh.y+34,40,12,0,G.time*1.4+ci*1.57,G.time*1.4+ci*1.57+1.15);
           c.strokeStyle=col; c.lineWidth=5; c.lineCap="round"; c.stroke();
         });
         c.restore();
@@ -9303,10 +9303,10 @@ function render(){
       var tw0=c.measureText(tag).width;
       if(tw0>330) c.font="900 "+Math.max(8,17*330/tw0)+"px 'Noto Sans SC',sans-serif";
       var tw=c.measureText(tag).width+18;
-      rrect(c,hh.x-tw/2,hh.y+52,tw,24,12,HEROES[hh.key].color);
+      rrect(c,hh.x-tw/2,hh.y+42,tw,24,12,HEROES[hh.key].color);
       c.strokeStyle="rgba(44,33,64,.9)"; c.lineWidth=2.4;
-      rrect(c,hh.x-tw/2,hh.y+52,tw,24,12,null); c.stroke();
-      c.fillStyle="#fff"; c.fillText(tag,hh.x,hh.y+65);
+      rrect(c,hh.x-tw/2,hh.y+42,tw,24,12,null); c.stroke();
+      c.fillStyle="#fff"; c.fillText(tag,hh.x,hh.y+55);
       c.restore();
     }});
   }
@@ -9315,7 +9315,7 @@ function render(){
   /* 锁定准星：红圈转着咬住集火目标，隐身时变虚线等它现身 */
   if(G.locked&&G.locked.hp>0){
     var le=G.locked, lx2=le.x, ly2=ecy(le)-6;
-    var lr3=(isBossType(le.type)?(ENEMIES[le.type].final?104:88):le.type==="tank"?66:58)+Math.sin(G.time*7)*3.4;
+    var lr3=(isBossType(le.type)?(ENEMIES[le.type].final?88:74):le.type==="tank"?54:47)+Math.sin(G.time*7)*3;
     c.save();
     c.globalAlpha=le.hidden?0.55:1;
     c.strokeStyle="#e03a4c"; c.lineWidth=4.2; c.lineCap="round";
@@ -9674,7 +9674,7 @@ function loop(ts){
   }
   render();
 }
-var unitScale=1; /* 棋盘显示得越小，猫和老鼠画得越大，手机上也认得清、点得准 */
+var unitScale=0.78; /* 棋子整体缩小约22%（用户反馈棋子太大）；棋盘显示越小略放大补偿，点选判定不随之缩小 */
 function fitBoard(){
   var wrap=$("boardWrap"); if(!wrap||$("game").hidden) return;
   var r=wrap.getBoundingClientRect(), cs=getComputedStyle(wrap);
@@ -9682,7 +9682,7 @@ function fitBoard(){
   var availH=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   var scale=Math.min(availW/W,availH/H);
   if(!(scale>0)) return;
-  unitScale=scale<0.58?1.16:scale<0.74?1.09:1;
+  unitScale=(scale<0.58?1.16:scale<0.74?1.09:1)*0.78;
   board.style.width=Math.floor(W*scale)+"px";
   board.style.height=Math.floor(H*scale)+"px";
 }
