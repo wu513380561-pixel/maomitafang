@@ -6,9 +6,6 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>猫咪塔防</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#2c2140; --ink2:#5d5178; --paper:#fff8ec; --card:#fffdf7;
@@ -933,6 +930,116 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   .feature-pick .buff-card .ico{margin:0 auto 7px}
   .title-bar{font-size:12px;padding:9px 11px}
 }
+
+/* ============================================================
+   2026-12-28 UI 改版：游戏大厅 + 战斗 HUD（参考保卫萝卜资源条/
+   底部塔栏、王国保卫战波次与技能、明日方舟卡片信息层级）
+   ============================================================ */
+#menu{max-width:1120px;padding-top:0}
+.lobby-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-top,0px));
+  background:linear-gradient(180deg,rgba(43,36,64,.97),rgba(43,36,64,.92));
+  backdrop-filter:blur(8px);border-bottom:3px solid rgba(255,183,3,.55)}
+.lobby-logo{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:24px;color:#fff;
+  text-shadow:0 3px 0 rgba(0,0,0,.45);white-space:nowrap}
+.lobby-logo b{color:var(--gold);font-weight:400}
+.lobby-res{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.res-chip{display:flex;align-items:center;gap:6px;background:rgba(255,248,236,.13);
+  border:2px solid rgba(255,248,236,.35);color:#fff;border-radius:999px;
+  padding:4px 13px 4px 6px;font-weight:900;font-size:14px;min-height:36px}
+.res-chip .ric{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-size:14px;border:2px solid var(--line);color:#fff;flex:none}
+.res-chip small{color:#c9bfe6;font-weight:700;font-size:11px}
+.lobby-tabs{position:sticky;top:59px;z-index:39;display:flex;gap:8px;margin:14px 0 4px;
+  padding:6px;background:rgba(20,14,38,.72);border:2.5px solid rgba(255,248,236,.22);
+  border-radius:20px;backdrop-filter:blur(8px)}
+.lobby-tabs button{flex:1;min-height:48px;border-radius:14px;border:2.5px solid transparent;
+  background:transparent;color:#c9bfe6;font-weight:900;font-size:16px;transition:all .15s}
+.lobby-tabs button .tic{display:block;font-size:19px;line-height:1.15}
+.lobby-tabs button.on{background:linear-gradient(180deg,#ffd166,var(--gold));color:var(--ink);
+  border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+.lobby-panel[hidden]{display:none!important}
+.lobby-panel{animation:panelIn .28s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{margin-top:14px;border-radius:28px}
+.hero img{aspect-ratio:21/9}
+.hero-copy h1{font-size:clamp(36px,7vw,60px)}
+.lobby-cta{display:flex;gap:12px;margin:16px 0 4px;flex-wrap:wrap}
+.cta-main{flex:2;min-width:220px;min-height:74px;border-radius:22px;border:3px solid var(--line);
+  background:linear-gradient(180deg,#ff8a70,var(--coral) 55%,var(--coral-d));color:#fff;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:30px;letter-spacing:.04em;
+  box-shadow:0 7px 0 var(--line);text-shadow:0 2px 0 rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s}
+.cta-main small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:800;opacity:.92}
+.cta-main:active{transform:translateY(5px);box-shadow:0 2px 0 var(--line)}
+.cta-sub{flex:1;min-width:150px;min-height:74px;border-radius:22px;border:3px solid var(--line);
+  background:linear-gradient(180deg,#2bb3ae,var(--teal) 55%,var(--teal-d));color:#fff;
+  font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:23px;
+  box-shadow:0 7px 0 var(--line);text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.cta-sub small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:800;opacity:.92}
+.cta-sub:active{transform:translateY(5px);box-shadow:0 2px 0 var(--line)}
+#accountBar{border-radius:20px;background:linear-gradient(90deg,rgba(255,183,3,.20),rgba(255,248,236,.10))}
+.section-head{margin-top:22px}
+.section-head h2{font-size:30px}
+.level-card{border-radius:24px}
+.level-card:hover{transform:translateY(-4px)}
+.mode-card,.cat-card,.boss-card,.final-card{border-radius:22px}
+.steps .step{border-radius:20px}
+
+/* 英雄取名双选项 */
+.name-opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:15px}
+.name-opt{text-align:left;border:3px solid var(--line);border-radius:18px;background:#fff;
+  padding:13px 15px;box-shadow:0 4px 0 var(--line);transition:all .12s;min-height:86px}
+.name-opt b{display:block;font-size:18px}
+.name-opt span{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.5;overflow-wrap:anywhere}
+.name-opt .tag{display:inline-block;margin-bottom:6px;font-size:11px;font-weight:900;color:#fff;
+  border:2px solid var(--line);border-radius:999px;padding:1px 9px}
+.name-opt.sel{background:#fff3d6;outline:3px solid var(--gold);outline-offset:1px;transform:translateY(-2px)}
+#heroNameBar{flex-wrap:wrap}
+#heroNameBar .name-opts{flex:1 1 100%;margin-top:2px}
+#heroNameBar .name-opt{min-height:74px}
+
+/* ---------- 战斗 HUD ---------- */
+.hud{background:linear-gradient(180deg,#3a2c58,#2b2145);border-bottom:3px solid rgba(255,183,3,.6);
+  box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hud .chip{background:rgba(255,248,236,.14);border:2px solid rgba(255,248,236,.4);color:#fff;
+  border-radius:999px;font-weight:900}
+.hud #mapName{color:#fff}
+.wave-progress{position:relative;height:10px;background:rgba(0,0,0,.45);
+  border-bottom:2px solid rgba(255,183,3,.45);overflow:hidden}
+.wave-progress i{position:absolute;inset:0 auto 0 0;width:0%;
+  background:linear-gradient(90deg,var(--teal),#57c96b,var(--gold));transition:width .4s ease}
+.wave-progress span{position:absolute;right:10px;top:-1px;font-size:9px;font-weight:900;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.7);line-height:11px}
+.panel{background:linear-gradient(180deg,#fff8ec,#f7ecd4)}
+.towers{gap:9px}
+.tower-card{border-radius:18px;border:3px solid var(--line);background:var(--card);
+  box-shadow:0 4px 0 rgba(44,33,64,.85);transition:transform .1s,box-shadow .1s;position:relative;overflow:hidden}
+.tower-card:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(44,33,64,.85)}
+.tower-card.sel{outline:3.5px solid var(--gold);outline-offset:1px;background:#fff3d6;transform:translateY(-3px)}
+.tower-card.broke{filter:grayscale(.55);opacity:.62}
+.tower-card .pr{font-size:16px}
+.skill{border-radius:20px;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);min-height:64px}
+.skill:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.skill .cd{background:rgba(20,14,38,.62);border-radius:17px}
+#startBtn{border-radius:18px;box-shadow:0 5px 0 var(--line);font-size:19px}
+#startBtn.ready{animation:startPulse 1.15s ease-in-out infinite}
+@keyframes startPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.hero-bar{border-radius:20px}
+#waveInfo{color:var(--ink)}
+#waveInfo span{color:var(--ink2);font-weight:700}
+#waveInfo b{color:#c22f3d}
+@media (max-width:640px){
+  .lobby-logo{font-size:20px}
+  .res-chip{font-size:12.5px;padding:3px 10px 3px 4px;min-height:32px}
+  .res-chip .ric{width:22px;height:22px;font-size:12px}
+  .res-chip small{display:none}
+  .lobby-tabs{top:55px}
+  .lobby-tabs button{font-size:14px;min-height:46px}
+  .hero img{aspect-ratio:4/3}
+  .cta-main{font-size:26px;min-height:68px}
+  .name-opts{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -1364,6 +1471,16 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
         <h2 id="nameTitle">给主英雄取个名字</h2>
         <p class="sub" style="margin:0">冰原之主，绝对零度一开全屏冰封。叫什么你说了算——不限字数、不限字符，以后随时能改。</p>
       </div>
+    </div>
+    <div class="name-opts" role="group" aria-label="英雄名字来源">
+      <button type="button" class="name-opt" id="nameOptAccount">
+        <span class="tag" style="background:#178f8d">默认</span>
+        <b>用账号名</b><span id="nameOptAccountDesc">直接用你的账号用户名</span>
+      </button>
+      <button type="button" class="name-opt" id="nameOptCustom">
+        <span class="tag" style="background:#f2604c">自取</span>
+        <b>自己取</b><span>想叫什么叫什么，不限字数</span>
+      </button>
     </div>
     <input type="text" id="heroNameInput" placeholder="想叫它什么？" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="主英雄名字">
     <p class="name-preview" id="namePreview"></p>
@@ -6879,7 +6996,7 @@ function renderMenu(){
     d.innerHTML='<span class="wico" style="background:'+w.color+'">'+w.ico+"</span><h3>"+w.name+"</h3><p>"+w.desc+"</p>";
     wcx.appendChild(d);
   });
-  renderFeatureCodex(); renderModes(); renderHexCodex(); renderAchievements(); renderAccountBar();
+  renderFeatureCodex(); renderModes(); renderHexCodex(); renderAchievements(); renderAccountBar(); if(typeof updateLobbyBar==="function") updateLobbyBar();
 }
 function refreshWeatherBar(){
   var el=$("weatherBar"); if(!el) return;
@@ -6974,12 +7091,23 @@ function renderHeroNameBar(){
   if(chosenHero!=="yukino"){ bar.hidden=true; bar.innerHTML=""; return; }
   bar.hidden=false; bar.innerHTML="";
   var t=document.createElement("span");
-  if(heroName){ t.innerHTML="主英雄叫 <b></b>，不满意随时改。"; t.querySelector("b").textContent=heroName; }
-  else t.textContent="主英雄还没名字，开战前你来取——不限字数、不限字符。";
-  var b=document.createElement("button"); b.className="big-btn teal";
-  b.textContent=heroName?"改名":"取个名字";
-  b.addEventListener("click",function(){ audio(); openNameModal(!heroName,null); });
-  bar.appendChild(t); bar.appendChild(b);
+  if(heroName){ t.innerHTML="主英雄叫 <b></b>。名字来源二选一，随时能换："; t.querySelector("b").textContent=heroName; }
+  else t.textContent="主英雄还没名字，二选一：";
+  bar.appendChild(t);
+  var opts=document.createElement("div"); opts.className="name-opts";
+  var accName=accountDisplayName();
+  var bAcc=document.createElement("button"); bAcc.type="button";
+  bAcc.className="name-opt"+(heroName===accName?" sel":"");
+  bAcc.innerHTML='<span class="tag" style="background:#178f8d">默认</span><b>用账号名</b><span></span>';
+  bAcc.querySelector("span:last-child").textContent="就叫「"+accName+"」"+(session.kind==="guest"?"（游客名）":"");
+  bAcc.addEventListener("click",function(){
+    audio(); setHeroName(accName); saveNow(true); refreshHeroNameUI(); SND.meow();
+  });
+  var bCus=document.createElement("button"); bCus.type="button";
+  bCus.className="name-opt"+(heroName&&heroName!==accName?" sel":"");
+  bCus.innerHTML='<span class="tag" style="background:#f2604c">自取</span><b>自己取</b><span>想叫什么叫什么，不限字数</span>';
+  bCus.addEventListener("click",function(){ audio(); openNameModal(!heroName,null); setNameMode("custom",true); });
+  opts.appendChild(bAcc); opts.appendChild(bCus); bar.appendChild(opts);
 }
 var RANDOM_HERO_NAMES=["霜降","小寒","大寒","冰糖","白露","凛冬","雪团","冰棍","寒酥","冻冻",
   "霜霜","北北","极光","冰河","雪糕","冷萃","冰美式","薄荷","霜月","冰魄","雪豹","白虎",
@@ -7018,7 +7146,7 @@ function openNameModal(first,onDone){
   $("nameTitle").textContent=first?"给主英雄取个名字":"给主英雄改个名字";
   $("nameOk").textContent=onDone?"就叫这个，开战！":"就叫这个";
   $("heroNameInput").value=heroName;
-  namePreview();
+  setNameMode(heroName&&heroName===accountDisplayName()?"account":heroName?"custom":"account");
   $("nameVeil").hidden=false;
   setTimeout(function(){ var i=$("heroNameInput"); i.focus(); i.select(); },60);
 }
@@ -7033,7 +7161,7 @@ $("heroNameInput").addEventListener("keydown",function(ev){
   else if(ev.key==="Escape"){ ev.preventDefault(); closeNameModal(); }
 });
 $("nameRandom").addEventListener("click",function(){
-  audio(); $("heroNameInput").value=randomHeroName(); namePreview(); SND.click();
+  audio(); setNameMode("custom"); $("heroNameInput").value=randomHeroName(); namePreview(); SND.click();
   $("heroNameInput").focus();
 });
 $("nameCancel").addEventListener("click",closeNameModal);
@@ -7199,6 +7327,7 @@ function refreshUI(){
     info.innerHTML="<b>第 "+G.wave+" 波进行中</b><span>还剩 "+left+" 只"+(G.streak>=4?" · 连杀 "+G.streak+"！":"")+" · 随时能补塔升级</span>";
   }
   refreshSkills();
+  if(typeof updateWaveProgress==="function") updateWaveProgress();
   if(typeof fitBoard==="function") fitBoard();
 }
 function refreshSkills(){
@@ -8119,6 +8248,14 @@ function damage(e,amount,src){
     if(amount<=0){ if(src!=="dot") e.flash=0.1; return; }
   }
   e.hp-=amount; if(src!=="dot") e.flash=0.14;
+  /* 伤害飘字（同敌节流，持续伤害放慢） */
+  var gap=src==="dot"?0.55:0.2;
+  if(amount>=6&&G.time-(e.dmgFloatT||-9)>gap){
+    e.dmgFloatT=G.time;
+    var dc=src==="poison"||src==="dot"?"#2e7d4f":src==="frost"||src==="yukino"?"#1d7fb8":
+      src==="eel"||src==="lightning"?"#57487e":src==="laser"?"#7a3fc0":"#c22f3d";
+    addFloat(e.x+(Math.random()-0.5)*26,ecy(e)-44,"-"+Math.round(amount),dc,amount>=90?27:amount>=40?22:18);
+  }
   if(e.hp<=0) kill(e,src);
 }
 function kill(e,src){
@@ -8134,6 +8271,11 @@ function kill(e,src){
   progress.stats.streak=Math.max(progress.stats.streak,G.streak);
   addFloat(e.x,ecy(e)-34,"+"+gold,"#e08e00",boss?38:20);
   burst(e.x,ecy(e),e.type==="crow"?"#5b548c":"#f6c8ce",boss?46:12,boss?"star":"puff");
+  fxFlash(e.x,ecy(e),boss?"#ffd166":"#ffffff",boss?90:42);
+  for(var di=0;di<(boss?16:6)&&G.parts.length<460;di++)
+    G.parts.push({x:e.x+(Math.random()-0.5)*44,y:ecy(e)+(Math.random()-0.5)*24,
+      vx:(Math.random()-0.5)*36,vy:-70-Math.random()*90,life:0.7+Math.random()*0.5,age:0,
+      color:"#e8e0f5",kind:"trail",r:5+Math.random()*6,rot:0}); /* 死亡消散上飘 */
   if(boss){
     G.shake=10; SND.boom(); SND.win();
     banner(bossFullName(e.type)+"被拍扁啦！");
@@ -8208,6 +8350,7 @@ function processBooms(){
   });
 }
 function burst(x,y,color,n,kind){
+  if(G.parts.length>460) n=Math.min(n,6); /* 粒子上限：满波不卡 */
   for(var i=0;i<n;i++){
     var a=Math.random()*6.28, v=60+Math.random()*220;
     G.parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-70,life:0.55+Math.random()*0.4,
@@ -8215,6 +8358,7 @@ function burst(x,y,color,n,kind){
   }
 }
 function addFloat(x,y,text,color,size){
+  if(G.floats.length>42) G.floats.splice(0,G.floats.length-42);
   G.floats.push({x:x,y:y,text:text,color:color||"#2c2140",size:size||20,age:0,life:1.05});
 }
 function knockBack(e,px){
@@ -8328,6 +8472,11 @@ function applySlow(e,factor,dur){
   e.slowFactor=Math.min(e.slowFactor||1,factor);
 }
 function hitProj(p){
+  fxFlash(p.x,p.y,fxColor(p.type),p.splash?Math.min(110,p.splash*0.55):36);
+  if(p.type==="fish"||p.type==="grenade"||p.fusion==="f_deepsea"||p.fusion==="f_toxicfish")
+    fxFlames(p.x,p.y,p.type==="grenade"||p.fusion?16:10); /* 爆炸火焰 */
+  if(p.splash) G.parts.push({x:p.x,y:p.y,vx:0,vy:0,life:0.5,age:0,
+    color:fxColor(p.type),kind:"ring",r:p.splash*1.18,rot:0}); /* 范围冲击波外圈 */
   if(p.type==="archer"){
     SND.arrowHit();
     if(p.pierce){ /* 穿云箭：沿射出方向一整排全吃，隐身的也躲不掉 */
@@ -8695,12 +8844,16 @@ function update(dt){
     if(pr.target&&pr.target.hp>0&&!pr.target.hidden){ pr.tx=pr.target.x; pr.ty=ecy(pr.target)-6; }
     var dx=pr.tx-pr.x, dy=pr.ty-pr.y, l=Math.hypot(dx,dy);
     pr.rot+=dt*14;
+    pr.trailT=(pr.trailT||0)-dt;
+    if(pr.trailT<=0){ pr.trailT=0.018; fxTrail(pr); } /* 投射物拖尾 */
     if(l<pr.speed*dt+8){ pr.x=pr.tx; pr.y=pr.ty; hitProj(pr); G.projs.splice(j,1); }
     else{ pr.x+=dx/l*pr.speed*dt; pr.y+=dy/l*pr.speed*dt; }
   }
   /* fx */
   G.parts=G.parts.filter(function(p){ p.age+=dt;
-    p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=(p.kind==="ring"?0:340)*dt; p.rot+=dt*6;
+    p.x+=p.vx*dt; p.y+=p.vy*dt;
+    p.vy+=(p.kind==="ring"||p.kind==="flash"||p.kind==="trail"?0:p.kind==="flame"?-300:340)*dt;
+    p.rot+=dt*6;
     return p.age<p.life; });
   G.floats=G.floats.filter(function(f){ f.age+=dt; f.y-=46*dt; return f.age<f.life; });
   G.beams=G.beams.filter(function(b){ b.age+=dt; return b.age<b.life; });
@@ -9388,6 +9541,18 @@ function render(){
     }else if(p.kind==="spark"){
       c.strokeStyle=p.color; c.lineWidth=3.4; c.lineCap="round";
       line(c,0,0,-p.vx*0.05,-p.vy*0.05,p.color,3.4);
+    }else if(p.kind==="flash"){
+      var fr=p.r*(1.6-0.6*a);
+      c.globalAlpha=a*0.55; circ(c,0,0,fr,p.color);
+      c.globalAlpha=a; c.strokeStyle="#ffffff"; c.lineWidth=3;
+      c.beginPath(); c.arc(0,0,fr*0.72,0,7); c.stroke();
+    }else if(p.kind==="trail"){
+      c.globalAlpha=a*0.6; circ(c,0,0,p.r*a+1.5,p.color);
+    }else if(p.kind==="flame"){
+      c.globalAlpha=a*0.85;
+      c.beginPath(); c.ellipse(0,0,p.r*a+2,(p.r*1.7)*a+3,Math.sin(p.rot)*0.3,0,7);
+      c.fillStyle=p.color; c.fill();
+      c.globalAlpha=a; circ(c,0,2,p.r*0.45*a+1,"#ffe29a");
     }else circ(c,0,0,p.r*(0.6+0.4*a),p.color);
     c.restore();
   });
@@ -9416,6 +9581,12 @@ function render(){
       c.beginPath(); c.arc(W/2,H*0.5,120+pr*560,0,7);
       c.strokeStyle="#ffffff"; c.lineWidth=10; c.stroke(); c.restore();
     }
+  }
+  if(G.skillFx&&G.time<G.skillFx.until){
+    var sa=(G.skillFx.until-G.time)/0.85;
+    c.save(); c.globalAlpha=sa*0.30; c.fillStyle=G.skillFx.color; c.fillRect(0,0,W,H);
+    c.globalAlpha=sa*0.9; c.strokeStyle=G.skillFx.color; c.lineWidth=14;
+    c.strokeRect(7,7,W-14,H-14); c.restore();
   }
   drawWeatherFx(c);
   /* floats */
@@ -9605,6 +9776,7 @@ function castHeroSkill(){
     toast("场上没敌人，大招留着别浪费"); return;
   }
   h.cdSkill=b.cd*G.mods.heroCd; h.recoil=1;
+  fxSkillVeil(b.color); /* 英雄大招全屏特效 */
   heroSay(b.lines.skill,2.4);
   SND.heroSkill(h.key);
   if(h.key==="yukino"){
@@ -10074,8 +10246,7 @@ function renderAccountBar(){
   var kind=session.kind==="cloud"?"云账号":session.kind==="local"?"本地账号":"游客模式";
   var cloud=session.kind==="cloud"
     ? (cloudNote||"云存档已连接，改动会自动同步")
-    : cloudConfigured()?"云存档已配置，点账号用邮箱登录就能跨设备"
-    : "云存档未配置（差 Supabase 地址和 anon key），现在只存这台设备";
+    : "存档保存在这台设备上";
   el.innerHTML='<span class="who">'+escapeHtml(session.label)+'</span><span class="st">'+kind+
     " · 自动存档 <b>"+(LS_OK?fmtTime(saveUpdatedAt):"此环境不让本地存储，记得复制存档码")+"</b><br>"+escapeHtml(cloud)+"</span>";
   var b=document.createElement("button"); b.className="pill-btn"; b.textContent="账号与云存档";
@@ -10820,8 +10991,156 @@ new MutationObserver(function(muts){
 scanDetails();
 
 
+/* ================= 2026-12-28 UI 改版：大厅页签 / 取名双选项 / 攻击特效 ================= */
+function accountDisplayName(){
+  return (typeof session!=="undefined"&&session&&session.label)?session.label:"游客";
+}
+function lobbyTotals(){
+  var stars=0,done=0,next=-1;
+  MAPS.forEach(function(m,i){ stars+=progress.stars[i]||0;
+    if(progress.stars[i]>0) done++; else if(next<0) next=i; });
+  return {stars:stars,done:done,next:next<0?0:next,total:MAPS.length};
+}
+function updateLobbyBar(){
+  var el=$("lobbyRes"); if(!el) return;
+  var t=lobbyTotals();
+  el.innerHTML=
+    '<span class="res-chip"><span class="ric" style="background:#178f8d">账</span>'+escapeHtml(accountDisplayName())+
+      '<small>'+(session.kind==="guest"?"游客模式":session.kind==="cloud"?"云账号":"本地账号")+'</small></span>'+
+    '<span class="res-chip"><span class="ric" style="background:#e08e00">★</span>'+t.stars+
+      '<small>星星</small></span>'+
+    '<span class="res-chip"><span class="ric" style="background:#f2604c">关</span>'+t.done+"/"+t.total+
+      '<small>通关</small></span>';
+  var cta=$("ctaMainSub");
+  if(cta) cta.textContent=(t.done===0?"第 1 关 · ":"继续 · 第 "+(t.next+1)+" 关 · ")+MAPS[t.next].name;
+}
+var lobbyTab="home";
+function showLobbyTab(k){
+  lobbyTab=k;
+  ["home","levels","codex","ach"].forEach(function(x){
+    var p=$("panel-"+x); if(p) p.hidden=(x!==k);
+    var b=$("tab-"+x); if(b){ b.classList.toggle("on",x===k); b.setAttribute("aria-selected",x===k?"true":"false"); }
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function initLobby(){
+  var menu=$("menu"); if(!menu||$("lobbyTop")) return;
+  /* 顶部资源条 */
+  var top=document.createElement("div"); top.className="lobby-top"; top.id="lobbyTop";
+  top.innerHTML='<div class="lobby-logo">猫咪<b>塔防</b></div><div class="lobby-res" id="lobbyRes"></div>';
+  menu.insertBefore(top,menu.firstChild);
+  /* 页签 */
+  var tabs=document.createElement("nav"); tabs.className="lobby-tabs"; tabs.setAttribute("aria-label","大厅页签");
+  [["home","⌂","大厅"],["levels","⚑","选关"],["codex","▤","图鉴"],["ach","★","成就"]].forEach(function(t){
+    var b=document.createElement("button"); b.type="button"; b.id="tab-"+t[0];
+    b.innerHTML='<span class="tic">'+t[1]+"</span>"+t[2];
+    b.addEventListener("click",function(){ audio(); SND.click(); showLobbyTab(t[0]); });
+    tabs.appendChild(b);
+  });
+  var hero=menu.querySelector(".hero");
+  menu.insertBefore(tabs,hero);
+  /* 分组现有节点进页签面板（保留全部 id 与事件） */
+  var panels={};
+  ["home","levels","codex","ach"].forEach(function(k){
+    var p=document.createElement("div"); p.className="lobby-panel"; p.id="panel-"+k;
+    menu.appendChild(p); panels[k]=p;
+  });
+  function move(node,panel){ if(node) panels[panel].appendChild(node); }
+  function headOf(id){ var n=$(id); return n?n.previousElementSibling:null; }
+  move(hero,"home"); move($("accountBar"),"home");
+  move(menu.querySelector(".detail-hint"),"home");
+  move(menu.querySelector(".steps"),"home");
+  /* 大厅 CTA：继续闯关 / 选关 */
+  var cta=document.createElement("div"); cta.className="lobby-cta";
+  cta.innerHTML='<button type="button" class="cta-main" id="ctaMain">开始战斗<small id="ctaMainSub"></small></button>'+
+    '<button type="button" class="cta-sub" id="ctaLevels">选关<small>三十三关 · 四图池</small></button>';
+  panels.home.insertBefore(cta,panels.home.children[1]||null);
+  $("ctaMain").addEventListener("click",function(){
+    audio(); SND.click(); openHeroPick(lobbyTotals().next,"normal"); });
+  $("ctaLevels").addEventListener("click",function(){ audio(); SND.click(); showLobbyTab("levels"); });
+  move(headOf("modeGrid"),"home"); move($("modeGrid"),"home");
+  move($("levelsHead"),"levels"); move($("levels"),"levels");
+  ["hexCodex","heroCodex","codex","featureCodex","fusionCodex","weatherCodex",
+   "enemyCodex","finalBossCodex","bossCodex"].forEach(function(id){
+    move(headOf(id),"codex"); move($(id),"codex");
+  });
+  var achHead=null;
+  Array.prototype.forEach.call(menu.querySelectorAll(".section-head"),function(h){
+    if(h.textContent.indexOf("成就")>=0) achHead=h;
+  });
+  move(achHead,"ach"); move($("titleBar"),"ach"); move($("achGrid"),"ach");
+  move(menu.querySelector(".tips"),"home");
+  showLobbyTab("home"); updateLobbyBar();
+}
+/* 波次进度条（王国保卫战式顶部进度） */
+function initWaveProgress(){
+  if($("waveProgress")) return;
+  var hud=document.querySelector("#game .hud"); if(!hud) return;
+  var bar=document.createElement("div"); bar.className="wave-progress"; bar.id="waveProgress";
+  bar.innerHTML='<i id="waveProgressFill"></i><span id="waveProgressTxt"></span>';
+  hud.parentNode.insertBefore(bar,hud.nextSibling);
+}
+function updateWaveProgress(){
+  var f=$("waveProgressFill"), t=$("waveProgressTxt"); if(!f||!G) return;
+  var pct=G.mode==="endless"?Math.min(100,G.wave*4):Math.round(G.wave/Math.max(1,G.maxWave)*100);
+  f.style.width=pct+"%";
+  t.textContent=G.wave===0?"准备中":"第 "+G.wave+" 波"+(G.mode==="endless"?" · 无尽":" / "+G.maxWave);
+}
+
+/* ---------- 英雄取名：用账号名 / 自己取 ---------- */
+var nameMode="custom";
+function setNameMode(mode,focus){
+  nameMode=mode;
+  var acc=$("nameOptAccount"), cus=$("nameOptCustom"), inp=$("heroNameInput");
+  if(acc) acc.classList.toggle("sel",mode==="account");
+  if(cus) cus.classList.toggle("sel",mode==="custom");
+  var d=$("nameOptAccountDesc");
+  if(d) d.textContent="直接用账号名「"+accountDisplayName()+"」"+(session.kind==="guest"?"（游客名，登录后可换）":"");
+  if(mode==="account"){ inp.value=accountDisplayName(); inp.readOnly=true; }
+  else{ inp.readOnly=false; if(focus){ inp.focus(); inp.select(); } }
+  namePreview();
+}
+(function(){
+  var acc=$("nameOptAccount"), cus=$("nameOptCustom");
+  if(acc) acc.addEventListener("click",function(){ audio(); SND.click(); setNameMode("account"); });
+  if(cus) cus.addEventListener("click",function(){ audio(); SND.click(); setNameMode("custom",true); });
+})();
+
+/* ---------- 攻击特效层 ---------- */
+var FX_COLORS={paw:"#f6a94c",fish:"#ffb703",yarn:"#f28bb4",laser:"#b07fe8",sniper:"#ffd166",
+  grenade:"#ffb703",poison:"#57c95c",frost:"#bdeaff",archer:"#bfe8c8",hajimi:"#f6a8c0",
+  puffer:"#7cc7e8",eel:"#cdbcf5",octocat:"#8a6fb8",whale:"#7cc7e8",yukino:"#bdeaff",
+  pudding:"#ffd166",zhima:"#c9ccd6",naigai:"#fff3df"};
+function fxColor(type){ return FX_COLORS[type]||"#ffe29a"; }
+function fxFlash(x,y,color,r){
+  if(!G||G.parts.length>460) return;
+  G.parts.push({x:x,y:y,vx:0,vy:0,life:0.22,age:0,color:color,kind:"flash",r:r||34,rot:0});
+}
+function fxFlames(x,y,n){
+  if(!G) return;
+  for(var i=0;i<n&&G.parts.length<460;i++){
+    G.parts.push({x:x+(Math.random()-0.5)*36,y:y+(Math.random()-0.5)*16,
+      vx:(Math.random()-0.5)*90,vy:-120-Math.random()*160,life:0.4+Math.random()*0.35,age:0,
+      color:Math.random()<0.5?"#ffb703":"#f2604c",kind:"flame",r:7+Math.random()*9,rot:Math.random()*6.28});
+  }
+}
+function fxTrail(p){
+  if(!G||G.parts.length>400) return;
+  G.parts.push({x:p.x,y:p.y,vx:(Math.random()-0.5)*24,vy:(Math.random()-0.5)*24,
+    life:0.3,age:0,color:fxColor(p.type),kind:"trail",r:p.type==="grenade"||p.type==="whale"?9:6,rot:0});
+}
+function fxSkillVeil(color){
+  if(!G) return;
+  G.skillFx={color:color,until:G.time+0.85,start:G.time};
+  G.parts.push({x:W/2,y:H/2,vx:0,vy:0,life:0.7,age:0,color:color,kind:"ring",r:Math.max(W,H)*0.72,rot:0});
+  G.parts.push({x:W/2,y:H/2,vx:0,vy:0,life:0.95,age:0,color:"#ffffff",kind:"ring",r:Math.max(W,H)*0.5,rot:0});
+}
+
+initLobby();
+initWaveProgress();
 initAccounts();
 renderMenu();
+updateLobbyBar();
 refreshSound();
 </script>
 </body>
