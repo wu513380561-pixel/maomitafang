@@ -1100,7 +1100,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   <div class="section-head"><h2>老鼠大军</h2><span>十三路陆空敌人加四种水鼠 · 滚动鼠滚着超硬，遁地鼠钻出来抓猫 · 认准克制再摆塔</span></div>
   <section class="codex" id="enemyCodex"></section>
 
-  <div class="section-head"><h2>原三图池最终鼠皇</h2><span>章鱼鼠皇深澜在鼠王图鉴里 · 原图池第十关 · 三阶段轮招 · 点卡片看大图模型和技能</span></div>
+  <div class="section-head"><h2>四图池终极鼠皇</h2><span>每图池最后一关 · 出场、特效、技能各不同 · 三阶段轮招 · 点卡片看大图模型和技能</span></div>
   <section class="final-grid" id="finalBossCodex"></section>
 
   <div class="section-head"><h2>三十只鼠王</h2><span>每关一只专属鼠王 · 最后一波亲征 · 出招前有预警</span></div>
@@ -1259,7 +1259,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     <h3>每关一只鼠王</h3>
     <ul>
       <li>六种打法：<b>召唤狂暴</b>（团团、双双、云团喊飞鼠）、<b>护盾冲锋</b>（灰尾、铁头、浪浪）、<b>隐身回血</b>（灯笼、夜影、星尘）、温室<b>藤藤</b>全场治疗、城墙<b>砖砖</b>和钟楼<b>当当</b>震晕身边的塔，灯塔<b>灯皇</b>三招轮着来。</li>
-      <li><b>三只最终鼠皇</b>（每图池第十关，体型大一圈、三阶段）：咖啡机鼠皇<b>摩卡</b>蒸汽喷射+咖啡豆召唤+奶泡护盾；城门鼠皇<b>镇岳</b>灯笼火雨+擂鼓召唤+砖墙厚盾；星穹灯塔鼠皇<b>星澜</b>光束扫射（真按光束方向扫，看得见就躲得开）+流星召唤+星尘隐身回血。血量 65% 进二阶段套盾提速，35% 狂暴。菜单「三只最终鼠皇」能点开看大图模型。</li>
+      <li><b>四只终极鼠皇</b>（每图池最后一关，体型大一圈、三阶段，出场各不同）：<b>摩卡</b>撞破蒸汽门登场，蒸汽喷射+咖啡豆召唤+奶泡护盾；<b>镇岳</b>擂鼓三通踏步登场，灯笼火雨+擂鼓召唤+砖墙厚盾；<b>星澜</b>乘流星从天坠落，光束扫射（真按光束方向扫，看得见就躲得开）+流星召唤+星尘隐身回血；<b>深澜</b>破水而出，触手拍浪+漩涡召唤+泡泡盾回血。出场和大招都有地面预警圈，预警时冰冻/大招留给它现身那一下。血量 65% 进二阶段套盾提速，35% 狂暴。菜单「四图池终极鼠皇」能点开看大图模型。</li>
       <li>鼠王出招前头上会冒<b>预警</b>，冰冻和英雄大招留到那一刻。拍扁鼠王拿大笔金币，全部技能冷却清零；普通鼠王漏掉扣 10 点生命，最终鼠皇扣 12 点。</li>
     </ul>
 
@@ -2031,9 +2031,9 @@ var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth"
     skill:"银河旋涡：旋涡一转，周围猫塔全被甩晕近 2 秒",passive:"血厚抗减速，交叉口最危险",
     counter:"克制：塔别全堆交叉口，分层加冰冻"});
 
-  /* ============ 三只最终鼠皇：造型就是图池本身，三阶段轮招 ============ */
+  /* ============ 四只终极鼠皇：造型就是图池本身，出场/特效/技能各不同，三阶段轮招 ============ */
   B("boss_final_coffee",{name:"摩卡",title:"咖啡机鼠皇",role:"最终Boss · 蒸汽 / 豆子 / 奶泡",color:"#8a4a2b",
-    speed:0.45,gold:900,map:9,arch:"final",final:"coffee",dmg:12,hpMul:1.06,
+    speed:0.45,gold:900,map:9,arch:"final",final:"coffee",entrance:"door",entranceName:"撞破蒸汽门！",dmg:12,hpMul:1.06,
     fur:"#a88a76",cape:["#178f8d","#0f6e6d"],shieldName:"奶泡护盾！",
     squad:["mouse","cheese","dash","mouse"],squad2:["armor","summoner","mouse","dash","cheese"],
     squadRage:["armor","dash","summoner","bomber","cheese","dash"],
@@ -2046,7 +2046,7 @@ var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth"
     passive:"二阶段套盾加速出招；三阶段锅炉烧红狂暴，移速和召唤一起涨",
     counter:"克制：塔分层别堆，蒸汽预警就冰冻；毒雾绕奶泡盾，激光穿铁甲小弟"});
   B("boss_final_city",{name:"镇岳",title:"城门鼠皇",role:"最终Boss · 灯笼 / 擂鼓 / 砖墙",color:"#a83224",
-    speed:0.42,gold:1050,map:19,arch:"final",final:"city",dmg:12,hpMul:0.9,
+    speed:0.42,gold:1050,map:19,arch:"final",final:"city",entrance:"drum",entranceName:"擂鼓三通，踏步登场！",dmg:12,hpMul:0.9,
     fur:"#9a8d8a",cape:["#8c1f2e","#6e1622"],shieldName:"砖墙护盾！",
     squad:["mouse","armor","mouse","crow"],squad2:["tank","stealth","armor","summoner","mouse"],
     squadRage:["tank","armor","stealth","bomber","summoner","dash"],
@@ -2059,7 +2059,7 @@ var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth"
     passive:"二阶段砌盾提速出招；三阶段灯笼全亮狂暴，鼓声更急、跑得更快",
     counter:"克制：火雨范围大，防线拉开分层；毒雾渗砖墙，冰霜冻召唤鼠"});
   B("boss_final_star",{name:"星澜",title:"星穹灯塔鼠皇",role:"最终Boss · 光束 / 流星 / 隐身",color:"#453a8c",
-    speed:0.44,gold:1300,map:29,arch:"final",final:"star",dmg:12,hpMul:1.04,
+    speed:0.44,gold:1300,map:29,arch:"final",final:"star",entrance:"fall",entranceName:"乘流星坠落！",dmg:12,hpMul:1.04,
     fur:"#8d84b8",cape:["#272452","#1c1940"],shieldName:"星穹护盾！",
     squad:["flyer","stealth","flyer","mouse"],squad2:["flyer","armor","stealth","summoner","flyer"],
     squadRage:["flyer","stealth","armor","flyer","summoner","dash"],
@@ -2083,18 +2083,25 @@ var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth"
     squad:["pirate","jelly"],
     skill:"乘风冲锋：定期套船板护盾，然后全速冲一截水道",passive:"只走水路；冲锋时减速几乎拦不住，河豚水柱能冲退一点",
     counter:"克制：章鱼猫定身断节奏，鲸鱼喷泉破盾，冲锋前留冰冻"});
-  B("boss_octoking",{name:"深澜",title:"章鱼鼠皇",role:"水中最终Boss · 拍水 / 泡泡盾 / 召唤",color:"#5c2e7d",speed:0.5,gold:760,map:32,arch:"king",domain:"water",art:"boss_octoking",hpMul:0.56,dmg:12,
-    fur:"#8a6ab0",cape:["#5c2e7d","#40205a"],call:"深水听令！",call2:"触手拍水——！",shieldName:"泡泡盾！",
-    squad:["diver","jelly","pirate"],squadRage:["octomouse","diver","jelly","jelly","pirate"],
-    skill:"三招轮着来：喊整池水鼠、八条触手拍水震晕身边的塔、套泡泡盾回血",passive:"只走漩涡水路；残血狂暴，出招更急、随从更精锐",
-    counter:"克制：鲸鱼+电鳗守漩涡内圈，章鱼猫致盲，拍水预警时交英雄大招"});
+  B("boss_octoking",{name:"深澜",title:"章鱼鼠皇",role:"最终Boss · 拍浪 / 漩涡 / 泡泡盾",color:"#5c2e7d",speed:0.5,gold:760,map:32,arch:"final",final:"pool",entrance:"splash",entranceName:"破水而出！",domain:"water",art:"boss_octoking",hpMul:0.56,dmg:12,
+    fur:"#8a6ab0",cape:["#5c2e7d","#40205a"],call:"深水听令！",call2:"触手拍浪——！",shieldName:"泡泡盾！",
+    squad:["diver","jelly","pirate"],squad2:["octomouse","jelly","diver","pirate","jelly"],
+    squadRage:["octomouse","diver","jelly","jelly","pirate","octomouse"],
+    skills:[
+      {name:"触手拍浪",desc:"八条触手轮番拍水，浪圈向外扩散，圈里的猫塔全被浪头拍晕——地面蓝圈就是浪的范围。"},
+      {name:"漩涡召唤",desc:"池心漩涡转起来，水鼠顺着漩涡成队浮出来；阶段越靠后，浮出的越精锐。"},
+      {name:"泡泡盾回血",desc:"整池泡泡聚成一层泡泡盾护住它，还顺手回一口血——中毒能渗过泡泡。"}],
+    look:"紫色章鱼鼠皇盘踞深池：圆滚滚的章鱼头上戴金色皇冠，冠上嵌蓝红绿三颗宝石，八条触手轮番拍水，触手尖缀着淡紫吸盘。右爪握一柄金色三叉戟，戟尖托一颗发光的水晶泡泡；鼠脸凶巴巴，胡须上挂着水珠，背后是深紫披风，登场时整池水先沸腾冒泡，再破水而出。",
+    skill:"三阶段轮招：触手拍浪震晕浪圈猫塔、漩涡召唤水鼠精锐、泡泡盾加回血",
+    passive:"只走漩涡水路；二阶段套泡泡盾提速出招；三阶段触手狂拍狂暴，移速和召唤一起涨",
+    counter:"克制：鲸鱼+电鳗守漩涡内圈，章鱼猫致盲；拍浪蓝圈预警时交冰冻，毒雾渗泡泡盾"});
 
 })();
 var BOSS_KEYS=["boss1","boss_cafealley","boss_yard","boss_glass","boss_terrace","boss_bakery","boss_warehouse","boss_fountain","boss_bar","boss_final_coffee",
  "boss2","boss_market","boss_wall","boss_river","boss_oldstreet","boss_theatre","boss_temple","boss_beacon","boss_dock","boss_final_city",
  "boss3","boss_clock","boss_star","boss_cloud","boss_moon","boss_meteor","boss_cable","boss_galaxy","boss_light","boss_final_star",
  "boss_pool","boss_dock2","boss_octoking"];
-var FINAL_BOSS_KEYS=["boss_final_coffee","boss_final_city","boss_final_star"];
+var FINAL_BOSS_KEYS=["boss_final_coffee","boss_final_city","boss_final_star","boss_octoking"];
 function isBossType(t){ return !!(ENEMIES[t]&&ENEMIES[t].boss); }
 function bossFullName(t){ return ENEMIES[t].title+"·"+ENEMIES[t].name; }
 var GROUND_ONLY={paw:1,grenade:1,poison:1}; /* 兼容旧引用，真正的判定走 TOWER_DOMAINS */
@@ -2662,6 +2669,20 @@ function drawWaterEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
       line(c,34,18,40,-34,"#c9a24f",5); circ(c,40,-40,8,"#7cc7e8"); circ(c,37,-43,2.6,"#eafaff");
     }
   }
+  if(e.shield>0&&boss){ /* 泡泡盾：整圈泡泡 */
+    c.save(); c.globalAlpha=0.85+Math.sin(t*5)*0.13;
+    c.beginPath(); c.ellipse(0,-8,52+Math.sin(t*5)*2,60,0,0,7);
+    c.fillStyle="rgba(160,220,255,.18)"; c.fill();
+    c.strokeStyle="rgba(190,235,255,.95)"; c.lineWidth=3.6;
+    c.setLineDash([12,8]); c.lineDashOffset=-t*28; c.stroke(); c.setLineDash([]);
+    for(var pb=0;pb<10;pb++){ var pa=pb/10*6.28+t*0.7;
+      circ(c,Math.cos(pa)*50,-8+Math.sin(pa)*58,4.4+(pb%3)*1.8,"rgba(234,250,255,.95)"); }
+    c.restore(); }
+  if(e.state==="cast"&&boss){
+    c.save(); c.translate(0,36); c.scale(1,0.32);
+    c.strokeStyle="#7cc7e8"; c.lineWidth=4;
+    c.setLineDash([11,7]); c.lineDashOffset=-t*44;
+    c.beginPath(); c.arc(0,0,50+Math.sin(t*10)*3,0,7); c.stroke(); c.restore(); }
   if(flash>0){ c.save(); c.globalAlpha=Math.min(.75,flash*5); circ(c,0,-2,34,"#ffffff"); c.restore(); }
   if(frozen){ c.save(); c.globalAlpha=.55; rrect(c,-30,-46,60,82,14,"#bdeaff"); c.restore();
     c.strokeStyle="#eafaff"; c.lineWidth=3; rrect(c,-30,-46,60,82,14,null); c.stroke(); }
@@ -3735,7 +3756,7 @@ function drawFinalBoss(c,x,y,size,kind,t,flip,flash,frozen,slowed,poisoned,e){
   else drawFinalStar(c,t,e,step);
   if(e.state==="cast"){
     c.save(); c.translate(0,44); c.scale(1,0.32);
-    c.strokeStyle=kind==="coffee"?"#ffb703":kind==="city"?"#f2604c":"#b07fe8"; c.lineWidth=4.4;
+    c.strokeStyle=kind==="coffee"?"#ffb703":kind==="city"?"#f2604c":kind==="pool"?"#7cc7e8":"#b07fe8"; c.lineWidth=4.4;
     c.setLineDash([11,7]); c.lineDashOffset=-t*44;
     c.beginPath(); c.arc(0,0,54+Math.sin(t*10)*3,0,7); c.stroke();
     c.setLineDash([4,6]); c.lineDashOffset=t*32;
@@ -4051,7 +4072,7 @@ function drawBurrower(c,x,y,size,t,flip,flash,frozen,slowed,poisoned,e){
 function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
   e=e||{};
   var bossDef=(ENEMIES[type]&&ENEMIES[type].boss)?ENEMIES[type]:null;
-  if(bossDef&&bossDef.final){ drawFinalBoss(c,x,y,size,bossDef.final,t,flip,flash,frozen,slowed,poisoned,e); return; }
+  if(bossDef&&bossDef.final&&bossDef.final!=="pool"){ drawFinalBoss(c,x,y,size,bossDef.final,t,flip,flash,frozen,slowed,poisoned,e); return; }
   if(["diver","jelly","pirate","octomouse","boss_pool","boss_dock2","boss_octoking"].indexOf(type)>=0){
     drawWaterEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e); return; }
   if(type==="roller"){ drawRoller(c,x,y,size,t,flip,flash,frozen,slowed,poisoned,e); return; }
@@ -5716,7 +5737,19 @@ var SND={
       tone(3200,700,0.7,"sawtooth",0.05); tone(4200,1100,0.7,"sine",0.05,0.03);
       for(var j=0;j<8;j++) tone(2000+Math.random()*2200,3000,0.3,"sine",0.035,j*0.07);
       tone(98,65,0.8,"sine",0.13); }
+    else if(kind==="pool"){ /* 拍浪：水花+低频浪涌 */
+      noiseBurst(0.8,0.14,1800); noiseBurst(0.6,0.1,700,0.08);
+      tone(160,55,0.7,"sine",0.18); [880,1175,1568].forEach(function(f,i){ tone(f,f*0.8,0.3,"sine",0.04,0.1+i*0.09); }); }
     else { tone(110,42,0.6,"triangle",0.18); noiseBurst(0.5,0.12,600); } },
+  bossEntrance:function(kind){ /* 终极Boss出场，各图池一个声 */
+    if(kind==="door"){ noiseBurst(0.5,0.16,900); tone(90,40,0.7,"triangle",0.2);
+      noiseBurst(0.9,0.1,5200,0.15); tone(2400,3200,0.5,"sine",0.05,0.2); }
+    else if(kind==="drum"){ [0,0.45,0.9].forEach(function(d){ tone(88,50,0.4,"sine",0.2,d); });
+      if(audio()) iGong(sfxGain,AC.currentTime+1.3,0.16,true); }
+    else if(kind==="fall"){ tone(3200,300,1.1,"sawtooth",0.06); noiseBurst(0.4,0.15,500,1.05);
+      tone(80,36,0.8,"triangle",0.2,1.05); }
+    else if(kind==="splash"){ noiseBurst(1.0,0.13,1600); tone(140,50,0.9,"sine",0.16,0.3);
+      [660,880,1175].forEach(function(f,i){ tone(f,f*1.2,0.35,"sine",0.045,0.2+i*0.15); }); } },
   /* ---- 海克斯 / 特训 / 融合 ---- */
   hexReveal:function(tier){ /* 翻牌：银轻、金亮、棱彩先吊胃口 */
     if(tier==="prism"){ [1319,1568,1976,2637].forEach(function(f,i){
@@ -7020,7 +7053,7 @@ function levelCard(map,i){
 /* ---- 最终鼠皇大图图鉴：舞台 + 模型 + 点开看造型技能 ---- */
 function drawBossStage(c,w,h,kind){
   var pal={coffee:["#4a3226","#2e1e16","#6e4a2b"],city:["#4a2c3a","#2c1a26","#6e4a52"],
-           star:["#2c2766","#171340","#453a86"]}[kind];
+           star:["#2c2766","#171340","#453a86"],pool:["#1d4e6e","#102e44","#2e7fa8"]}[kind];
   var gr=c.createLinearGradient(0,0,0,h);
   gr.addColorStop(0,pal[0]); gr.addColorStop(1,pal[1]);
   c.fillStyle=gr; c.fillRect(0,0,w,h);
@@ -7030,6 +7063,8 @@ function drawBossStage(c,w,h,kind){
     var x=hash(i*3,kind.length)*w, y=hash(i*7,5)*h*0.8;
     if(kind==="star") starShape(c,x,y,3+hash(i,9)*5,i%3?"#ffe29a":"#f6a8c0",i);
     else if(kind==="coffee"){ c.save(); c.globalAlpha=0.55; coffeeBean(c,x,y,6+hash(i,9)*6,i*1.3); c.restore(); }
+    else if(kind==="pool"){ c.save(); c.globalAlpha=0.6; c.beginPath(); c.arc(x,y,3+hash(i,9)*6,0,7);
+      c.strokeStyle="#bdeaff"; c.lineWidth=2; c.stroke(); c.restore(); }
     else if(i%3===0) glowLantern(c,x,26+hash(i,9)*70,11,i%2?"#f2604c":"#ffb703",i);
     else { c.save(); c.globalAlpha=0.6; circ(c,x,y,2.6,"#ffd98a"); c.restore(); }
   }
@@ -7053,6 +7088,7 @@ function openFinalBoss(k){
   body.appendChild(finalBossCanvas(k,660,590,278));
   var rest=document.createElement("div");
   rest.innerHTML="<h3>造型</h3><p class='sub' style='margin-bottom:4px'>"+b.look+"</p>"+
+    "<h3>出场</h3><p class='sub'>"+b.entranceName+" 出场期打不着它，地面预警圈给足布防时间，现身再集火。</p>"+
     "<h3>三招轮着来</h3>"+
     b.skills.map(function(sk,i){
       return "<div class='skill-row'><span class='no' style='background:"+b.color+"'>"+(i+1)+
@@ -7883,18 +7919,53 @@ function spawn(type,opts){
   var p=posAt(e.geo,e.d), lane=Math.sin(e.wob)*10;
   e.x=p.x-p.dy*lane; e.y=p.y+p.dx*lane; e.dx=p.dx; e.dy=p.dy;
   G.enemies.push(e);
+  if(b.arch==="final"&&b.entrance) startBossEntrance(e,b);
   return e;
+}
+/* ---- 四图池终极Boss出场：破门/擂鼓/坠落/破水，出场期不移动、打不着，地面预警圈给玩家布防留招 ---- */
+var ENTRANCE_DUR={door:1.6,drum:2.0,fall:1.7,splash:1.9};
+function startBossEntrance(e,b){
+  e.state="intro"; e.introKind=b.entrance;
+  e.introDur=ENTRANCE_DUR[b.entrance]||1.6; e.stateT=e.introDur;
+  e.warnText=b.entranceName||"登场！"; e.skillT=5.5; e.phase=1;
+  SND.bossEntrance(b.entrance);
+  banner(bossFullName(e.type)+" · "+(b.entranceName||"登场！"),true);
+  toast("终极Boss出场中："+(b.entranceName||"")+" 出场期打不着它，先补塔、留冰冻和大招，现身就集火！",4200);
+}
+function bossEntranceFx(e,dt){
+  var k=e.introKind, p=1-Math.max(0,e.stateT)/e.introDur;
+  if(Math.random()>dt*22) return;
+  if(k==="door"){ burst(e.x-e.dx*40,e.y-30,"#ffffff",3,"puff");
+    burst(e.x+(Math.random()-0.5)*70,e.y+24,"#8a5a2b",2,"spark"); }
+  else if(k==="drum"){ if(Math.random()<0.35)
+    G.parts.push({x:e.x,y:e.y+24,vx:0,vy:0,life:0.6,age:0,color:"#f2604c",kind:"ring",r:60+p*170,rot:0});
+    burst(e.x+(Math.random()-0.5)*90,e.y-60-Math.random()*60,"#ffb703",2,"spark"); }
+  else if(k==="fall"){ burst(e.x+(p-0.5)*160,e.y-420*(1-p)*(1-p)-40,"#ffe29a",3,"star"); }
+  else if(k==="splash"){ burst(e.x+(Math.random()-0.5)*110,e.y+16,"#bdeaff",3,"puff");
+    if(Math.random()<0.4) G.parts.push({x:e.x,y:e.y+22,vx:0,vy:0,life:0.7,age:0,color:"#7cc7e8",kind:"ring",r:50+p*150,rot:0}); }
+}
+function bossEntranceEnd(e){
+  var b=ENEMIES[e.type], k=e.introKind;
+  G.shake=Math.max(G.shake,k==="fall"?13:k==="door"?10:8);
+  if(k==="door"){ burst(e.x,e.y-40,"#ffffff",30,"puff"); burst(e.x,e.y,"#c98d54",18,"spark"); }
+  else if(k==="drum"){ burst(e.x,e.y-70,"#f2604c",22,"spark"); burst(e.x,e.y-70,"#ffd166",16,"star"); }
+  else if(k==="fall"){ burst(e.x,e.y-20,"#ffe29a",34,"star"); burst(e.x,e.y+24,"#c9b083",20,"puff"); }
+  else { burst(e.x,e.y-10,"#bdeaff",32,"puff"); burst(e.x,e.y-30,"#7cc7e8",18,"spark"); }
+  G.parts.push({x:e.x,y:e.y+24,vx:0,vy:0,life:0.6,age:0,
+    color:{door:"#ffb703",drum:"#f2604c",fall:"#ffe29a",splash:"#7cc7e8"}[k]||"#ffd166",kind:"ring",r:190,rot:0});
+  addFloat(e.x,e.y-150,b.name+"现身，打它！","#e03a4c",27);
+  e.skillT=5.5;
 }
 function ecy(e){ return e.y-(e.type==="flyer"?46:0); } /* 敌人身体中心（飞鼠在天上） */
 function canLock(srcType,e){
-  if(e.hidden) return false;          /* 隐身/潜水锁不住 */
+  if(e.hidden||e.state==="intro") return false;          /* 隐身/潜水锁不住 */
   return canHitDomain(srcType,e);     /* 攻击域：陆地/天空/水中 */
 }
 function summonMinions(e,list){
   list.forEach(function(type,i){
     var m=spawn(type,{d:Math.max(0,e.d-46-i*52),hpMul:type==="mouse"?0.6:0.8,
       goldMul:0.35,summoned:true,geo:e.geo});
-    burst(m.x,ecy(m),isBossType(e.type)?"#ffd166":"#b07fe8",10,"puff");
+    burst(m.x,ecy(m),ENEMIES[e.type].final?({coffee:"#c98d54",city:"#f2604c",star:"#ffe29a",pool:"#7cc7e8"})[ENEMIES[e.type].final]:isBossType(e.type)?"#ffd166":"#b07fe8",10,"puff");
   });
   SND.summon(isBossType(e.type));
 }
@@ -7905,6 +7976,7 @@ function healEnemy(e,amount){
   return got;
 }
 function enemySpeedMul(e){
+  if(e.state==="intro") return 0;
   var m=1;
   if(e.state==="warn"&&(e.type==="dash"||e.type==="roller"||(ENEMIES[e.type]&&(ENEMIES[e.type].arch==="charge"||ENEMIES[e.type].arch==="quake"||ENEMIES[e.type].arch==="king"||ENEMIES[e.type].arch==="final")))) m*=0.15; /* 蹲下蓄力 */
   if(e.state==="cast") m*=0.3;                                       /* 念咒走得慢 */
@@ -7987,14 +8059,19 @@ function finalBlast(e,b){
     burst(e.x,e.y-120,"#ffe29a",30,"star");
     G.parts.push({x:e.x,y:e.y-120,vx:0,vy:0,life:0.5,age:0,color:"#ffe29a",kind:"ring",r:300,rot:0});
   }else{
-    var R=(b.final==="city"?3.15:2.7)*TILE;
+    var R=(b.final==="city"?3.15:b.final==="pool"?2.85:2.7)*TILE;
     G.towers.forEach(function(t){
       if(dist2((t.x+0.5)*TILE,(t.y+0.5)*TILE,e.x,e.y)<=R*R)
-        stun(t,b.final==="city"?1.6:2.0,b.final==="city"?"#f2604c":"#ffffff");
+        stun(t,b.final==="city"?1.6:b.final==="pool"?1.8:2.0,
+          b.final==="city"?"#f2604c":b.final==="pool"?"#7cc7e8":"#ffffff");
     });
     if(b.final==="coffee"){
       burst(e.x-90,e.y-90,"#ffffff",24,"puff"); burst(e.x+90,e.y-90,"#ffffff",24,"puff");
       burst(e.x,e.y-40,"#fff1dc",20,"puff");
+    }else if(b.final==="pool"){ /* 触手拍浪：浪圈三层外扩+水花 */
+      [0.45,0.75,1].forEach(function(f,fi){
+        G.parts.push({x:e.x,y:e.y+22,vx:0,vy:0,life:0.55+fi*0.16,age:0,color:"#7cc7e8",kind:"ring",r:R*f,rot:0}); });
+      burst(e.x,e.y-10,"#bdeaff",30,"puff"); burst(e.x,e.y-50,"#ffffff",16,"spark");
     }else{
       for(var i=0;i<26;i++)
         G.parts.push({x:e.x+(Math.random()-0.5)*R*1.7,y:e.y-190+Math.random()*60,
@@ -8002,7 +8079,7 @@ function finalBlast(e,b){
           color:i%2?"#f2604c":"#ffb703",kind:"spark",r:5+Math.random()*5,rot:0});
     }
     G.parts.push({x:e.x,y:e.y+22,vx:0,vy:0,life:0.5,age:0,
-      color:b.final==="city"?"#f2604c":"#fff1dc",kind:"ring",r:R,rot:0});
+      color:b.final==="city"?"#f2604c":b.final==="pool"?"#7cc7e8":"#fff1dc",kind:"ring",r:R,rot:0});
   }
   addFloat(e.x,e.y-170,stunned?b.skills[0].name+" · 晕了 "+stunned+" 座塔！":b.skills[0].name+"扑空啦！",
     stunned?"#c22f3d":"#178f8d",26);
@@ -8062,7 +8139,7 @@ function bossStateEnd(e,was){
     }else if(b.arch==="final"){
       if(e.castKind==="special"){
         bossShieldUp(e,b,b.final==="city"?0.14:0.12);
-        if(b.final==="coffee") healEnemy(e,e.maxHp*0.018);
+        if(b.final==="coffee"||b.final==="pool") healEnemy(e,e.maxHp*0.018);
       }else{
         summonMinions(e,finalSquad(e,b));
         addFloat(e.x,e.y-170,b.skills[1].name+"！",b.color,25);
@@ -8117,6 +8194,7 @@ function bossTick(e,dt){
       if(ph===2){
         banner(b.name+" · 二阶段！",true); SND.bossPhase(); G.shake=Math.max(G.shake,8);
         bossShieldUp(e,b,0.08);
+        burst(e.x,e.y-60,{coffee:"#ffffff",city:"#f2604c",star:"#ffe29a",pool:"#7cc7e8"}[b.final]||"#ffd166",24,b.final==="star"?"star":"puff");
         toast("二阶段："+b.name+"出招变急、随从变精锐。冰冻和大招留给预警那一下",3800);
         e.skillT=Math.min(e.skillT,2.4);
       }else bossEnrage(e,b);
@@ -8279,7 +8357,7 @@ function toggleLock(e){
 function enemyAt(px,py){
   var best=null,bd=1e18;
   G.enemies.forEach(function(e){
-    if(e.hp<=0||e.hidden||e.state==="emerge") return;
+    if(e.hp<=0||e.hidden||e.state==="emerge"||e.state==="intro") return;
     var r=isBossType(e.type)?(ENEMIES[e.type].final?86:70):e.type==="burrower"?68:e.type==="tank"?56:50;
     var d2=dist2(px,py,e.x,ecy(e)-6);
     if(d2<=r*r){
@@ -8306,6 +8384,7 @@ function updateEnemySkills(e,dt){
   var blinded=G.time<(e.blindUntil||-1)&&!isBossType(type);
   if(type==="burrower"){ if(!blinded) burrowTick(e,dt); return; } /* 墨汁致盲：拖不动猫了 */
   if(e.state){
+    if(e.state==="intro") bossEntranceFx(e,dt);
     e.stateT-=dt;
     if(e.state==="roll"&&Math.random()<dt*16) burst(e.x-e.dx*30,e.y+30,"#d8c3a5",2,"puff");
     if(e.stateT>0) return;
@@ -8328,7 +8407,8 @@ function updateEnemySkills(e,dt){
     }else if(type==="octomouse"&&was==="cast"){
       summonMinions(e,["jelly","jelly"]); e.skillT=7/(e.pwr||1);
       addFloat(e.x,e.y-64,"水母们上！","#7a3fa0",19);
-    }else if(isBossType(type)){ bossStateEnd(e,was); }
+    }else if(was==="intro"){ bossEntranceEnd(e); }
+    else if(isBossType(type)){ bossStateEnd(e,was); }
     return;
   }
   if(blinded) return; /* 致盲只哑火新技能，滚动/冲刺的计时照走，不许白嫖延长 */
@@ -8415,6 +8495,7 @@ function freezeEnemy(e,dur,chained){
 }
 function damage(e,amount,src){
   if(e.hp<=0) return;
+  if(e.state==="intro") return; /* 终极Boss出场期打不着，现身再集火 */
   if(e.type==="burrower"&&e.state==="emerge") return; /* 还在地底下，打不着 */
   if(e.type==="roller"&&e.state==="roll"){ /* 甲壳朝外：减伤 68%，毒/激光只减 40% */
     if(src==="poison"||src==="dot"||src==="laser") amount*=0.6;
@@ -9354,6 +9435,44 @@ function render(){
     drawables.push({y:e.y/TILE+(e.type==="flyer"?0.6:0.2),fn:function(){
       var boss=isBossType(e.type);
       var size=(boss?(ENEMIES[e.type].final?194:168):(ESIZE[e.type]||88))*((e.elite&&e.elite.length)?1.15:1)*(boss?Math.min(unitScale/0.78,1.07)*0.84:unitScale);
+      /* 终极Boss出场动画 + 大招地面预警圈（看得见范围，玩家能应对） */
+      var ex=e.x, ey=e.y, esize=size;
+      if(boss&&ENEMIES[e.type].final&&(e.state==="intro"||e.state==="warn")){
+        var fin=ENEMIES[e.type].final;
+        var teleCol={coffee:"#ffb703",city:"#f2604c",star:"#ffe29a",pool:"#7cc7e8"}[fin];
+        c.save();
+        if(e.state==="intro"){
+          var ip=1-Math.max(0,e.stateT)/(e.introDur||1.6), ease=1-Math.pow(1-ip,3);
+          /* 落点/登场预警圈 */
+          c.beginPath(); c.ellipse(e.x,e.y+26,86,26,0,0,7);
+          c.strokeStyle=teleCol; c.lineWidth=4; c.setLineDash([12,8]); c.lineDashOffset=-G.time*40; c.stroke(); c.setLineDash([]);
+          c.globalAlpha=0.16+0.14*Math.sin(G.time*10);
+          c.beginPath(); c.ellipse(e.x,e.y+26,86,26,0,0,7); c.fillStyle=teleCol; c.fill(); c.globalAlpha=1;
+          if(fin==="coffee"){ ex=e.x-e.dx*110*(1-ease); ey=e.y-e.dy*110*(1-ease); esize=size*(0.9+0.1*ease); }
+          else if(fin==="city"){ ey=e.y-Math.abs(Math.sin(ip*Math.PI*3))*16*(1-ip); esize=size*(0.92+0.08*ease); }
+          else if(fin==="star"){ ey=e.y-430*Math.pow(1-ip,2); ex=e.x+150*(1-ip); esize=size*(0.8+0.2*ease);
+            c.strokeStyle="rgba(255,226,154,.75)"; c.lineWidth=5; c.lineCap="round";
+            c.beginPath(); c.moveTo(ex+60,ey-90); c.lineTo(ex,ey-10); c.stroke(); }
+          else if(fin==="pool"){ ey=e.y+78*(1-ease); esize=size*(0.72+0.28*ease); c.globalAlpha=0.35+0.65*ease; }
+        }else{ /* warn：大招范围圈 */
+          var Rr=(fin==="city"?3.15:fin==="pool"?2.85:2.7)*TILE;
+          if(fin==="star"){
+            var ang=(G.time+e.wob)*0.5;
+            c.strokeStyle="rgba(255,226,154,.8)"; c.lineWidth=4; c.setLineDash([14,9]); c.lineDashOffset=-G.time*46;
+            [ang,ang+Math.PI].forEach(function(aa){
+              c.beginPath(); c.moveTo(e.x,e.y-120);
+              c.lineTo(e.x+Math.cos(aa)*5.2*TILE,e.y-120+Math.sin(aa)*5.2*TILE); c.stroke(); });
+            c.setLineDash([]);
+          }else{
+            c.beginPath(); c.ellipse(e.x,e.y+22,Rr,Rr*0.42,0,0,7);
+            c.strokeStyle=teleCol; c.lineWidth=4; c.setLineDash([14,9]); c.lineDashOffset=-G.time*46; c.stroke(); c.setLineDash([]);
+            c.globalAlpha=0.10+0.07*Math.sin(G.time*12);
+            c.beginPath(); c.ellipse(e.x,e.y+22,Rr,Rr*0.42,0,0,7); c.fillStyle=teleCol; c.fill(); c.globalAlpha=1;
+          }
+        }
+        drawEnemy(c,ex,ey,esize,e.type,G.time+e.wob,e.dx<-0.3,e.flash,frozen||G.time<e.freezeUntil,G.time<e.slowUntil,G.time<e.dotUntil,e);
+        c.restore();
+      }else
       drawEnemy(c,e.x,e.y,size,e.type,G.time+e.wob,e.dx<-0.3,e.flash,frozen||G.time<e.freezeUntil,G.time<e.slowUntil,G.time<e.dotUntil,e);
       if((e.hp<e.maxHp||e.type==="burrower")&&!boss&&!e.hidden&&e.state!=="emerge"){
         var w2=(e.type==="tank"||e.type==="armor")?54:42, bx=e.x-w2/2, by=ecy(e)-size*0.62;
@@ -9432,7 +9551,7 @@ function render(){
         c.restore();
       }
       /* 技能预警：鼠王喊出招名，小怪头上冒感叹号 */
-      if((e.state==="warn"||e.state==="cast")&&e.warnText){
+      if((e.state==="warn"||e.state==="cast"||e.state==="intro")&&e.warnText){
         var wy=Math.max(boss?76:26,ecy(e)-size*0.72-10+Math.sin(G.time*12)*3);
         c.save();
         if(boss){
