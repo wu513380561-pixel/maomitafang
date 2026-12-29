@@ -1330,7 +1330,8 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     <ul>
       <li><b>狸花弓箭手</b>：防空专精，只打天空（飞鼠、乌鸦），射程只输狙击。2 级一次两箭；升 3 级时二选一——<b>连珠箭</b>一次三箭清鸟群，或<b>穿云箭</b>一箭穿透一整排飞鼠。选了不能改，想换就卖了重放。</li>
       <li><b>天气</b>在选英雄时定：随机、晴、雨、雪、雾、雷。天气对每只猫的影响不一样（±10~20%），有些猫完全不受影响：比如晴天猫爪弓箭手狙击变强、冰霜被晒化；雨天毒雾水猫变强、鱼骨榴弹受潮；雪天冰霜激光狙击变强、猫爪毛线手冻僵；雾天只有激光穿雾变强、多数猫射程变短，狙击弓箭手毒雾不受影响；雷天激光电鳗变强、毛线哈吉米受扰。选天气面板和点任意猫塔都能看到它自己的加成/削弱/不受影响，融合猫按主形态算。老鼠也吃天气：雨天飞鼠飞不动，雪天全场变慢，雾天隐身鼠更难抓但金币多给，雷天落雷劈老鼠。每日挑战天气按日期固定，无尽每 7 波换一次天。</li>
-      <li><b>Boss 出场</b>：每只鼠王登场都有 1 秒出场动画（砸地/烟雾/破门/擂鼓/坠落/破水）+名字横幅，出场期打不着它、它也不动，落地现身就集火。</li>
+      <li><b>Boss 出场</b>：每只鼠王登场都有 1 秒出场动画（砸地/烟雾/破门/擂鼓/坠落/破水）+名字横幅+<b>进场台词气泡</b>（每只一句，终极鼠皇和一只耳/舅舅专属），出场期打不着它、它也不动，落地现身就集火。Boss 全体<b>移速 -20%、血量 +500</b>（一只耳 2000 血），走得慢但更耐打，减速和集火窗口更长。</li>
+      <li><b>护甲与穿甲</b>：老鼠分<b>无甲/轻甲（减伤 10–15%）/中甲（20–30%）/重甲（55%，铁甲/砖墙/螃蟹）</b>，Boss 自带 10–30% 护甲。猫咪带<b>穿甲</b>：激光、毒雾 100% 无视护甲（对重甲还额外 +50%），狙击 90%、珊瑚 80%、电鳗 70%、弓箭手 60%、榴弹/鲸鱼/烟花 50–60%，猫爪鱼骨冰霜 20–30%，毛线胶水寒风奶瓶招财 0%。图鉴卡面和点猫面板都标了护甲/穿甲值。重甲最高只减 55%，没穿甲也打得动，就是慢——重甲多了就补激光毒雾。</li>
       <li><b>英雄双技能学习</b>：每位英雄自带两个技能——大招（Q）和二技能（E）：主英雄冰棱齐射、布丁招财铃、芝麻手里剑雨、奶盖珍珠奶茶、承太喵砸瓦鲁多·时停 5 秒无伤害全鼠静止（左上角有倒计时，猫照常攻击）（大招欧拉欧拉连打）。二技能开局未学习，点英雄头像在<b>技能学习</b>里花 80 金币学；两个技能各能升到 Lv.3（130/190 金币，需英雄 Lv.2/Lv.4），升级效果更强、冷却更短。学习只在本局内生效。</li>
       <li><b>一波比一波难</b>：每一关老鼠<b>数量逐波增加、同场种类不回落、总血量至少 +5%/波、移速和精英率随波次递增</b>，最后一波数量和总血量都是全关最高，鼠王亲征。别把钱攒到最后，防线要跟着波次一起长。</li>
       <li><b>第 8 波新鼠洞</b>：猫咪露台、喷泉庭院、河畔桥、烽火台、星空露台、潮汐船坞这 6 关，第 7 波会先在草地上标出红色预警，第 8 波地面裂开新鼠洞（洞开在原本能放猫的空地上，已有猫的格子不会被选）。约三分之一陆鼠改从新洞抄近道汇入主路，洞格和新路线之后不能放猫——预警一出就提前在汇合口补防线。</li>
@@ -2128,7 +2129,7 @@ function mapRoster(mapIdx){ return ENEMY_KEYS.filter(function(k){ return enemyAl
 /* 三十只专属鼠王：六种打法 + 三只三阶段最终鼠皇，每只配色、喊话、随从都不同 */
 (function(){
   function B(key,d){
-    d.boss=1; d.hp=2000; d.dmg=d.dmg||10; d.gap=1; d.note="漏掉扣 "+d.dmg+" 血";
+    d.boss=1; d.hp=2000; d.dmg=d.dmg||10; d.gap=1; d.speed=(d.speed||0.5)*0.8; /* Boss 全体降速 20% */ d.note="漏掉扣 "+d.dmg+" 血";
     ENEMIES[key]=d;
   }
   B("boss1",{name:"团团",title:"花园鼠王",role:"召唤 · 狂暴",color:"#2e7d55",speed:0.54,gold:320,map:0,arch:"summon",art:"boss1",hpMul:0.92,
@@ -2344,6 +2345,75 @@ var BOSS_KEYS=["boss1","boss_cafealley","boss_oneear","boss_glass","boss_terrace
 var FINAL_BOSS_KEYS=["boss_final_coffee","boss_final_city","boss_final_star","boss_octoking"];
 function isBossType(t){ return !!(ENEMIES[t]&&ENEMIES[t].boss); }
 function bossFullName(t){ return ENEMIES[t].title+"·"+ENEMIES[t].name; }
+/* ===== 护甲与穿甲（2026-12-29）=====
+   老鼠护甲 = 物理减伤百分比，分无甲/轻甲/中甲/重甲四档；
+   猫咪穿甲 = 无视护甲的百分比（100 = 完全无视）。
+   重甲最高 55% 减伤，无穿甲的猫照样打得动，只是慢；毒/激光全穿甲且对重甲额外 +50%。 */
+var ENEMY_ARMOR={armor:55,brick:55,crab:55,
+  tank:25,roller:30,shieldbearer:30,pirate:20,burrower:20,
+  crow:15,lantern:15,drum:15,gong:15,eclipse:15,foam:10,summoner:10,moon:10,octomouse:10,steam:10};
+function enemyArmor(type){
+  if(ENEMY_ARMOR[type]!==undefined) return ENEMY_ARMOR[type];
+  var b=ENEMIES[type];
+  if(b&&b.boss){
+    if(type==="boss_oneear") return 10;
+    if(type==="boss_south") return 25;
+    if(b.final) return 30;
+    if(b.arch==="king") return 30;
+    if(b.arch==="quake"||b.arch==="charge") return 25;
+    return 20;
+  }
+  return 0;
+}
+function armorTier(a){ return a<=0?"无甲":a<=15?"轻甲":a<=30?"中甲":"重甲"; }
+function armorLabel(type){ var a=enemyArmor(type); return a<=0?"无甲":armorTier(a)+" · 减伤 "+a+"%"; }
+function armorShort(type){ var a=enemyArmor(type); return a<=0?"护甲 无":"护甲 "+armorTier(a).charAt(0)+a+"%"; }
+var CAT_PIERCE={paw:20,fish:30,yarn:0,laser:100,sniper:90,grenade:50,poison:100,frost:30,archer:60,
+  hajimi:10,puffer:40,eel:70,octocat:40,whale:50,magnet:20,banker:0,kite:40,coral:80,rocket:60,
+  medic:0,glue:0,coldwind:20,
+  f_pawlaser:100,f_aurora:50,f_deepsea:60,f_toxicfish:100,f_glacier:50,f_venomsniper:100,
+  yukino:60,yukino2:60,pudding:30,zhima:70,zhima2:70,naigai:30,jotaro:80,
+  dot:100,lightning:70,skill:50,feature:50,hexboom:50};
+function pierceOf(src){ return CAT_PIERCE[src]!==undefined?CAT_PIERCE[src]:30; }
+function pierceLabel(type){ var v=pierceOf(type); return v>=100?"穿甲 100%（无视护甲）":"穿甲 "+v+"%"; }
+/* Boss 进场台词：每只一句，图池/性格专属，终极Boss与一只耳/舅舅专属 */
+var BOSS_LINES={
+ boss1:"花园是我的，咖啡馆也是我的！",
+ boss_cafealley:"这条巷子，我说了算！",
+ boss_oneear:"哼，当年那只耳朵，今天连本带利讨回来！",
+ boss_south:"外甥别怕，舅舅来了——猫呢？先让我尝一只！",
+ boss_glass:"温室的花都给我让路！",
+ boss_terrace:"晒着太阳打架，最舒服了！",
+ boss_bakery:"刚出炉的鼠王，小心烫爪！",
+ boss_warehouse:"仓库里的豆子，一颗都不许动！",
+ boss_fountain:"喷泉的水，浇不灭我的野心！",
+ boss_bar:"吧台最后一杯，是我的！",
+ boss_final_coffee:"蒸汽全开！这家咖啡馆，归我摩卡了！",
+ boss2:"铁头一撞，巷口无猫！",
+ boss_market:"夜市的灯，照不到我！",
+ boss_wall:"城墙在我背上，谁推得动？",
+ boss_river:"这座桥，今天只许老鼠过！",
+ boss_oldstreet:"青石板下，埋着我的王座！",
+ boss_theatre:"好戏开场，主角是我！",
+ boss_temple:"庙会这么热闹，怎么能少了我！",
+ boss_beacon:"烽火点起来，猫都退下！",
+ boss_dock:"码头的货，连船一起归我！",
+ boss_final_city:"擂鼓！镇岳在此，城门不开！",
+ boss3:"月亮底下，我才是王！",
+ boss_clock:"当——钟声敲响，猫的末日到了！",
+ boss_star:"星尘为我让路！",
+ boss_cloud:"云端之上，飞鼠听令！",
+ boss_moon:"天台的月亮，只照我一只鼠！",
+ boss_meteor:"流星划过，许愿吧——愿你们投降！",
+ boss_cable:"缆车到站，全是我的兵！",
+ boss_galaxy:"银河再大，也装不下我的野心！",
+ boss_light:"灯塔的光，照亮我的王座！",
+ boss_final_star:"星穹之下，众猫低头！",
+ boss_pool:"整池荷叶，都是我的地盘！",
+ boss_dock2:"黑帆升起，池子归海盗了！",
+ boss_octoking:"深水听令！八条触手，一起拍碎你们！"
+};
+function bossLine(type){ return BOSS_LINES[type]||"鼠王驾到！"; }
 var GROUND_ONLY={paw:1,grenade:1,poison:1}; /* 兼容旧引用，真正的判定走 TOWER_DOMAINS */
 
 /* 三张原图保留手写波表；其余关按本关主打敌人生成（种子固定，预览即实况），
@@ -2487,8 +2557,8 @@ function waveTotalHp(map,w,wave){
   wave.forEach(function(g){
     var b=ENEMIES[g[0]];
     hp+=isBossType(g[0])
-      ? (g[0]==="boss_oneear" ? g[1]*(1500+(2050+w*410)*map.hp*1.32*0.62*(1+lt*0.12)) /* 本体1500+二阶段舅舅 */
-                           : g[1]*(2050+w*410)*map.hp*1.32*(b.hpMul||0.88)*(1+lt*0.12))
+      ? (g[0]==="boss_oneear" ? g[1]*(2000+(2050+w*410)*map.hp*1.32*0.62*(1+lt*0.12)+500) /* 本体2000+二阶段舅舅(+500) */
+                           : g[1]*((2050+w*410)*map.hp*1.32*(b.hpMul||0.88)*(1+lt*0.12)+500))
       : g[1]*b.hp*hpScale(map,w);
   });
   return hp;
@@ -7944,7 +8014,7 @@ function renderFinalBosses(){
     var body=document.createElement("div"); body.className="fbody";
     body.innerHTML="<h3>"+bossFullName(k)+"</h3>"+
       "<span class='where'>"+POOLS[MAPS[b.map].pool].name+" · 第 "+(b.map+1)+" 关 · "+MAPS[b.map].name+"</span>"+
-      "<p><b>血量约 "+bossCodexHp(k)+"</b> · "+b.skills.map(function(sk){return sk.name}).join(" · ")+"<br>"+b.passive+"</p>"+
+      "<p><b>血量约 "+bossCodexHp(k)+"</b> · 护甲 "+armorLabel(k)+" · "+b.skills.map(function(sk){return sk.name}).join(" · ")+"<br>「"+bossLine(k)+"」<br>"+b.passive+"</p>"+
       "<span class='see'>看大图模型</span>";
     d.appendChild(body);
     d.addEventListener("click",function(){ audio(); SND.click(); openFinalBoss(k); });
@@ -7953,13 +8023,13 @@ function renderFinalBosses(){
 }
 
 /* ---- 图鉴卡牌：稀有度/星级/卡面数值 ---- */
-function bossCodexHp(k){ /* 图鉴血量：按该关最后一波实战公式估算（一只耳固定 1500） */
-  if(k==="boss_oneear") return 1500;
+function bossCodexHp(k){ /* 图鉴血量：按该关最后一波实战公式估算+500（一只耳固定 2000） */
+  if(k==="boss_oneear") return 2000;
   var b=ENEMIES[k], map=MAPS[b.map], w=map.waves;
   var lt=(typeof levelThreatOf==="function")?levelThreatOf(map):0;
   var hp=(2050+w*410)*map.hp*1.32*(b.hpMul||0.88)*(1+lt*0.12);
   if(typeof waveHpMul==="function") hp*=waveHpMul(b.map,w);
-  return Math.round(hp);
+  return Math.round(hp)+500;
 }
 function tcgRarityCat(k){ var b=TOWERS[k], u=CAT_UNLOCK[k]||0;
   if(FUSIONS[k]||b.cost>=160||u>=24) return 5;
@@ -8011,11 +8081,11 @@ function renderMenu(){
     drawCat(c,104,108,168,k,1,1.4,0);
     d.appendChild(cv);
     tcgDecorate(d,tcgRarityCat(k),
-      ["生命 ∞","攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","射程 "+b.range.toFixed(1)],
+      ["生命 ∞","攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","射程 "+b.range.toFixed(1),"穿甲 "+pierceOf(k)+"%"],
       !catUnlocked(k),catUnlockText(k));
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+b.role+"</span><p>"+b.desc+
-      '</p><div class="pass">'+domainBadge(k)+(b.water?" 只能放在蓝色水格":"")+"</div>"+
+      '</p><div class="pass">'+domainBadge(k)+" "+pierceLabel(k)+(b.water?" 只能放在蓝色水格":"")+"</div>"+
       '<div class="price">'+(catUnlocked(k)?'<span class="coin"></span> '+b.cost:"🔒 "+catUnlockText(k))+"</div>";
     d.appendChild(rest); cx.appendChild(d);
   });
@@ -8025,7 +8095,7 @@ function renderMenu(){
     var cv=miniCanvas(208,208), c=cv.getContext("2d");
     drawCat(c,104,110,172,k,1,1.4,0);
     d.appendChild(cv);
-    tcgDecorate(d,5,["生命 ∞","攻 "+b.dmg,"速 "+b.rate.toFixed(1)+"/秒","大招 "+b.cd+"秒"],false,"");
+    tcgDecorate(d,5,["生命 ∞","攻 "+b.dmg,"速 "+b.rate.toFixed(1)+"/秒","大招 "+b.cd+"秒","穿甲 "+pierceOf(k)+"%"],false,"");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+escapeHtml(b.name)+'</h3><span class="role" style="background:'+b.color+'">'+b.title+"</span>"+
       '<p>'+b.quote+'</p><div class="skill-line"><b style="background:'+b.color+'">'+b.skill+"</b> "+b.skillDesc+"</div>"+
@@ -8042,11 +8112,11 @@ function renderMenu(){
     d.appendChild(cv);
     var unseen=highestCleared()<(ENEMY_UNLOCK[k]||1)-1;
     tcgDecorate(d,tcgRarityEnemy(k),
-      ["血量 "+b.hp,"速 "+SPD(b.speed),"漏 -"+b.dmg+"♥","金币 "+b.gold],
+      ["血量 "+b.hp,"速 "+SPD(b.speed),"漏 -"+b.dmg+"♥","金币 "+b.gold,armorShort(k)],
       unseen,"第 "+ENEMY_UNLOCK[k]+" 关登场");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+b.role+"</span>"+
-      '<div class="pass"><span class="dom-badge" style="background:'+DOMAIN_COLOR[enemyDomainOf(k)]+'">'+DOMAIN_NAME[enemyDomainOf(k)]+'敌人</span></div>'+
+      '<div class="pass"><span class="dom-badge" style="background:'+DOMAIN_COLOR[enemyDomainOf(k)]+'">'+DOMAIN_NAME[enemyDomainOf(k)]+'敌人</span> 护甲 '+armorLabel(k)+'</div>'+
       (k==="burrower"?'<div class="stat-row"><span>血 '+b.hp+'</span><span>地底偷袭</span><span>拖走一只猫</span><span>'+b.gold+' 金币+必掉</span></div>'
         :'<div class="stat-row"><span>血 '+b.hp+'</span><span>速 '+SPD(b.speed)+'</span><span>漏怪 -'+b.dmg+'♥</span><span>'+b.gold+' 金币</span></div>')+
       (b.skill!=="无"?'<div class="line"><b style="background:'+b.color+'">技能</b> '+b.skill+"</div>":"")+
@@ -8063,14 +8133,15 @@ function renderMenu(){
     var cv=miniCanvas(250,250), c=cv.getContext("2d");
     drawEnemy(c,125,144,230,k,1.2,false,0,false,false);
     d.appendChild(cv);
-    tcgDecorate(d,5,["血量 "+bossCodexHp(k),"第 "+(b.map+1)+" 关","漏 -"+b.dmg+"♥","奖金 "+b.gold],
+    tcgDecorate(d,5,["血量 "+bossCodexHp(k),"第 "+(b.map+1)+" 关","漏 -"+b.dmg+"♥","奖金 "+b.gold,armorShort(k)],
       highestCleared()<b.map,"通关第 "+b.map+" 关见");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+bossFullName(k)+'</h3><span class="where">第 '+(b.map+1)+" 关 · "+MAPS[b.map].name+" · "+b.role+"</span>"+
       '<div class="line"><b>技能</b> '+b.skill+"</div>"+
       '<div class="line"><b>被动</b> '+b.passive+"</div>"+
       '<div class="line counter">'+b.counter+"</div>"+
-      '<div class="line"><b>血量</b> 约 '+bossCodexHp(k)+'（该关最后一波）· 漏掉扣 '+b.dmg+" 血 · 拍扁奖 "+b.gold+" 金币、全部技能冷却清零</div>";
+      '<div class="line"><b>血量</b> 约 '+bossCodexHp(k)+'（该关最后一波）· 护甲 '+armorLabel(k)+' · 漏掉扣 '+b.dmg+" 血 · 拍扁奖 "+b.gold+" 金币、全部技能冷却清零</div>"+
+      '<div class="line"><b>进场台词</b> 「'+bossLine(k)+'」</div>';
     d.appendChild(rest); bcx.appendChild(d);
   });
   var er=$("enemyRow"); er.innerHTML="";
@@ -8090,7 +8161,7 @@ function renderMenu(){
     var cv=miniCanvas(240,208); drawCat(cv.getContext("2d"),112,108,168,k,3,1.4,0);
     cv.style.width="120px"; cv.style.height="104px";
     d.appendChild(cv);
-    tcgDecorate(d,5,["生命 ∞","攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","融合 "+FUSION_COST],false,"");
+    tcgDecorate(d,5,["生命 ∞","攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","融合 "+FUSION_COST,"穿甲 "+pierceOf(k)+"%"],false,"");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+TOWERS[f.a].name+" + "+TOWERS[f.b].name+"</span><p>"+b.desc+"</p>"+
       '<div class="pass">'+domainBadge(k)+'</div><div class="price">满级相邻 · <span class="coin"></span> '+FUSION_COST+"</div>";
@@ -8485,7 +8556,7 @@ function popChip(id,cls){
 /* selection sheet */
 function statLine(type,level,branch,train){
   var s=towerStats(type,level,branch,train), b=TOWERS[type];
-  var parts=["伤害 <b>"+Math.round(s.dmg)+"</b>","攻速 <b>"+s.rate.toFixed(1)+"/秒</b>","射程 <b>"+(s.range/TILE).toFixed(1)+"</b>"];
+  var parts=["伤害 <b>"+Math.round(s.dmg)+"</b>","攻速 <b>"+s.rate.toFixed(1)+"/秒</b>","射程 <b>"+(s.range/TILE).toFixed(1)+"</b>","穿甲 <b>"+pierceOf(t.type)+"%</b>"];
   if(b.splash) parts.push((type==="poison"?"毒雾":"溅射")+" <b>"+(s.splash/TILE).toFixed(1)+" 格</b>");
   if(b.slow) parts.push("减速 <b>"+Math.round((1-s.slow)*100)+"%</b>");
   if(s.crit>0.005) parts.push("暴击 <b>"+Math.round(s.crit*100)+"% ×"+s.critMul.toFixed(1)+"</b>");
@@ -8782,7 +8853,8 @@ function spawn(type,opts){
     ? (2050+G.wave*410)*G.map.hp*1.32*(b.hpMul||0.88)*(opts.hpMul||1)*(1+lt*0.12)
     : b.hp*scale*(opts.hpMul||1))*modeHp;
   if(G.mode!=="daily"&&G.wave<=G.map.waves) hp*=waveHpMul(G.idx,G.wave); /* 波次递进总血量校正 */
-  if(type==="boss_oneear"&&G.mode!=="daily"&&G.wave<=G.map.waves) hp=1500; /* 一只耳固定 1500 血（本体小，难点在舅舅） */
+  if(isBossType(type)) hp+=500; /* Boss 全体血量 +500 */
+  if(type==="boss_oneear"&&G.mode!=="daily"&&G.wave<=G.map.waves) hp=2000; /* 一只耳固定 2000 血（1500+500，本体小，难点在舅舅） */
   var e={id:G.uid++,type:type,hp:hp,maxHp:hp,d:opts.d||0,elite:[],ate:0,
     pwr:1+lt*0.18+Math.max(0,G.wave-6)*0.02, /* 技能强度：回血更猛、召唤更勤 */
     speed:b.speed*(0.96+Math.random()*0.08)*(G.mods?G.mods.enemySpeed:1)*(eOver?1+Math.min(0.5,eOver*0.02):1)*
@@ -8864,7 +8936,7 @@ function spawn(type,opts){
   e.x=p.x-p.dy*lane; e.y=p.y+p.dx*lane; e.dx=p.dx; e.dy=p.dy;
   G.enemies.push(e);
   if(b.boss&&!opts.noIntro) startBossEntrance(e,b); /* 所有Boss 1 秒出场动画 */
-  if(opts.drop){ e.state="intro"; e.introKind="drop"; e.introDur=1.0; e.stateT=1.0; e.warnText="舅舅来了！"; }
+  if(opts.drop){ e.state="intro"; e.introKind="drop"; e.introDur=1.0; e.stateT=1.0; e.warnText="「"+bossLine(type)+"」"; e.introLine=bossLine(type); }
   return e;
 }
 /* ---- 四图池终极Boss出场：破门/擂鼓/坠落/破水，出场期不移动、打不着，地面预警圈给玩家布防留招 ---- */
@@ -8875,10 +8947,10 @@ function startBossEntrance(e,b){
   var gen=BOSS_INTRO_BY_ARCH[b.arch]||["smash","砸地登场！"];
   e.state="intro"; e.introKind=b.entrance||gen[0];
   e.introDur=1.0; e.stateT=1.0;
-  e.warnText=b.entranceName||gen[1]; e.phase=1;
+  e.warnText="「"+bossLine(e.type)+"」"; e.introLine=bossLine(e.type); e.phase=1; /* 进场台词气泡 */
   if(b.arch==="final") e.skillT=5.5;
   SND.bossEntrance(e.introKind);
-  banner(bossFullName(e.type)+" · "+e.warnText,true); /* 名字横幅 */
+  banner(bossFullName(e.type)+" · "+(b.entranceName||gen[1]),true); /* 名字横幅 */
   if(b.arch==="final")
     toast("终极Boss出场中："+e.warnText+" 出场期打不着它，先补塔、留冰冻和大招，现身就集火！",4200);
 }
@@ -9644,11 +9716,16 @@ function damage(e,amount,src){
   }
   if(isBossType(e.type)&&G.mods) amount*=G.mods.bossDmg;
   if(e.type==="bean"&&src!=="dot") e.hasteUntil=G.time+1.6; /* 咖啡因：挨打就亢奋 */
-  if(e.type==="armor"||e.type==="brick"||e.type==="crab"){ /* 铁甲/砖墙/蟹壳：减伤 55%，毒/激光穿甲 +50% */
-    if(src==="poison"||src==="dot"||src==="laser") amount*=1.5;
-    else{
-      amount*=(curWeather()==="snow"?0.32:0.45); /* 雪天冰甲：物理再打折，毒/激光照样穿 */
-      if(src!=="dot"&&Math.random()<0.1) addFloat(e.x,e.y-58,"叮！","#66738c",17);
+  if(!(e.type==="roller"&&e.state==="roll")){ /* 护甲系统：减伤被穿甲抵消，滚动甲壳单独算不叠加 */
+    var armorV=enemyArmor(e.type), pierceV=pierceOf(src);
+    if(armorV>0){
+      var effArmor=armorV*(1-pierceV/100);
+      if(curWeather()==="snow"&&armorV>=40) effArmor=Math.min(68,effArmor+13); /* 雪天冰甲更硬 */
+      amount*=1-effArmor/100;
+      if(src==="poison"||src==="dot"||src==="laser"){
+        if(armorV>=40) amount*=1.5; /* 毒/激光全穿甲，对重甲额外 +50% */
+      }else if(src!=="dot"&&armorV>=40&&Math.random()<0.1)
+        addFloat(e.x,e.y-58,pierceV>=50?"穿甲！":"叮！","#66738c",17);
     }
   }
   if(e.shield>0&&src!=="dot"){ /* 护盾先吃伤害，中毒绕得过去 */
