@@ -17,7 +17,7 @@
   --line:#2c2140; --shadow:0 4px 0 rgba(44,33,64,.9);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html,body{margin:0;overflow-x:hidden}
 body{
   font-family:"Noto Sans SC",system-ui,sans-serif;color:var(--ink);
   background:
@@ -115,6 +115,36 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 #finalBossBody .skill-row b{display:block;font-size:15px}
 #finalBossBody .skill-row p{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink2);font-weight:600}
 @media (max-width:900px){.final-grid{grid-template-columns:1fr}}
+
+
+/* ---- 图鉴卡牌化 TCG ---- */
+.tcg-card{position:relative;overflow:hidden;cursor:pointer;transform-style:preserve-3d}
+.tcg-card::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:var(--tcg,#9aa3b5);z-index:2}
+.tcg-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);pointer-events:none;z-index:3}
+.tcg-card:hover::after{transform:translateX(120%);transition:transform .7s ease}
+.tcg-r2{--tcg:#9aa3b5;border-color:#9aa3b5!important}
+.tcg-r3{--tcg:#3d9bc4;border-color:#3d9bc4!important;box-shadow:0 5px 0 rgba(61,155,196,.55)}
+.tcg-r4{--tcg:#9a5fc0;border-color:#9a5fc0!important;box-shadow:0 5px 0 rgba(154,95,192,.6),0 0 14px rgba(154,95,192,.35)}
+.tcg-r5{--tcg:#e8a90c;border-color:#e8a90c!important;box-shadow:0 5px 0 rgba(232,169,12,.65),0 0 18px rgba(255,183,3,.45);background:linear-gradient(180deg,#fff8e2,var(--paper) 55%)}
+.boss-card.tcg-r5{background:linear-gradient(180deg,#4a3566,#2b2145)}
+.tcg-stars{color:#ffb703;font-size:14px;letter-spacing:2px;line-height:1.25;text-shadow:0 1px 0 rgba(44,33,64,.35)}
+.tcg-stars .off{color:rgba(150,140,170,.4);text-shadow:none}
+.tcg-rarity{display:inline-block;font-size:10.5px;font-weight:900;color:#fff;background:var(--tcg);border-radius:999px;padding:1px 9px;margin:2px 0 4px}
+.tcg-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.tcg-stats span{background:rgba(255,255,255,.75);border:1.5px solid rgba(44,33,64,.25);border-radius:9px;font-size:11px;font-weight:900;padding:2px 2px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.boss-card .tcg-stats span{background:rgba(255,255,255,.12);color:#efe8ff;border-color:rgba(255,209,102,.45)}
+.tcg-art{position:relative}
+.tcg-locked canvas{filter:grayscale(1);opacity:.45}
+.tcg-locked h3{color:#8a8296}
+.tcg-lock{position:absolute;top:16px;right:8px;z-index:4;background:rgba(44,33,64,.88);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:3px 10px;border:2px solid #fff}
+.tcg-flip{animation:tcgFlip .45s ease}
+@keyframes tcgFlip{0%{transform:rotateY(0)}50%{transform:rotateY(88deg) scale(1.04)}100%{transform:rotateY(0)}}
+@media (max-width:899px){
+  .tcg-stats{gap:3px}.tcg-stats span{font-size:9.5px;padding:1px 1px;border-radius:7px}
+  .tcg-stars{font-size:11px;letter-spacing:1px}
+  .tcg-rarity{font-size:9.5px;padding:0 7px}
+  .tcg-lock{font-size:9.5px;top:12px;right:5px;padding:2px 7px}
+}
 
 /* ---------- game ---------- */
 #game{height:100dvh;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -1046,6 +1076,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
 #waveInfo span{color:var(--ink2);font-weight:700}
 #waveInfo b{color:#c22f3d}
 @media (max-width:640px){
+  .lobby-top{margin:0 -10px;padding-left:10px;padding-right:10px}
   .lobby-logo{font-size:20px}
   .res-chip{font-size:12.5px;padding:3px 10px 3px 4px;min-height:32px}
   .res-chip .ric{width:22px;height:22px;font-size:12px}
@@ -1096,10 +1127,10 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   <div class="section-head"><h2>金币特训 · 无尽海克斯</h2><span>每只猫 10 点自由加点 · 无尽每 4 波银 / 金 / 棱彩三选一 · 能刷新</span></div>
   <section id="hexCodex"></section>
 
-  <div class="section-head"><h2>英雄出战</h2><span>五位英雄 · 每局选一位 · 可移动站位 · 打怪升级 · 双技能学习</span></div>
+  <div class="section-head"><h2>英雄出战</h2><span>传说卡牌 · 点卡翻开详情 · 五位英雄 · 每局选一位 · 可移动站位 · 打怪升级 · 双技能学习</span></div>
   <section class="codex" id="heroCodex"></section>
 
-  <div class="section-head"><h2>猫咪防线</h2><span>二十只猫 · 哈吉米唱歌打群+卖萌定身 · 陆地 / 天空 / 双栖 / 水中四种攻击域</span></div>
+  <div class="section-head"><h2>猫咪防线</h2><span>卡牌图鉴 · 点卡翻开详情 · 二十只猫 · 哈吉米唱歌打群+卖萌定身 · 陆地 / 天空 / 双栖 / 水中四种攻击域</span></div>
   <section class="codex" id="codex"></section>
 
   <div class="section-head"><h2>地图特色玩法 · 精英老鼠</h2><span>掉落要亲手点着捡，拖久了被老鼠偷吃 · 越往后老鼠越硬越快，精英越多</span></div>
@@ -1111,7 +1142,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   <div class="section-head"><h2>天气模式</h2><span>开战前选，或交给老天爷随机 · 无尽每 7 波换一次天</span></div>
   <section class="weather-grid" id="weatherCodex"></section>
 
-  <div class="section-head"><h2>老鼠大军</h2><span>十三路陆空敌人加四种水鼠 · 滚动鼠滚着超硬，遁地鼠钻出来抓猫 · 认准克制再摆塔</span></div>
+  <div class="section-head"><h2>老鼠大军</h2><span>卡牌图鉴 · 点卡翻开详情 · 十三路陆空敌人加四种水鼠 · 滚动鼠滚着超硬，遁地鼠钻出来抓猫 · 认准克制再摆塔</span></div>
   <section class="codex" id="enemyCodex"></section>
 
   <div class="section-head"><h2>四图池终极鼠皇</h2><span>每图池最后一关 · 出场、特效、技能各不同 · 三阶段轮招 · 点卡片看大图模型和技能</span></div>
@@ -1279,8 +1310,9 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     </ul>
     <h3>每关一只鼠王</h3>
     <ul>
-      <li>六种打法：<b>召唤狂暴</b>（团团、双双、云团喊飞鼠）、<b>护盾冲锋</b>（灰尾、铁头、浪浪）、<b>隐身回血</b>（灯笼、夜影、星尘）、温室<b>藤藤</b>全场治疗、城墙<b>砖砖</b>和钟楼<b>当当</b>震晕身边的塔，灯塔<b>灯皇</b>三招轮着来。</li>
+      <li>六种打法：<b>召唤狂暴</b>（团团、一只耳、云团喊飞鼠）、<b>护盾冲锋</b>（灰尾、铁头、浪浪）、<b>隐身回血</b>（灯笼、夜影、星尘）、温室<b>藤藤</b>全场治疗、城墙<b>砖砖</b>和钟楼<b>当当</b>震晕身边的塔，灯塔<b>灯皇</b>三招轮着来。</li>
       <li><b>四只终极鼠皇</b>（每图池最后一关，体型大一圈、三阶段，出场各不同）：<b>摩卡</b>撞破蒸汽门登场，蒸汽喷射+咖啡豆召唤+奶泡护盾；<b>镇岳</b>擂鼓三通踏步登场，灯笼火雨+擂鼓召唤+砖墙厚盾；<b>星澜</b>乘流星从天坠落，光束扫射（真按光束方向扫，看得见就躲得开）+流星召唤+星尘隐身回血；<b>深澜</b>破水而出，触手拍浪+漩涡召唤+泡泡盾回血。出场和大招都有地面预警圈，预警时冰冻/大招留给它现身那一下。血量 65% 进二阶段套盾提速，35% 狂暴。菜单「四图池终极鼠皇」能点开看大图模型。</li>
+      <li><b>第 3 关双阶段 Boss</b>：咖啡馆后院的鼠王是<b>一只耳</b>（只剩一只耳朵，另一只缠绷带）。打死它会大喊「<b>舅舅！</b>」，<b>南方大老鼠</b>（吃猫鼠）从它倒下的位置从天而降——<b>两只都打死才算过关</b>。南方大老鼠每 <b>15 秒</b>吃掉附近（2.8 格内）的一只猫塔，吃掉后<b>回血 12%、体型变大</b>（最多 5 次）；吃之前有 1.2 秒预警，附近没猫时顺延不浪费，<b>英雄它吃不动</b>。塔别全堆它路边，预警就冰冻集火，被吃的格子立刻补猫。</li>
       <li>鼠王出招前头上会冒<b>预警</b>，冰冻和英雄大招留到那一刻。拍扁鼠王拿大笔金币，全部技能冷却清零；普通鼠王漏掉扣 10 点生命，最终鼠皇扣 12 点。</li>
     </ul>
 
@@ -1549,7 +1581,7 @@ var MAPS=[
   path:[[1,-1],[1,8],[4,8],[4,2],[7,2],[7,10]],
   path2:[[2,-1],[2,7],[5,7],[5,3],[6,3],[6,9],[7,9],[7,10]], blocks:[[0,10],[8,0],[5,10],[8,5]],
   c:{a:"#e0c39c",b:"#d8ba92",path:"#f4e3c2",pathEdge:"#b98d5f",stone:"#e6cf9f",decor:"#2e7d55"}},
- {name:"咖啡馆后院", pool:0, route:"双入口汇合", desc:"后门和侧门同时进鼠！两路在院子中间汇合，汇合口就是命门。", waves:9, hp:1.36, gold:290, theme:"backyard", focus:["speedy","cheese"],
+ {name:"咖啡馆后院", pool:0, route:"双入口汇合", desc:"后门和侧门同时进鼠！两路在院子中间汇合。最后一波是一只耳——打死它还会喊来舅舅南方大老鼠，它会吃猫！", waves:9, hp:1.36, gold:290, theme:"backyard", focus:["speedy","cheese"],
   path:[[1,-1],[1,3],[4,3],[4,5],[7,5],[7,8],[1,8],[1,10]],
   path2:[[7,-1],[7,3],[4,3],[4,5],[7,5],[7,8],[1,8],[1,10]], blocks:[[0,0],[8,10],[2,6],[5,0]],
   c:{a:"#6fb87e",b:"#65ad74",path:"#e8cf9f",pathEdge:"#bd9663",stone:"#dcbc82",decor:"#2e7d55"}},
@@ -1686,43 +1718,43 @@ function choiceEvery(){ return (typeof G!=="undefined"&&G&&G.mode==="daily")?5:4
 var TOWERS={
  paw:{name:"猫爪塔", role:"单体快打", color:"#f06a2c", cost:50, dmg:13, rate:2.0, range:2.4,
       desc:"橘猫爪子快得看不清。便宜、可靠，前期主力。", short:"快打单体"},
- fish:{name:"鱼骨炮", role:"范围爆炸", color:"#178f8d", cost:95, dmg:30, rate:0.7, range:2.6, splash:1.05,
+ fish:{name:"鱼骨炮", role:"范围爆炸", color:"#178f8d", cost:90, dmg:30, rate:0.7, range:2.6, splash:1.05,
       desc:"一炮鱼骨炸一片，鼠潮挤在一起时最香。", short:"一炮一片"},
- yarn:{name:"毛线塔", role:"减速缠绕", color:"#e06a9c", cost:70, dmg:5, rate:1.5, range:2.3, slow:0.5, slowDur:1.9,
+ yarn:{name:"毛线塔", role:"减速缠绕", color:"#e06a9c", cost:65, dmg:5, rate:1.5, range:2.3, slow:0.5, slowDur:1.9,
       desc:"毛线缠脚，敌人慢一半。伤害不高，但让队友多打一倍。", short:"缠脚减速"},
- laser:{name:"激光猫眼", role:"直线穿透", color:"#7a5fc0", cost:135, dmg:19, rate:1.2, range:3.1,
+ laser:{name:"激光猫眼", role:"直线穿透", color:"#7a5fc0", cost:130, dmg:19, rate:1.2, range:3.1,
       desc:"黑猫眼里放激光，一条直线上的敌人全挨打。对准长直道。", short:"直线穿透"},
- sniper:{name:"奶牛狙击塔", role:"防空狙击", color:"#3f6fb5", cost:105, dmg:118, rate:0.5, range:4.3, crit:0.3, critMul:2.5,
+ sniper:{name:"奶牛狙击塔", role:"防空狙击", color:"#3f6fb5", cost:100, dmg:118, rate:0.5, range:4.3, crit:0.3, critMul:2.5,
       desc:"只打天空。半张地图的飞鼠乌鸦都在他镜子里，专挑血最厚的，暴击一枪一只。地上水里他一眼都不看。", short:"只打天空·超远暴击"},
- grenade:{name:"橘猫榴弹塔", role:"大范围溅射", color:"#6b7f3e", cost:165, dmg:72, rate:0.38, range:2.9, splash:1.55,
+ grenade:{name:"橘猫榴弹塔", role:"大范围溅射", color:"#6b7f3e", cost:155, dmg:72, rate:0.38, range:2.9, splash:1.55,
       desc:"十只橘猫九只胖，剩下这只扛榴弹。半天一发，但一发清一窝，弯道鼠潮的噩梦。", short:"慢速一发一窝"},
- poison:{name:"三花毒雾塔", role:"持续中毒", color:"#4f9d4d", cost:90, dmg:6, rate:1.0, range:2.5, dot:12, dotDur:4, splash:0.85,
+ poison:{name:"三花毒雾塔", role:"持续中毒", color:"#4f9d4d", cost:85, dmg:6, rate:1.0, range:2.5, dot:12, dotDur:4, splash:0.85,
       desc:"猫薄荷特调毒雾，沾上就一直掉血。她会优先毒还没中毒的，整条路都是绿的。", short:"中毒持续掉血"},
- frost:{name:"布偶冰霜塔", role:"概率冻结", color:"#3d9bc4", cost:110, dmg:11, rate:1.15, range:2.6, slow:0.68, slowDur:1.6, freeze:0.18, freezeDur:1.2,
+ frost:{name:"布偶冰霜塔", role:"概率冻结", color:"#3d9bc4", cost:105, dmg:11, rate:1.15, range:2.6, slow:0.68, slowDur:1.6, freeze:0.18, freezeDur:1.2,
       desc:"蓝眼睛小公主，冰棱减速，还有概率把老鼠直接冻成冰雕。冻住后交给榴弹和激光是绝配。", short:"减速·概率冻住"},
- archer:{name:"狸花弓箭手", role:"防空连射 · 分支", color:"#2e7d55", cost:100, dmg:24, rate:1.1, range:3.9, crit:0.14, critMul:2.0,
+ archer:{name:"狸花弓箭手", role:"防空连射 · 分支", color:"#2e7d55", cost:95, dmg:24, rate:1.1, range:3.9, crit:0.14, critMul:2.0,
       desc:"只打天空。屋顶上练出来的箭术，飞鼠乌鸦成群来也不慌。2 级一次两箭；满级二选一：连珠箭一次三箭清鸟群，穿云箭一箭穿透一整排飞鼠。", short:"只打天空·连射分支"},
- hajimi:{name:"哈吉米", role:"音波打群 · 卖萌定身 · 分支", color:"#e08e00", cost:120, dmg:17, rate:0.95, range:2.9, splash:1.2, slow:0.74, slowDur:1.5,
+ hajimi:{name:"哈吉米", role:"音波打群 · 卖萌定身 · 分支", color:"#e08e00", cost:115, dmg:17, rate:0.95, range:2.9, splash:1.2, slow:0.74, slowDur:1.5,
       desc:"网络上最火的小猫，抱着蜂蜜罐来驻唱了。普攻是「哈吉米之歌」：一串音符飞过去，一整片老鼠一起掉血+减速，陆地天上都听得见。每隔几秒还会原地卖萌，射程里的老鼠看呆定身。满级二选一：演唱会（音波更大、卖萌更勤）或蜂蜜主唱（伤害暴击拉满）。", short:"音波一片减速·卖萌定身"},
- puffer:{name:"河豚猫", role:"水中 · 水柱击退", color:"#e0a100", cost:85, dmg:31, rate:1.1, range:2.7, water:1,
+ puffer:{name:"河豚猫", role:"水中 · 水柱击退", color:"#e0a100", cost:80, dmg:31, rate:1.1, range:2.7, water:1,
       desc:"生气就鼓成球，腮帮子一挤一道高压水柱，把老鼠整只冲退一截。守水道拐弯，一只顶半支队。打水中和陆地。", short:"水柱冲退·守拐弯"},
- eel:{name:"电鳗猫", role:"水中 · 导电连锁", color:"#178f8d", cost:130, dmg:39, rate:0.85, range:2.9, water:1,
+ eel:{name:"电鳗猫", role:"水中 · 导电连锁", color:"#178f8d", cost:125, dmg:39, rate:0.85, range:2.9, water:1,
       desc:"水能导电——她一放电，电流顺着水面跳到附近好几只身上，挤得越密电得越爽。还能仰头电天上的飞鼠。", short:"水面连锁电一串"},
- octocat:{name:"章鱼猫", role:"水中 · 缠绕喷墨", color:"#d96a95", cost:120, dmg:21, rate:0.72, range:2.7, water:1,
+ octocat:{name:"章鱼猫", role:"水中 · 缠绕喷墨", color:"#d96a95", cost:115, dmg:21, rate:0.72, range:2.7, water:1,
       desc:"八条触手轮流上班：一条缠住定身，顺手再喷一脸墨——被致盲的老鼠技能放不出来，海盗船和水母都怕她。打水中和陆地。", short:"触手定身·墨汁致盲"},
- whale:{name:"鲸鱼猫", role:"水中 · 喷泉全能", color:"#3d7fc4", cost:180, dmg:80, rate:0.42, range:3.0, splash:1.45, water:1,
+ whale:{name:"鲸鱼猫", role:"水中 · 喷泉全能", color:"#3d7fc4", cost:170, dmg:80, rate:0.42, range:3.0, splash:1.45, water:1,
       desc:"池子里最大的猫。头顶喷泉一开，一整片老鼠被冲退震晕，潜水的也被炸出水面。水、陆、天全都能打，就是贵。", short:"喷泉一片·三域全能"},
- magnet:{name:"磁力猫", role:"控制 · 磁场拽退", color:"#c2432f", cost:115, dmg:9, rate:0.9, range:2.8, splash:1.15, slow:0.55, slowDur:1.8,
+ magnet:{name:"磁力猫", role:"控制 · 磁场拽退", color:"#c2432f", cost:110, dmg:9, rate:0.9, range:2.8, splash:1.15, slow:0.55, slowDur:1.8,
       desc:"抱着一块大磁铁。磁场一开，整片老鼠被拽退一截还走不动，陆地天上都吸得住。伤害不高，专管拖时间，给队友多打好几轮。", short:"磁场拽退·整片减速"},
- banker:{name:"招财猫", role:"经济 · 摇铃生钱", color:"#e8a90c", cost:100, dmg:7, rate:1.1, range:2.4,
+ banker:{name:"招财猫", role:"经济 · 摇铃生钱", color:"#e8a90c", cost:95, dmg:7, rate:1.1, range:2.4,
       desc:"金光闪闪的招财猫。打架一般，但战斗中每 11 秒摇一次铃掉一笔金币，等级越高掉得越多。越早摆越赚，别指望她守线。", short:"摇铃生钱·越早越赚"},
- kite:{name:"风筝猫", role:"防空 · 风筝扫空", color:"#3fae8c", cost:110, dmg:27, rate:1.25, range:3.6, splash:0.95,
+ kite:{name:"风筝猫", role:"防空 · 风筝扫空", color:"#3fae8c", cost:105, dmg:27, rate:1.25, range:3.6, splash:0.95,
       desc:"只打天空。放一只大风筝在天上横扫，飞鼠乌鸦成群来一扫一片。地上水里他一眼都不看，防空清群专精。", short:"只打天空·一片横扫"},
- coral:{name:"珊瑚猫", role:"水中 · 珊瑚毒刺", color:"#f2604c", cost:125, dmg:15, rate:0.8, range:2.8, splash:1.05, slow:0.62, slowDur:1.6, dot:10, dotDur:3.5, water:1,
+ coral:{name:"珊瑚猫", role:"水中 · 珊瑚毒刺", color:"#f2604c", cost:120, dmg:15, rate:0.8, range:2.8, splash:1.05, slow:0.62, slowDur:1.6, dot:10, dotDur:3.5, water:1,
       desc:"头顶一丛珊瑚。毒刺扎出去一片，又减速又持续掉血，铁甲螃蟹都怕。打水中和陆地，守水道拐弯慢慢磨。", short:"毒刺一片·减速中毒"},
- rocket:{name:"烟花猫", role:"爆发 · 烟花齐放", color:"#7a3fc0", cost:175, dmg:92, rate:0.32, range:3.1, splash:1.35, crit:0.2, critMul:2.2,
+ rocket:{name:"烟花猫", role:"爆发 · 烟花齐放", color:"#7a3fc0", cost:165, dmg:92, rate:0.32, range:3.1, splash:1.35, crit:0.2, critMul:2.2,
       desc:"扛着烟花筒的夜猫子。半天一发，但一发在鼠群头顶炸开花，陆地天上一起挨炸，还有概率炸出大暴击。贵，但清潮一绝。", short:"慢速大爆发·陆空齐炸"},
- medic:{name:"奶瓶猫", role:"辅助 · 奶香光环", color:"#f28bb4", cost:105, dmg:10, rate:1.0, range:2.6, slow:0.8, slowDur:1.2,
+ medic:{name:"奶瓶猫", role:"辅助 · 奶香光环", color:"#f28bb4", cost:100, dmg:10, rate:1.0, range:2.6, slow:0.8, slowDur:1.2,
       desc:"抱着大奶瓶的治愈系。自己打得不疼，但身边 2.2 格内的猫塔闻着奶香，伤害 +12%、攻速 +15%。摆在主力塔堆中间最赚。", short:"光环增益·身边猫变强"}
 };
 var TOWER_KEYS=["paw","fish","yarn","laser","sniper","grenade","poison","frost","archer","hajimi","puffer","eel","octocat","whale","magnet","banker","kite","coral","rocket","medic"];
@@ -2094,12 +2126,18 @@ function mapRoster(mapIdx){ return ENEMY_KEYS.filter(function(k){ return enemyAl
     fur:"#9aa3b5",cape:["#4a5568","#39424f"],call:"让开——！",shieldName:"铁皮护盾！",
     skill:"窄巷冲锋：低头蓄力后顺着直道全速冲，减速几乎拦不住",passive:"铁皮护盾：定期套一层厚护盾，先打盾再打人",
     counter:"克制：冲锋预警一出就冰冻，护盾期别交大招"});
-  B("boss_yard",{name:"双双",title:"后院鼠王",role:"召唤 · 狂暴",color:"#c25a3a",speed:0.54,gold:360,map:2,arch:"summon",art:"boss1",hpMul:0.9,
-    fur:"#c4a184",cape:["#c25a3a","#9c4429"],call:"前后门一起上！",
+  B("boss_oneear",{name:"一只耳",title:"后院鼠王",role:"双阶段 · 召唤狂暴 → 喊舅舅",color:"#c25a3a",speed:0.54,gold:220,map:2,arch:"summon",art:"boss_oneear",hpMul:0.45,
+    fur:"#b8a08a",cape:["#7a4a2b","#5c3620"],call:"前后门一起上！",
     squad:["speedy","mouse","speedy","mouse"],squad2:["mouse","cheese","speedy","mouse"],
     squadRage:["speedy","speedy","dash","mouse","speedy","mouse"],
-    skill:"双门集结：一喊就是一队疾风鼠，残血喊得更凶",passive:"狂暴：血量三成半时红眼加速、召唤翻倍",
-    counter:"克制：汇合口放溅射和减速，狂暴立刻冰冻集火"});
+    skill:"双门集结：一喊就是一队疾风鼠，残血喊得更凶。被拍扁时会大喊「舅舅！」——二阶段南方大老鼠从天而降，两只都打死才算过关",
+    passive:"只剩一只耳朵（另一只缠着绷带）：当年被黑猫警长打掉的。狂暴：血量三成半时红眼加速、召唤翻倍",
+    counter:"克制：汇合口放溅射和减速；它快死时留冰冻和大招，舅舅落地就集火，别让它吃猫回血变大"});
+  B("boss_south",{name:"南方大老鼠",title:"吃猫鼠 · 一只耳的舅舅",role:"双阶段二段 · 每15秒吃一只猫",color:"#6e3a2b",speed:0.46,gold:340,map:2,arch:"eater",art:"boss_south",hpMul:0.62,
+    fur:"#8a6a52",cape:["#4a2c1c","#36200f"],call:"谁敢打我外甥！",
+    skill:"吃猫：每 15 秒张开血盆大口，吃掉附近（2.8 格内）的一只猫塔——吃掉后恢复 12% 血量、体型变大一圈（最多变大 5 次）。吃之前头顶有 1.2 秒预警，附近没猫时不浪费、顺延等猫靠近。英雄它吃不动，只吃猫塔",
+    passive:"非洲吃猫鼠，体型巨大、獠牙外翻；从一只耳倒下的位置从天而降，落地带预警圈和震屏",
+    counter:"克制：塔别全堆在它路边，预警一出就冰冻/大招集火；被吃掉的格子能立刻补新猫，毒雾激光持续磨它"});
   B("boss_glass",{name:"藤藤",title:"温室鼠王",role:"治疗 · 召唤",color:"#37753a",speed:0.52,gold:380,map:3,arch:"mender",art:"boss1",hpMul:0.88,
     fur:"#9fc4a0",cape:["#1d6e5c","#155144"],call:"藤蔓疗愈…",call2:"温室集结！",
     squad:["cheese","mouse","mouse","summoner"],
@@ -2284,7 +2322,7 @@ function mapRoster(mapIdx){ return ENEMY_KEYS.filter(function(k){ return enemyAl
     counter:"克制：鲸鱼+电鳗守漩涡内圈，章鱼猫致盲；拍浪蓝圈预警时交冰冻，毒雾渗泡泡盾"});
 
 })();
-var BOSS_KEYS=["boss1","boss_cafealley","boss_yard","boss_glass","boss_terrace","boss_bakery","boss_warehouse","boss_fountain","boss_bar","boss_final_coffee",
+var BOSS_KEYS=["boss1","boss_cafealley","boss_oneear","boss_glass","boss_terrace","boss_bakery","boss_warehouse","boss_fountain","boss_bar","boss_final_coffee",
  "boss2","boss_market","boss_wall","boss_river","boss_oldstreet","boss_theatre","boss_temple","boss_beacon","boss_dock","boss_final_city",
  "boss3","boss_clock","boss_star","boss_cloud","boss_moon","boss_meteor","boss_cable","boss_galaxy","boss_light","boss_final_star",
  "boss_pool","boss_dock2","boss_octoking"];
@@ -4585,9 +4623,16 @@ function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
       ell(c,-11,33+(step>0?-3:0),8,4.4,type==="armor"?"#5c6678":"#e8a0a8");
       ell(c,11,33+(step>0?0:-3),8,4.4,type==="armor"?"#5c6678":"#e8a0a8");
     }
-    /* ears */
+    /* ears（一只耳只剩一只，另一侧绷带） */
     [-1,1].forEach(function(s){
       var er=type==="flyer"?15:big?12:13;
+      if(bossDef&&bossDef.art==="boss_oneear"&&s>0){
+        ell(c,s*17,-25,9,7,"#f3ead8");
+        line(c,s*17-7,-29,s*17+7,-21,"#d8c9a8",2.4);
+        line(c,s*17-7,-21,s*17+7,-29,"#d8c9a8",2.4);
+        circ(c,s*17,-25,2.6,"#e03a4c");
+        return;
+      }
       circ(c,s*17,-26,er,fur); circ(c,s*17,-26,er-5,"#f6b8c0");
     });
     /* body + head */
@@ -4598,7 +4643,21 @@ function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
     c.quadraticCurveTo(-6,-14,-11,-6); c.fillStyle=belly; c.fill();
     circ(c,0,-6.5,3.6,"#e96a7c");
     rrect(c,-3.4,-2,6.8,7,2,"#fff"); line(c,0,-2,0,5,"#d8cbb8",1.4);
-    var eyeC=e.enraged?"#e03a4c":type==="boss3"?"#ffd166":"#241c38";
+    if(bossDef&&bossDef.art==="boss_south"){ /* 吃猫鼠獠牙+血盆大口 */
+      c.beginPath(); c.ellipse(0,3,11,6.5,0,0,Math.PI); c.fillStyle="#7a1f2e"; c.fill();
+      [-8,-3,3,8].forEach(function(fx){
+        c.beginPath(); c.moveTo(fx-2.4,1); c.lineTo(fx+2.4,1); c.lineTo(fx,9); c.closePath();
+        c.fillStyle="#fff8e8"; c.fill();
+      });
+      [-6,6].forEach(function(fx){
+        c.beginPath(); c.moveTo(fx-2,8); c.lineTo(fx+2,8); c.lineTo(fx,2.5); c.closePath();
+        c.fillStyle="#fff8e8"; c.fill();
+      });
+    }
+    if(bossDef&&bossDef.art==="boss_oneear"){ /* 狡猾斜眼+伤疤 */
+      line(c,12,-30,18,-20,"#c98a7a",2.6);
+    }
+    var eyeC=e.enraged||(bossDef&&bossDef.art==="boss_south")?"#e03a4c":type==="boss3"?"#ffd166":"#241c38";
     if(e.enraged||type==="boss3"){ c.save(); c.shadowColor=eyeC; c.shadowBlur=8; }
     ell(c,-9,-17,3.4,4.4,eyeC); ell(c,9,-17,3.4,4.4,eyeC);
     if(e.enraged||type==="boss3") c.restore();
@@ -4938,6 +4997,33 @@ function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
       c.save(); c.translate(22,16); c.rotate(0.3+step*0.12);
       c.beginPath(); c.moveTo(0,0); c.lineTo(15,-6); c.lineTo(15,7); c.closePath(); c.fillStyle="#ffd166"; c.fill();
       circ(c,10,0,2.6,"#e8a90c"); circ(c,13.5,3.5,1.8,"#e8a90c"); c.restore();
+    }
+    if(bossDef&&bossDef.art==="boss_oneear"){
+      /* 斜缠绷带盖住缺耳处 + 耳根伤口 */
+      c.save(); c.translate(10,-27); c.rotate(0.5);
+      rrect(c,-17,-6,34,12,6,"#f3ead8");
+      line(c,-12,-6,-12,6,"#d8c9a8",2.2); line(c,0,-6,0,6,"#d8c9a8",2.2); line(c,12,-6,12,6,"#d8c9a8",2.2);
+      c.restore();
+      circ(c,19,-24,4.2,"#e03a4c"); circ(c,19,-24,2,"#941c28");
+      c.beginPath(); c.moveTo(24,-20); c.quadraticCurveTo(34,-14+Math.sin(t*5)*2,30,-4);
+      c.strokeStyle="#f3ead8"; c.lineWidth=5; c.lineCap="round"; c.stroke();
+    }
+    if(bossDef&&bossDef.art==="boss_south"){
+      /* 吃猫鼠鬃毛 + 利爪 */
+      for(var mi=0;mi<9;mi++){
+        var ma=Math.PI*(0.95+mi*0.14);
+        c.beginPath();
+        c.moveTo(Math.cos(ma)*17,-13+Math.sin(ma)*17);
+        c.lineTo(Math.cos(ma)*30,-13+Math.sin(ma)*30);
+        c.lineTo(Math.cos(ma+0.12)*17,-13+Math.sin(ma+0.12)*17);
+        c.closePath(); c.fillStyle=mi%2?"#5c3a26":"#7a4a2b"; c.fill();
+      }
+      [-1,1].forEach(function(s){
+        [-6,0,6].forEach(function(off){
+          c.beginPath(); c.moveTo(s*27+off*0.4,16); c.lineTo(s*34+off,24); c.lineTo(s*25+off*0.4,21);
+          c.closePath(); c.fillStyle="#fff8e8"; c.fill();
+        });
+      });
     }
     /* 念咒法阵 */
     if(e.state==="cast"){
@@ -7393,14 +7479,14 @@ function tileFree(x,y,type){
 function towerStats(type,level,branch,train){
   var b=TOWERS[type], m=(G&&G.mods)?G.mods:{dmg:1,rate:1,range:1};
   var tr=train||newTrain();
-  var st={dmg:b.dmg*LV_DMG[level-1]*m.dmg*(1+0.09*(tr.atk||0))*econDmgMul(),
-          rate:b.rate*LV_RATE[level-1]*m.rate*(1+0.07*(tr.spd||0))*econRateMul(),
+  var st={dmg:b.dmg*0.90*LV_DMG[level-1]*m.dmg /* 猫塔削弱：伤害-10% */*(1+0.09*(tr.atk||0))*econDmgMul(),
+          rate:b.rate*0.95*LV_RATE[level-1]*m.rate /* 猫塔削弱：攻速-5%（英雄不动） */*(1+0.07*(tr.spd||0))*econRateMul(),
           range:(b.range+LV_RANGE[level-1]+0.12*(tr.rng||0))*TILE*m.range,
           splash:b.splash?(b.splash+(level-1)*0.18)*TILE*(m.splash||1):0,
           slow:b.slow?b.slow-(level-1)*0.09:0, slowDur:b.slowDur?b.slowDur+(level-1)*0.5:0,
           crit:Math.min(0.85,(b.crit?b.crit+(level-1)*0.08:0)+0.05*(tr.crit||0)+((G&&G.mods)?G.mods.crit:0)),
           critMul:(b.critMul||2.0)+((G&&G.mods&&G.mods.critDmg)||0),
-          dot:b.dot?b.dot*LV_DMG[level-1]*m.dmg*(1+0.09*(tr.atk||0))*(m.dot||1)*econDmgMul():0,
+          dot:b.dot?b.dot*0.90*LV_DMG[level-1]*m.dmg*(1+0.09*(tr.atk||0))*(m.dot||1)*econDmgMul():0,
           dotDur:b.dotDur?b.dotDur+(level-1)*0.7+(m.dotDur||0):0,
           freeze:b.freeze?b.freeze+(level-1)*0.07:0, freezeDur:b.freezeDur?b.freezeDur+(level-1)*0.35:0};
   if(type==="archer"&&level>=3){
@@ -7569,6 +7655,33 @@ function renderFinalBosses(){
     box.appendChild(d);
   });
 }
+
+/* ---- 图鉴卡牌：稀有度/星级/卡面数值 ---- */
+function tcgRarityCat(k){ var b=TOWERS[k], u=CAT_UNLOCK[k]||0;
+  if(FUSIONS[k]||b.cost>=160||u>=24) return 5;
+  if(b.cost>=115||u>=15) return 4;
+  if(b.cost>=90||u>=8) return 3;
+  return 2; }
+function tcgRarityEnemy(k){ var b=ENEMIES[k];
+  if(b.boss) return 5;
+  if(k==="burrower"||k==="summoner") return 5;
+  if(SPECIAL_POOL[k]!==undefined||b.hp>=300) return 4;
+  if(b.hp>=130||(ENEMY_UNLOCK[k]||1)>=10) return 3;
+  return 2; }
+function tcgFace(rarity,stats,locked,lockText){
+  var names={2:"普通",3:"稀有",4:"史诗",5:"传说"};
+  var stars=""; for(var i=1;i<=5;i++) stars+='<span class="'+(i<=rarity?"":"off")+'">★</span>';
+  var d=document.createElement("div");
+  d.innerHTML='<div class="tcg-stars">'+stars+'</div><span class="tcg-rarity">'+names[rarity]+'</span>'+
+    '<div class="tcg-stats">'+stats.map(function(x){return "<span>"+x+"</span>"}).join("")+"</div>"+
+    (locked?'<div class="tcg-lock">🔒 '+lockText+"</div>":"");
+  return d;
+}
+function tcgDecorate(card,rarity,stats,locked,lockText){
+  card.classList.add("tcg-card","tcg-r"+rarity);
+  if(locked) card.classList.add("tcg-locked");
+  card.appendChild(tcgFace(rarity,stats,locked,lockText));
+}
 function renderMenu(){
   var lv=$("levels"); lv.innerHTML="";
   POOLS.forEach(function(pool,pi){
@@ -7592,6 +7705,9 @@ function renderMenu(){
     var cv=miniCanvas(208,208), c=cv.getContext("2d");
     drawCat(c,104,108,168,k,1,1.4,0);
     d.appendChild(cv);
+    tcgDecorate(d,tcgRarityCat(k),
+      ["攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","射程 "+b.range.toFixed(1),"费用 "+b.cost],
+      !catUnlocked(k),catUnlockText(k));
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+b.role+"</span><p>"+b.desc+
       '</p><div class="pass">'+domainBadge(k)+(b.water?" 只能放在蓝色水格":"")+"</div>"+
@@ -7604,6 +7720,7 @@ function renderMenu(){
     var cv=miniCanvas(208,208), c=cv.getContext("2d");
     drawCat(c,104,110,172,k,1,1.4,0);
     d.appendChild(cv);
+    tcgDecorate(d,5,["攻 "+b.dmg,"速 "+b.rate.toFixed(1)+"/秒","射程 "+b.range.toFixed(1),"大招 "+b.cd+"秒"],false,"");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+escapeHtml(b.name)+'</h3><span class="role" style="background:'+b.color+'">'+b.title+"</span>"+
       '<p>'+b.quote+'</p><div class="skill-line"><b style="background:'+b.color+'">'+b.skill+"</b> "+b.skillDesc+"</div>"+
@@ -7618,6 +7735,10 @@ function renderMenu(){
     var cv=miniCanvas(208,208), c=cv.getContext("2d");
     drawEnemy(c,104,118,k==="tank"?190:182,k,1.2,false,0,false,false,false,k==="flyer"?{alt:15}:null);
     d.appendChild(cv);
+    var unseen=highestCleared()<(ENEMY_UNLOCK[k]||1)-1;
+    tcgDecorate(d,tcgRarityEnemy(k),
+      ["血 "+b.hp,"速 "+SPD(b.speed),"漏 -"+b.dmg+"♥","金币 "+b.gold],
+      unseen,"第 "+ENEMY_UNLOCK[k]+" 关登场");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+b.role+"</span>"+
       '<div class="pass"><span class="dom-badge" style="background:'+DOMAIN_COLOR[enemyDomainOf(k)]+'">'+DOMAIN_NAME[enemyDomainOf(k)]+'敌人</span></div>'+
@@ -7632,11 +7753,13 @@ function renderMenu(){
   });
   renderFinalBosses();
   var bcx=$("bossCodex"); bcx.innerHTML="";
-  BOSS_KEYS.filter(function(k){return !ENEMIES[k].final}).forEach(function(k){
+  BOSS_KEYS.concat(["boss_south"]).filter(function(k){return !ENEMIES[k].final}).forEach(function(k){
     var b=ENEMIES[k], d=document.createElement("div"); d.className="boss-card";
     var cv=miniCanvas(250,250), c=cv.getContext("2d");
     drawEnemy(c,125,144,230,k,1.2,false,0,false,false);
     d.appendChild(cv);
+    tcgDecorate(d,5,["第 "+(b.map+1)+" 关","漏 -"+b.dmg+"♥","奖金 "+b.gold,"速 "+SPD(b.speed)],
+      highestCleared()<b.map,"通关第 "+b.map+" 关见");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+bossFullName(k)+'</h3><span class="where">第 '+(b.map+1)+" 关 · "+MAPS[b.map].name+" · "+b.role+"</span>"+
       '<div class="line"><b>技能</b> '+b.skill+"</div>"+
@@ -7646,7 +7769,7 @@ function renderMenu(){
     d.appendChild(rest); bcx.appendChild(d);
   });
   var er=$("enemyRow"); er.innerHTML="";
-  ENEMY_KEYS.concat(BOSS_KEYS).forEach(function(k){
+  ENEMY_KEYS.concat(BOSS_KEYS).concat(["boss_south"]).forEach(function(k){
     var e=ENEMIES[k], d=document.createElement("div"); d.className="enemy-chip";
     var cv=miniCanvas(96,96), c=cv.getContext("2d");
     if(e.final) drawEnemy(c,48,70,56,k,1.2,false,0,false,false);
@@ -7662,6 +7785,7 @@ function renderMenu(){
     var cv=miniCanvas(240,208); drawCat(cv.getContext("2d"),112,108,168,k,3,1.4,0);
     cv.style.width="120px"; cv.style.height="104px";
     d.appendChild(cv);
+    tcgDecorate(d,5,["攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","射程 "+b.range.toFixed(1),"融合 "+FUSION_COST],false,"");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+TOWERS[f.a].name+" + "+TOWERS[f.b].name+"</span><p>"+b.desc+"</p>"+
       '<div class="pass">'+domainBadge(k)+'</div><div class="price">满级相邻 · <span class="coin"></span> '+FUSION_COST+"</div>";
@@ -8346,7 +8470,7 @@ function spawn(type,opts){
   if(G.mode==="daily"&&isBossType(type)) modeHp*=0.70;
   var lt=levelThreatOf(G.map);
   var hp = (isBossType(type)
-    ? (2050+G.wave*410)*G.map.hp*1.32*(b.hpMul||0.88)*(1+lt*0.12)
+    ? (2050+G.wave*410)*G.map.hp*1.32*(b.hpMul||0.88)*(opts.hpMul||1)*(1+lt*0.12)
     : b.hp*scale*(opts.hpMul||1))*modeHp;
   var e={id:G.uid++,type:type,hp:hp,maxHp:hp,d:opts.d||0,elite:[],ate:0,
     pwr:1+lt*0.18+Math.max(0,G.wave-6)*0.02, /* 技能强度：回血更猛、召唤更勤 */
@@ -8384,6 +8508,7 @@ function spawn(type,opts){
     if(b.arch==="charge"){ e.skillT=8; e.skillT2=3.5; }
     else if(b.arch==="shadow"){ e.skillT=6.5; e.skillT2=10; }
     else if(b.arch==="quake") e.skillT=7;
+    else if(b.arch==="eater") e.skillT=15;
     else e.skillT=6.5;
   }
   /* 三路分流：水鼠走水路、天空走航线、陆鼠走陆路（双入口轮着进）。
@@ -8423,6 +8548,7 @@ function spawn(type,opts){
   e.x=p.x-p.dy*lane; e.y=p.y+p.dx*lane; e.dx=p.dx; e.dy=p.dy;
   G.enemies.push(e);
   if(b.arch==="final"&&b.entrance) startBossEntrance(e,b);
+  if(opts.drop){ e.state="intro"; e.introKind="drop"; e.introDur=1.4; e.stateT=1.4; e.warnText="舅舅来了！"; }
   return e;
 }
 /* ---- 四图池终极Boss出场：破门/擂鼓/坠落/破水，出场期不移动、打不着，地面预警圈给玩家布防留招 ---- */
@@ -8444,20 +8570,21 @@ function bossEntranceFx(e,dt){
     G.parts.push({x:e.x,y:e.y+24,vx:0,vy:0,life:0.6,age:0,color:"#f2604c",kind:"ring",r:60+p*170,rot:0});
     burst(e.x+(Math.random()-0.5)*90,e.y-60-Math.random()*60,"#ffb703",2,"spark"); }
   else if(k==="fall"){ burst(e.x+(p-0.5)*160,e.y-420*(1-p)*(1-p)-40,"#ffe29a",3,"star"); }
+  else if(k==="drop"){ burst(e.x+(Math.random()-0.5)*90,e.y+24,"#c9b083",2,"puff"); }
   else if(k==="splash"){ burst(e.x+(Math.random()-0.5)*110,e.y+16,"#bdeaff",3,"puff");
     if(Math.random()<0.4) G.parts.push({x:e.x,y:e.y+22,vx:0,vy:0,life:0.7,age:0,color:"#7cc7e8",kind:"ring",r:50+p*150,rot:0}); }
 }
 function bossEntranceEnd(e){
   var b=ENEMIES[e.type], k=e.introKind;
-  G.shake=Math.max(G.shake,k==="fall"?13:k==="door"?10:8);
+  G.shake=Math.max(G.shake,k==="fall"||k==="drop"?13:k==="door"?10:8);
   if(k==="door"){ burst(e.x,e.y-40,"#ffffff",30,"puff"); burst(e.x,e.y,"#c98d54",18,"spark"); }
   else if(k==="drum"){ burst(e.x,e.y-70,"#f2604c",22,"spark"); burst(e.x,e.y-70,"#ffd166",16,"star"); }
-  else if(k==="fall"){ burst(e.x,e.y-20,"#ffe29a",34,"star"); burst(e.x,e.y+24,"#c9b083",20,"puff"); }
+  else if(k==="fall"||k==="drop"){ burst(e.x,e.y-20,k==="drop"?"#f2604c":"#ffe29a",34,"star"); burst(e.x,e.y+24,"#c9b083",26,"puff"); }
   else { burst(e.x,e.y-10,"#bdeaff",32,"puff"); burst(e.x,e.y-30,"#7cc7e8",18,"spark"); }
   G.parts.push({x:e.x,y:e.y+24,vx:0,vy:0,life:0.6,age:0,
-    color:{door:"#ffb703",drum:"#f2604c",fall:"#ffe29a",splash:"#7cc7e8"}[k]||"#ffd166",kind:"ring",r:190,rot:0});
+    color:{door:"#ffb703",drum:"#f2604c",fall:"#ffe29a",drop:"#f2604c",splash:"#7cc7e8"}[k]||"#ffd166",kind:"ring",r:190,rot:0});
   addFloat(e.x,e.y-150,b.name+"现身，打它！","#e03a4c",27);
-  e.skillT=5.5;
+  e.skillT=b.arch==="eater"?15:5.5;
 }
 function ecy(e){ return e.y-(e.type==="flyer"?46:0); } /* 敌人身体中心（飞鼠在天上） */
 function canLock(srcType,e){
@@ -8600,6 +8727,7 @@ function bossStateEnd(e,was){
       burst(e.x,e.y-10,"#6a4fc0",18,"puff"); SND.stealth(true);
     }else if(b.arch==="charge"){ e.state="charge"; e.stateT=1.7; G.shake=Math.max(G.shake,5); SND.bossCharge(); }
     else if(b.arch==="quake"){ bossQuake(e); e.skillT=9.5; }
+    else if(b.arch==="eater"){ eatCat(e); }
     else if(b.arch==="king"){ bossQuake(e); e.castCount++; e.skillT=e.enraged?6:7.5; }
     else if(b.arch==="final"){
       e.castCount++;
@@ -8652,6 +8780,28 @@ function bossStateEnd(e,was){
     }
   }
 }
+function eatCat(e){
+  var t=e.eatTarget; e.eatTarget=null;
+  var tx=t?(t.x+0.5)*TILE:0, ty=t?(t.y+0.5)*TILE:0;
+  if(!t||G.towers.indexOf(t)<0||dist2(tx,ty,e.x,e.y)>Math.pow(3.4*TILE,2)){
+    addFloat(e.x,e.y-110,"扑空啦！","#178f8d",25); e.skillT=3; return;
+  }
+  G.towers=G.towers.filter(function(o){ return o!==t; });
+  if(G.selected===t) G.selected=null;
+  if(t.grabbedBy){ t.grabbedBy.victim=null; t.grabbedBy.state="leave"; t.grabbedBy.stateT=0.9; t.grabbedBy=null; }
+  e.grow=Math.min(5,(e.grow||0)+1);
+  e.sizeMul=1+e.grow*0.12;
+  var got=healEnemy(e,e.maxHp*0.12);
+  G.shake=Math.max(G.shake,9); SND.boom(); SND.catLost&&SND.catLost();
+  burst(tx,ty-16,"#f6c8ce",26,"puff"); burst(e.x,e.y-30,"#f2604c",18,"spark");
+  G.parts.push({x:e.x,y:e.y+24,vx:0,vy:0,life:0.55,age:0,color:"#f2604c",kind:"ring",r:120+e.grow*22,rot:0});
+  addFloat(e.x,e.y-130,"吃掉了"+TOWERS[t.type].name+"！回血 +"+fmt(got)+" · 变大了×"+e.grow,"#e03a4c",26);
+  banner("南方大老鼠吃掉了一只猫！",true);
+  toast(TOWERS[t.type].name+"被吃掉了，这块地空出来了，立刻补一只猫！它每 15 秒吃一只，越吃越大、回血越多。",4200);
+  if(G.hero) heroSay("它吃猫！集火它，别让它再吃！",2.4);
+  e.skillT=15;
+  refreshUI(); renderSheet();
+}
 function bossTick(e,dt){
   var b=ENEMIES[e.type];
   if(b.arch==="summon"||b.arch==="king") bossEnrage(e,b);
@@ -8669,6 +8819,18 @@ function bossTick(e,dt){
       e.state="cast"; e.stateT=1.0;
       e.castKind=(e.castCount%2===0)?"heal":"summon";
       e.warnText=e.castKind==="heal"?b.call:b.call2;
+    }
+  }else if(b.arch==="eater"){
+    e.skillT-=dt;
+    if(e.skillT<=0){
+      var prey=nearestTowerTo(e,2.8);
+      if(!prey){ e.skillT=1; } /* 附近没猫不浪费，顺延 */
+      else{
+        e.eatTarget=prey; e.state="warn"; e.stateT=1.2; e.warnText="要吃猫了！"; SND.bossWarn();
+        addFloat(e.x,e.y-110,"南方大老鼠盯上了"+TOWERS[prey.type].name+"！","#e03a4c",24);
+        G.parts.push({x:(prey.x+0.5)*TILE,y:(prey.y+0.5)*TILE+22,vx:0,vy:0,life:0.6,age:0,color:"#e03a4c",kind:"ring",r:64,rot:0});
+        toast("南方大老鼠要吃猫了！冰冻或大招集火它，被吃掉的格子能立刻补猫。英雄它吃不动。",3600);
+      }
     }
   }else if(b.arch==="quake"){
     e.skillT-=dt;
@@ -9177,6 +9339,18 @@ function damage(e,amount,src){
 }
 function kill(e,src){
   if(G.locked===e) G.locked=null;
+  if(e.type==="boss_oneear"&&!e.uncleCalled){
+    e.uncleCalled=true;
+    addFloat(e.x,e.y-140,"舅舅！！！","#e03a4c",44);
+    banner("一只耳：舅舅！！！",true);
+    SND.bossWarn(); G.shake=Math.max(G.shake,10);
+    burst(e.x,e.y-30,"#f2604c",30,"spark");
+    toast("一只耳倒下前大喊「舅舅！」——南方大老鼠（吃猫鼠）要从天而降了！两只都打死才算过关，它每 15 秒吃一只猫回血变大。",5200);
+    if(G.hero) heroSay("小心！它舅舅来了，会吃猫！",2.6);
+    var uncle=spawn("boss_south",{d:e.d,geo:e.geo,drop:true});
+    uncle.x=e.x; uncle.y=e.y;
+    G.parts.push({x:e.x,y:e.y+24,vx:0,vy:0,life:0.7,age:0,color:"#e03a4c",kind:"ring",r:150,rot:0});
+  }
   if(e.type==="burrower") rescueCat(e);
   var boss=isBossType(e.type), gold=e.gold+(e.stolen||0); /* 偷的钱拍扁全额掉回 */
   if(src==="pudding"&&!boss){ gold=Math.round(gold*1.6); burst(e.x,ecy(e)-14,"#ffd166",6,"star"); }
@@ -9195,7 +9369,7 @@ function kill(e,src){
       color:"#e8e0f5",kind:"trail",r:5+Math.random()*6,rot:0}); /* 死亡消散上飘 */
   if(boss){
     G.shake=10; SND.boom(); SND.win();
-    banner(bossFullName(e.type)+"被拍扁啦！");
+    banner(e.type==="boss_oneear"?"一只耳：舅舅！！！":bossFullName(e.type)+"被拍扁啦！",e.type==="boss_oneear");
     /* 大奖：大笔金币已到账，全部技能冷却清零 */
     G.cdPaw=0; G.cdIce=0; if(G.hero) G.hero.cdSkill=0;
     addFloat(e.x,e.y-110,"大奖 "+gold+" 金币 · 技能全刷新！","#f2604c",27);
@@ -10149,12 +10323,12 @@ function render(){
   G.enemies.forEach(function(e){
     drawables.push({y:e.y/TILE+(e.type==="flyer"?0.6:0.2),fn:function(){
       var boss=isBossType(e.type);
-      var size=(boss?(ENEMIES[e.type].final?194:168):(ESIZE[e.type]||88))*((e.elite&&e.elite.length)?1.15:1)*(boss?Math.min(unitScale/0.78,1.07)*0.84:unitScale);
+      var size=(boss?(ENEMIES[e.type].final?194:e.type==="boss_south"?196:168):(ESIZE[e.type]||88))*(e.sizeMul||1)*((e.elite&&e.elite.length)?1.15:1)*(boss?Math.min(unitScale/0.78,1.07)*0.84:unitScale);
       /* 终极Boss出场动画 + 大招地面预警圈（看得见范围，玩家能应对） */
       var ex=e.x, ey=e.y, esize=size;
-      if(boss&&ENEMIES[e.type].final&&(e.state==="intro"||e.state==="warn")){
+      if(boss&&(ENEMIES[e.type].final||e.type==="boss_south")&&(e.state==="intro"||e.state==="warn")){
         var fin=ENEMIES[e.type].final;
-        var teleCol={coffee:"#ffb703",city:"#f2604c",star:"#ffe29a",pool:"#7cc7e8"}[fin];
+        var teleCol={coffee:"#ffb703",city:"#f2604c",star:"#ffe29a",pool:"#7cc7e8"}[fin]||"#e03a4c";
         c.save();
         if(e.state==="intro"){
           var ip=1-Math.max(0,e.stateT)/(e.introDur||1.6), ease=1-Math.pow(1-ip,3);
@@ -10169,8 +10343,11 @@ function render(){
             c.strokeStyle="rgba(255,226,154,.75)"; c.lineWidth=5; c.lineCap="round";
             c.beginPath(); c.moveTo(ex+60,ey-90); c.lineTo(ex,ey-10); c.stroke(); }
           else if(fin==="pool"){ ey=e.y+78*(1-ease); esize=size*(0.72+0.28*ease); c.globalAlpha=0.35+0.65*ease; }
+          else if(e.type==="boss_south"){ ey=e.y-460*Math.pow(1-ip,2); esize=size*(0.75+0.25*ease);
+            c.strokeStyle="rgba(242,96,76,.8)"; c.lineWidth=6; c.lineCap="round";
+            c.beginPath(); c.moveTo(ex,ey-130); c.lineTo(ex,ey-30); c.stroke(); }
         }else{ /* warn：大招范围圈 */
-          var Rr=(fin==="city"?3.15:fin==="pool"?2.85:2.7)*TILE;
+          var Rr=(fin==="city"?3.15:fin==="pool"?2.85:e.type==="boss_south"?2.8:2.7)*TILE;
           if(fin==="star"){
             var ang=(G.time+e.wob)*0.5;
             c.strokeStyle="rgba(255,226,154,.8)"; c.lineWidth=4; c.setLineDash([14,9]); c.lineDashOffset=-G.time*46;
@@ -12194,6 +12371,11 @@ new MutationObserver(function(muts){
   });
   if(need) scanDetails();
 }).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",function(ev){
+  var card=ev.target.closest&&ev.target.closest(".tcg-card");
+  if(!card) return;
+  card.classList.remove("tcg-flip"); void card.offsetWidth; card.classList.add("tcg-flip");
+});
 scanDetails();
 
 
