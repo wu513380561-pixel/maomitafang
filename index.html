@@ -1328,7 +1328,10 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     <ul>
       <li><b>狸花弓箭手</b>：防空专精，只打天空（飞鼠、乌鸦），射程只输狙击。2 级一次两箭；升 3 级时二选一——<b>连珠箭</b>一次三箭清鸟群，或<b>穿云箭</b>一箭穿透一整排飞鼠。选了不能改，想换就卖了重放。</li>
       <li><b>天气</b>在选英雄时定：随机、晴、雨、雪、雾、雷。天气对每只猫的影响不一样（±10~20%），有些猫完全不受影响：比如晴天猫爪弓箭手狙击变强、冰霜被晒化；雨天毒雾水猫变强、鱼骨榴弹受潮；雪天冰霜激光狙击变强、猫爪毛线手冻僵；雾天只有激光穿雾变强、多数猫射程变短，狙击弓箭手毒雾不受影响；雷天激光电鳗变强、毛线哈吉米受扰。选天气面板和点任意猫塔都能看到它自己的加成/削弱/不受影响，融合猫按主形态算。老鼠也吃天气：雨天飞鼠飞不动，雪天全场变慢，雾天隐身鼠更难抓但金币多给，雷天落雷劈老鼠。每日挑战天气按日期固定，无尽每 7 波换一次天。</li>
-      <li><b>英雄双技能学习</b>：每位英雄自带两个技能——大招（Q）和二技能（E）：主英雄冰棱齐射、布丁招财铃、芝麻手里剑雨、奶盖珍珠奶茶、承太喵砸瓦鲁多·时停无伤害全鼠静止（大招欧拉欧拉连打）。二技能开局未学习，点英雄头像在<b>技能学习</b>里花 80 金币学；两个技能各能升到 Lv.3（130/190 金币，需英雄 Lv.2/Lv.4），升级效果更强、冷却更短。学习只在本局内生效。</li>
+      <li><b>Boss 出场</b>：每只鼠王登场都有 1 秒出场动画（砸地/烟雾/破门/擂鼓/坠落/破水）+名字横幅，出场期打不着它、它也不动，落地现身就集火。</li>
+      <li><b>英雄双技能学习</b>：每位英雄自带两个技能——大招（Q）和二技能（E）：主英雄冰棱齐射、布丁招财铃、芝麻手里剑雨、奶盖珍珠奶茶、承太喵砸瓦鲁多·时停 5 秒无伤害全鼠静止（左上角有倒计时，猫照常攻击）（大招欧拉欧拉连打）。二技能开局未学习，点英雄头像在<b>技能学习</b>里花 80 金币学；两个技能各能升到 Lv.3（130/190 金币，需英雄 Lv.2/Lv.4），升级效果更强、冷却更短。学习只在本局内生效。</li>
+      <li><b>一波比一波难</b>：每一关老鼠<b>数量逐波增加、同场种类不回落、总血量至少 +5%/波、移速和精英率随波次递增</b>，最后一波数量和总血量都是全关最高，鼠王亲征。别把钱攒到最后，防线要跟着波次一起长。</li>
+      <li><b>第 8 波新鼠洞</b>：猫咪露台、喷泉庭院、河畔桥、烽火台、星空露台、潮汐船坞这 6 关，第 7 波会先在草地上标出红色预警，第 8 波地面裂开新鼠洞（洞开在原本能放猫的空地上，已有猫的格子不会被选）。约三分之一陆鼠改从新洞抄近道汇入主路，洞格和新路线之后不能放猫——预警一出就提前在汇合口补防线。</li>
       <li><b>大胆路线</b>：部分关卡路线加宽或改形——咖啡馆小巷双车道、烘焙房分叉捷径、巷口黄昏环形绕行、青石老街与月下天台交叉斜切、荷叶大水池双岸夹击。老鼠分两路轮着进、尾段汇合，先守汇合口和交叉口。</li>
       <li><b>自动存档</b>：星星、纪录、成就、设置会自动存在这台设备上，刷新不丢。点菜单「账号」可以建本地账号分开存档，或接云存档跨设备同步；存档码照样能用。</li>
     </ul>
@@ -1588,8 +1591,9 @@ var MAPS=[
  {name:"玻璃温室", pool:0, route:"环形绕花房", desc:"老鼠绕着温室跑一整圈再钻向正中间。中间的猫塔四面都能打。", waves:10, hp:1.66, gold:275, theme:"glass", focus:["cheese","summoner"],
   path:[[4,-1],[4,1],[7,1],[7,8],[1,8],[1,3],[4,3],[4,5]], blocks:[[0,0],[8,10],[0,10],[8,4],[2,1]],
   c:{a:"#a8dcc0",b:"#9bd2b4",path:"#f2e6c8",pathEdge:"#6fae8e",stone:"#e2d2a8",decor:"#2e7d55"}},
- {name:"猫咪露台", pool:0, route:"凹形双回廊", desc:"老鼠沿露台外圈跑满一圈，再钻进内回廊。内外两层之间的猫最忙。", waves:11, hp:1.74, gold:290, theme:"backyard", focus:["crow","cheese"],
+ {name:"猫咪露台", pool:0, route:"凹形双回廊 · 第8波新鼠洞", desc:"老鼠沿露台外圈跑满一圈，再钻进内回廊。内外两层之间的猫最忙。第 8 波草地上会裂开新鼠洞，陆鼠分流抄近道汇入内回廊！", waves:11, hp:1.74, gold:290, theme:"backyard", focus:["crow","cheese"],
   path:[[1,-1],[1,9],[7,9],[7,2],[3,2],[3,6],[5,6],[5,4]], blocks:[[8,5],[8,1],[0,1],[7,10],[3,10]],
+  hole:[{at:[2,5],path:[[2,5],[3,5],[3,6],[5,6],[5,4]]},{at:[4,3],path:[[4,3],[3,3],[3,6],[5,6],[5,4]]},{at:[0,5],path:[[0,5],[1,5],[1,9],[7,9],[7,2],[3,2],[3,6],[5,6],[5,4]]}],
   c:{a:"#8fbf7d",b:"#84b473",path:"#f0d9ae",pathEdge:"#c49a68",stone:"#e3c48d",decor:"#2e7d55"}},
  {name:"烘焙房", pool:0, route:"烤盘之字 · 分叉捷径", desc:"烤盘层层折返，但一半老鼠会从中段斜切捷径、少绕一层。捷径口和汇合口都要守，塔摆两层中间上下全打。", waves:12, hp:1.90, gold:305, theme:"cafealley", focus:["armor","bomber"],
   path:[[-1,1],[7,1],[7,3],[1,3],[1,5],[7,5],[7,7],[1,7],[1,9],[5,9],[5,10]],
@@ -1599,8 +1603,9 @@ var MAPS=[
   path:[[1,-1],[1,6],[3,6],[3,3],[4,3],[4,7],[7,7],[7,10]],
   path2:[[7,-1],[7,5],[5,5],[5,3],[4,3],[4,7],[7,7],[7,10]], blocks:[[8,9],[8,3],[4,10],[0,5],[0,0]],
   c:{a:"#c8a276",b:"#bd9668",path:"#e9d2a8",pathEdge:"#96714a",stone:"#dcbf8d",decor:"#6e4a2b"}},
- {name:"喷泉庭院", pool:0, route:"绕泉折线", desc:"绕着喷泉左折右折，中间那截短道最容易漏。减速塔压在泉边。", waves:12, hp:1.86, gold:305, theme:"glass", focus:["dash","flyer"],
+ {name:"喷泉庭院", pool:0, route:"绕泉折线 · 第8波新鼠洞", desc:"绕着喷泉左折右折，中间那截短道最容易漏。减速塔压在泉边。第 8 波泉边草地会裂开新鼠洞，陆鼠抄近道汇入折线！", waves:12, hp:1.86, gold:305, theme:"glass", focus:["dash","flyer"],
   path:[[4,-1],[4,1],[1,1],[1,5],[3,5],[3,3],[6,3],[6,8],[2,8],[2,10]], blocks:[[8,1],[6,10],[8,5],[2,0],[0,9]],
+  hole:[{at:[5,5],path:[[5,5],[6,5],[6,8],[2,8],[2,10]]},{at:[4,4],path:[[4,4],[3,4],[3,3],[6,3],[6,8],[2,8],[2,10]]},{at:[0,3],path:[[0,3],[1,3],[1,5],[3,5],[3,3],[6,3],[6,8],[2,8],[2,10]]}],
   c:{a:"#8fd0b8",b:"#82c6ac",path:"#f2e6c8",pathEdge:"#5fa38c",stone:"#e2d2a8",decor:"#1d7a7d"}},
  {name:"奶盖吧台", pool:0, route:"奶泡斜切", desc:"没有规矩弯道——老鼠踩着吧台斜着滑过来。射程要算斜线，别算格子。", waves:12, hp:1.94, gold:315, theme:"market", focus:["speedy","stealth"],
   path:[[0,-1],[7,2],[1,4],[7,7],[2,9],[6,9],[6,10]], blocks:[[4,10],[0,1],[8,7],[8,0],[0,9]],
@@ -1620,8 +1625,9 @@ var MAPS=[
  {name:"老城墙", pool:1, route:"垛口之字", desc:"沿着城墙垛口之字形爬，弯多路窄。塔摆在两层之间，上下一起打。", waves:12, hp:1.94, gold:290, theme:"wall", focus:["armor","tank"],
   path:[[-1,1],[5,1],[5,3],[2,3],[2,5],[6,5],[6,7],[2,7],[2,9],[7,9],[7,10]], blocks:[[8,0],[0,10],[8,4],[0,6]],
   c:{a:"#9aa0ad",b:"#8f96a5",path:"#cfc4ae",pathEdge:"#6e7484",stone:"#bfb298",decor:"#c22f3d"}},
- {name:"河畔桥", pool:1, route:"独木桥过河", desc:"整条河只有一座桥，河面上现在能下水猫，桥头桥尾加河心水猫一起守。", waves:12, hp:1.88, gold:305, theme:"river", focus:["dash","flyer"],
+ {name:"河畔桥", pool:1, route:"独木桥过河 · 第8波新鼠洞", desc:"整条河只有一座桥，河面上现在能下水猫，桥头桥尾加河心水猫一起守。第 8 波河岸草地会裂开新鼠洞，陆鼠抄近道直扑桥头！", waves:12, hp:1.88, gold:305, theme:"river", focus:["dash","flyer"],
   path:[[1,-1],[1,2],[7,2],[7,4],[3,4],[3,9],[6,9],[6,10]], blocks:[[0,10],[8,8],[5,0],[0,5]],
+  hole:[{at:[5,5],path:[[5,5],[5,4],[3,4],[3,9],[6,9],[6,10]]},{at:[2,5],path:[[2,5],[3,5],[3,9],[6,9],[6,10]]},{at:[5,8],path:[[5,8],[5,9],[6,9],[6,10]]}],
   water:[[0,6],[1,6],[2,6],[4,6],[5,6],[6,6],[7,6],[8,6]],
   c:{a:"#79b98a",b:"#6fae80",path:"#ecd0a0",pathEdge:"#bd9663",stone:"#dfba86",decor:"#1d7fb8"}},
  {name:"青石老街", pool:1, route:"青石弯巷 · 交叉斜切", desc:"第二路从东边斜切进来，和弯巷在中间交叉——交叉口老鼠要路过两回。直道对激光，交叉口对榴弹毒雾。", waves:12, hp:1.98, gold:320, theme:"alley", focus:["armor","crow"],
@@ -1635,8 +1641,9 @@ var MAPS=[
   path:[[1,-1],[1,3],[3,3],[3,5],[4,5],[4,7],[7,7],[7,9],[2,9],[2,10]],
   path2:[[7,-1],[7,3],[5,3],[5,5],[4,5],[4,7],[7,7],[7,9],[2,9],[2,10]], blocks:[[7,10],[0,0],[8,5],[0,4],[0,10]],
   c:{a:"#7d5a52",b:"#75534c",path:"#dcb48a",pathEdge:"#9c7454",stone:"#cda276",decor:"#f2604c"}},
- {name:"烽火台", pool:1, route:"之字登台", desc:"从台脚之字形一路爬到烽火台顶。越往上越窄，塔要提前在高处等。", waves:12, hp:2.22, gold:320, theme:"wall", focus:["tank","bomber"],
+ {name:"烽火台", pool:1, route:"之字登台 · 第8波新鼠洞", desc:"从台脚之字形一路爬到烽火台顶。越往上越窄，塔要提前在高处等。第 8 波台身草地会裂开新鼠洞，陆鼠抄近道往上钻！", waves:12, hp:2.22, gold:320, theme:"wall", focus:["tank","bomber"],
   path:[[-1,9],[6,9],[6,7],[2,7],[2,5],[6,5],[6,3],[2,3],[2,1],[7,1]], blocks:[[0,6],[7,10],[8,4],[6,0],[0,0]],
+  hole:[{at:[4,6],path:[[4,6],[4,5],[6,5],[6,3],[2,3],[2,1],[7,1]]},{at:[8,6],path:[[8,6],[6,6],[6,5],[6,3],[2,3],[2,1],[7,1]],newSegs:2},{at:[4,4],path:[[4,4],[4,3],[2,3],[2,1],[7,1]]},{at:[4,8],path:[[4,8],[4,9],[6,9],[6,7],[2,7],[2,5],[6,5],[6,3],[2,3],[2,1],[7,1]]}],
   c:{a:"#8d7d84",b:"#83737b",path:"#cfc0a4",pathEdge:"#6e6270",stone:"#bfb094",decor:"#f2604c"}},
  {name:"运河码头", pool:1, route:"码头回环独桥", desc:"码头上绕一圈，还是得过那座独桥。河面能下水猫，桥尾加河心就是决战点。", waves:12, hp:2.14, gold:335, theme:"river", focus:["dash","armor"],
   path:[[1,-1],[1,4],[6,4],[6,1],[3,1],[3,9],[6,9],[6,10]], blocks:[[8,10],[8,3],[2,10],[7,0],[0,7]],
@@ -1652,8 +1659,9 @@ var MAPS=[
  {name:"钟楼顶", pool:2, route:"钟面环行", desc:"沿着大钟的刻度跑一圈，再顺着指针钻进来。钟声一响，塔会被震晕。", waves:12, hp:1.928, gold:305, theme:"clock", focus:["bomber","tank"],
   path:[[-1,5],[1,5],[1,1],[7,1],[7,9],[2,9],[2,7],[4,7],[4,5]], blocks:[[0,0],[8,10],[8,0],[0,10]],
   c:{a:"#4a4668",b:"#423e60",path:"#d8c08e",pathEdge:"#9a7c4f",stone:"#c9ad74",decor:"#ffd166"}},
- {name:"星空露台", pool:2, route:"星座斜线", desc:"没有直角弯——老鼠踩着星座斜着切过来。拐角思维在这里不管用。", waves:12, hp:2.0, gold:310, theme:"star", focus:["stealth","flyer"],
+ {name:"星空露台", pool:2, route:"星座斜线 · 第8波新鼠洞", desc:"没有直角弯——老鼠踩着星座斜着切过来。拐角思维在这里不管用。第 8 波露台地面会裂开新鼠洞，陆鼠抄近道汇入斜线！", waves:12, hp:2.0, gold:310, theme:"star", focus:["stealth","flyer"],
   path:[[1,-1],[7,2],[1,5],[7,8],[4,10]], blocks:[[0,10],[8,10],[8,0]],
+  hole:[{at:[4,6],path:[[4,6],[5,7],[7,8],[4,10]]},{at:[2,7],path:[[2,7],[3,6],[7,8],[4,10]]},{at:[6,6],path:[[6,6],[5,7],[7,8],[4,10]]},{at:[2,2],path:[[2,2],[4,3.5],[1,5],[7,8],[4,10]]}],
   c:{a:"#2c2f5c",b:"#272a54",path:"#6f6fb8",pathEdge:"#4a4a8c",stone:"#5d5da6",decor:"#ffd166"}},
  {name:"云端天桥", pool:2, route:"双天桥汇合", desc:"两座天桥同时过鼠，飞鼠比地上的还多。防空猫不够就等着被偷家。", waves:12, hp:1.98, gold:335, theme:"cloud", focus:["flyer","speedy"],
   path:[[1,-1],[1,2],[3,2],[3,5],[4,5],[4,7],[7,7],[7,9],[2,9],[2,10]],
@@ -1688,8 +1696,9 @@ var MAPS=[
   blocks:[[0,10],[8,10],[0,1]],
   water:rectTiles([[2,2,6,7],[4,0,4,1],[4,8,4,9]]),
   c:{a:"#7ccb90",b:"#6fbf84",path:"#ecd0a0",pathEdge:"#c79c68",stone:"#dfba86",decor:"#1d7fb8"}},
- {name:"潮汐船坞", pool:3, route:"左岸折线 · 船坞水道 · 交叉航线", desc:"左边是岸、右边整片船坞水。海盗鼠开着带盾的船进来，水母鼠还会放电晕塔——章鱼猫的墨汁专治它们。", waves:11, hp:1.72, gold:490, theme:"pool", focus:["pirate","jelly"],
+ {name:"潮汐船坞", pool:3, route:"左岸折线 · 船坞水道 · 第8波新鼠洞", desc:"左边是岸、右边整片船坞水。海盗鼠开着带盾的船进来，水母鼠还会放电晕塔——章鱼猫的墨汁专治它们。第 8 波左岸草地会裂开新鼠洞，陆鼠抄近道汇入折线！", waves:11, hp:1.72, gold:490, theme:"pool", focus:["pirate","jelly"],
   path:[[1,-1],[1,3],[3,3],[3,6],[1,6],[1,9],[5,9],[5,10]],
+  hole:[{at:[2,5],path:[[2,5],[3,5],[3,6],[1,6],[1,9],[5,9],[5,10]]},{at:[0,7],path:[[0,7],[1,7],[1,9],[5,9],[5,10]]},{at:[0,4],path:[[0,4],[2,4],[3,4],[3,6],[1,6],[1,9],[5,9],[5,10]],newSegs:2},{at:[3,8],path:[[3,8],[3,9],[5,9],[5,10]]}],
   waterPath:[[6,-1],[6,2],[8,2],[8,5],[5,5],[5,10]],
   airPath:[[8,-1],[5,2],[7,5],[3,8],[5,10]],
   blocks:[[0,10],[8,10],[0,5],[2,0]],
@@ -1959,7 +1968,7 @@ var HERO_SKILL2={
  pudding:{name:"招财铃",cd:22,desc:"摇响招财铃立刻掉一笔金币，金额随波次成长。冷却 22 秒。"},
  zhima:{name:"手里剑雨",cd:16,desc:"对跑在最前面的几只老鼠各掷一枚大手里剑，必暴击。冷却 16 秒。"},
  naigai:{name:"珍珠奶茶",cd:20,desc:"请全场喝奶茶：回 1 点生命（满血转护盾），全塔攻速 +30% 几秒。冷却 20 秒。"},
- jotaro:{name:"砸瓦鲁多",cd:42,desc:"时间暂停 3 秒（Lv.2 3.4 秒、Lv.3 3.8 秒）：不造成伤害，全场所有老鼠完全停住——不能移动、不能放技能，出生、遁地偷袭、偷吃收集物也停；猫们照常攻击。冷却 42 秒。"}
+ jotaro:{name:"砸瓦鲁多",cd:42,desc:"时间暂停 5 秒（Lv.2 5.6 秒、Lv.3 6.2 秒）：不造成伤害，全场所有老鼠完全停住——不能移动、不能放技能，出生、遁地偷袭、偷吃收集物也停；猫们照常攻击。冷却 42 秒。"}
 };
 var SKILL_LEARN_COST=[0,80,130,190]; /* 学到 Lv.1/2/3 的金币 */
 var SKILL_LEARN_HERO_LV=[0,1,2,4];    /* 学到该级需要的英雄等级 */
@@ -2460,8 +2469,105 @@ function genWaveTable(map,idx){
   }
   return out;
 }
+
+/* ===== 波次递进校正（2026-12-29）：每关一波比一波难。
+   数量：按线性曲线逐波至少 +1 只（早期尖峰波摊平、后期低谷波补齐，组别构成不变）；
+   种类：同场种类数不回落；总血量：对原始总血量做保序平滑（至少 +5%/波，
+   最后一波至少比上一波 +12% 且为全关最高），差额用每波血量倍率补齐/压平，
+   尖峰波不再让下一波显得变弱。速度与精英率在 spawn 里随波次递增。 */
+var WAVE_HP_MUL=null;
+function waveTotalHp(map,w,wave){
+  var hp=0, lt=levelThreatOf(map);
+  wave.forEach(function(g){
+    var b=ENEMIES[g[0]];
+    hp+=isBossType(g[0])
+      ? (g[0]==="boss_oneear" ? g[1]*(1500+(2050+w*410)*map.hp*1.32*0.62*(1+lt*0.12)) /* 本体1500+二阶段舅舅 */
+                           : g[1]*(2050+w*410)*map.hp*1.32*(b.hpMul||0.88)*(1+lt*0.12))
+      : g[1]*b.hp*hpScale(map,w);
+  });
+  return hp;
+}
+function scaleWaveCount(wave,target){
+  var out=wave.map(function(g){return g.slice()});
+  var bossN=0;
+  out.forEach(function(g){ if(isBossType(g[0])) bossN+=g[1]; });
+  var want=Math.max(out.length-bossN,target-bossN);
+  function nonBossSum(){ return out.reduce(function(a,g){return a+(isBossType(g[0])?0:g[1])},0); }
+  while(nonBossSum()<want){
+    var filler=out.filter(function(g){return g[0]==="mouse"})[0]
+      ||out.filter(function(g){return g[0]==="speedy"})[0]
+      ||out.filter(function(g){return !isBossType(g[0])}).sort(function(a,b){return b[1]-a[1]})[0];
+    if(filler) filler[1]++;
+  }
+  while(nonBossSum()>want){
+    var cand=out.filter(function(g){return !isBossType(g[0])&&g[1]>1});
+    if(!cand.length) break;
+    cand.sort(function(a,b){
+      var pa=["mouse","speedy","dash","bean"].indexOf(a[0]), pb=["mouse","speedy","dash","bean"].indexOf(b[0]);
+      pa=pa<0?9:pa; pb=pb<0?9:pb;
+      return pa-pb||b[1]-a[1];
+    });
+    cand[0][1]--;
+  }
+  return out;
+}
+function normalizeWaveTable(map,idx,table){
+  var T=table.map(function(wave){return wave.map(function(g){return g.slice()})});
+  /* 种类不回落 */
+  var prevS=0;
+  T.forEach(function(wave){
+    while(wave.length<prevS){
+      var cand=["speedy","dash","bean","crow","cheese","bomber","armor","stealth","thief","foam","lantern","star"]
+        .concat(POOL_SPECIALS[map.pool],["flyer","bat","diver","jelly"])
+        .filter(function(k){return enemyAllowedAt(k,idx)&&!wave.some(function(g){return g[0]===k})})[0];
+      if(!cand) break;
+      wave.push([cand,1]);
+    }
+    prevS=Math.max(prevS,wave.length);
+  });
+  /* 数量逐波至少 +1 */
+  var counts=T.map(function(wave){return wave.reduce(function(a,g){return a+g[1]},0)});
+  var start=counts[0];
+  var end=Math.max(counts[counts.length-1],Math.max.apply(null,counts),start+map.waves-1);
+  var prevTarget=0;
+  var scaled=T.map(function(wave,wi){
+    var target=Math.round(start+(end-start)*wi/(map.waves-1));
+    target=Math.max(target,prevTarget+(wi>0?1:0)); prevTarget=target;
+    return scaleWaveCount(wave,target);
+  });
+  /* 总血量保序平滑：log 空间 PAVA，斜率至少 +5%/波 */
+  var totals=scaled.map(function(wave,wi){return waveTotalHp(map,wi+1,wave)});
+  var slope=Math.log(1.05);
+  var blocks=totals.map(function(hp,i){return {v:Math.log(hp)-i*slope,n:1}});
+  for(var i=1;i<blocks.length;i++){
+    while(i>0&&blocks[i-1].v>blocks[i].v){
+      var a=blocks[i-1],b=blocks[i];
+      blocks.splice(i-1,2,{v:(a.v*a.n+b.v*b.n)/(a.n+b.n),n:a.n+b.n}); i--;
+    }
+  }
+  var targets=[];
+  blocks.forEach(function(b){
+    for(var j=0;j<b.n;j++) targets.push(Math.exp(b.v+targets.length*slope));
+  });
+  targets[targets.length-1]=Math.max(targets[targets.length-1],
+    totals[totals.length-1],targets[targets.length-2]*1.12);
+  var muls=targets.map(function(t,i){return t/totals[i]});
+  return {table:scaled,muls:muls};
+}
+function waveHpMul(mapIdx,w){
+  if(!WAVE_HP_MUL) waveTables();
+  var m=WAVE_HP_MUL&&WAVE_HP_MUL[mapIdx];
+  return (m&&m[w-1])||1;
+}
 function waveTables(){
-  if(!WAVE_TABLES) WAVE_TABLES=MAPS.map(function(m,i){ return HAND_TABLES[i]||genWaveTable(m,i); });
+  if(!WAVE_TABLES){
+    WAVE_HP_MUL=[];
+    WAVE_TABLES=MAPS.map(function(m,i){
+      var norm=normalizeWaveTable(m,i,HAND_TABLES[i]||genWaveTable(m,i));
+      WAVE_HP_MUL[i]=norm.muls;
+      return norm.table;
+    });
+  }
   return WAVE_TABLES;
 }
 function waveRecipe(mapIdx,w){
@@ -2505,6 +2611,154 @@ MAPS.forEach(function(m){
   m.waterSet={}; (m.water||[]).forEach(function(b){m.waterSet[b[0]+","+b[1]]=1});
   var end=m.path[m.path.length-1]; m.cafe={x:end[0],y:end[1]};
 });
+
+/* ===== 第8波新鼠洞（2026-12-29）：选定关卡第7波预警标记、第8波在原本可放猫的
+   空地上裂开新洞，陆鼠约三分之一改走新路线汇入主路。洞位从候选里挑空地
+   （已有猫/英雄/小物品的格子不选），候选全被占时动态找一块空地开洞。 ===== */
+function buildGeoPts(pts){
+  var segs=[], len=0, tiles={};
+  for(var i=0;i<pts.length-1;i++){
+    var a=pts[i],b=pts[i+1], l=Math.hypot(b.x-a.x,b.y-a.y);
+    segs.push({a:a,b:b,l:l,start:len}); len+=l;
+    var steps=Math.ceil(l/10);
+    for(var s2=0;s2<=steps;s2++){
+      var cx=Math.floor((a.x+(b.x-a.x)*s2/steps)/TILE), cy=Math.floor((a.y+(b.y-a.y)*s2/steps)/TILE);
+      if(cx>=0&&cx<COLS&&cy>=0&&cy<ROWS) tiles[cx+","+cy]=1;
+    }
+  }
+  return {pts:pts,segs:segs,len:len,tiles:tiles};
+}
+MAPS.forEach(function(m){
+  if(!m.hole) return;
+  m.holeGeos=m.hole.map(function(cand){
+    var g=buildPath(m,cand.path); g.domain="land"; g.hole=true; return g;
+  });
+});
+function holeRouteTiles(map,geo){
+  var out={};
+  Object.keys(geo.tiles).forEach(function(k){ if(!map.geo.tiles[k]) out[k]=1; });
+  return out;
+}
+function holeTileBlocked(x,y){
+  var k=x+","+y;
+  if(G.map.blockSet[k]||(G.map.waterSet&&G.map.waterSet[k])) return true;
+  if(propAt(x,y)) return true;
+  if(G.hero&&G.hero.tileX===x&&G.hero.tileY===y) return true;
+  return G.towers.some(function(t){return t.x===x&&t.y===y});
+}
+function makeHole(x,y,geo,newSegs){
+  return {x:x,y:y,geo:geo,newSegs:newSegs||1,routeTiles:holeRouteTiles(G.map,geo)};
+}
+function holeCandidateFree(h){
+  if(!tileFree(h.x,h.y)) return false; /* 洞必须开在原本能放猫的空地上 */
+  var keys=Object.keys(h.routeTiles);
+  for(var i=0;i<keys.length;i++){
+    var q=keys[i].split(","), x=+q[0], y=+q[1];
+    if(x===h.x&&y===h.y) continue;
+    if(holeTileBlocked(x,y)) return false; /* 新路线别穿过已有猫/物品 */
+  }
+  return true;
+}
+function fallbackHole(){
+  /* 候选全被占：找一块离主路1~2格的空地，直线汇入主路中段 */
+  var geo=G.map.geo, best=null, bd=1e18;
+  for(var y=0;y<ROWS;y++) for(var x=0;x<COLS;x++){
+    if(!tileFree(x,y)) continue;
+    var cx=(x+0.5)*TILE, cy=(y+0.5)*TILE;
+    for(var i=0;i<geo.segs.length;i++){
+      var sg=geo.segs[i], vx=sg.b.x-sg.a.x, vy=sg.b.y-sg.a.y;
+      var tt=sg.l?clamp(((cx-sg.a.x)*vx+(cy-sg.a.y)*vy)/(sg.l*sg.l),0,1):0;
+      var mx=sg.a.x+vx*tt, my=sg.a.y+vy*tt;
+      var d=Math.hypot(cx-mx,cy-my), remain=geo.len-(sg.start+sg.l*tt);
+      if(d<TILE*0.7||d>TILE*2.2||remain<TILE*2.2) continue;
+      var score=Math.abs(d-TILE)+Math.abs(remain/geo.len-0.55)*TILE*2+Math.abs(y-5)*8;
+      if(score<bd){ bd=score; best={x:x,y:y,seg:i,mx:mx,my:my}; }
+    }
+  }
+  if(!best) return null;
+  var pts=[{x:(best.x+0.5)*TILE,y:(best.y+0.5)*TILE},{x:best.mx,y:best.my}];
+  for(var j=best.seg+1;j<geo.pts.length;j++) pts.push(geo.pts[j]);
+  var g=buildGeoPts(pts); g.domain="land"; g.hole=true;
+  var h=makeHole(best.x,best.y,g,1);
+  return holeCandidateFree(h)?h:null;
+}
+function chooseHole(){
+  if(!G||!G.map.hole||G.hole) return G&&G.hole;
+  for(var i=0;i<G.map.hole.length;i++){
+    var cand=G.map.hole[i];
+    var h=makeHole(cand.at[0],cand.at[1],G.map.holeGeos[i],cand.newSegs);
+    if(holeCandidateFree(h)){ G.hole=h; return h; }
+  }
+  G.hole=fallbackHole();
+  return G.hole;
+}
+function warnHole(){
+  if(!G||!G.map.hole||G.holeOpen||G.holeWarned) return;
+  if(!chooseHole()) return;
+  G.holeWarned=true;
+  var run=G;
+  setTimeout(function(){
+    if(G!==run||G.over||G.holeOpen) return;
+    banner("第8波新鼠洞出现！",true); SND.boss&&SND.boss();
+    toast("红色标记的空地第 8 波会裂开新鼠洞，陆鼠会抄近道汇入主路——那格和新路线先别放猫，提前在汇合口补防线！",5200);
+  },1500);
+}
+function openHole(){
+  if(!G||!G.map.hole||G.holeOpen) return;
+  if(!chooseHole()) return;
+  G.holeOpen=true; G.holeFx=1.2; G.holeSpawnN=0;
+  var cx=(G.hole.x+0.5)*TILE, cy=(G.hole.y+0.5)*TILE;
+  G.shake=Math.max(G.shake,9); SND.boom&&SND.boom();
+  burst(cx,cy+16,"#a9713a",30,"puff"); burst(cx,cy,"#6e4a2b",20,"spark");
+  G.parts.push({x:cx,y:cy+22,vx:0,vy:0,life:0.6,age:0,color:"#f2604c",kind:"ring",r:150,rot:0});
+  addFloat(cx,cy-64,"新鼠洞出现了！","#e03a4c",29);
+  banner("新鼠洞出现了！",true);
+  toast("地面裂开了！约三分之一陆鼠改从新鼠洞抄近道汇入主路，洞格不能再放猫——守住汇合口！",4800);
+}
+function drawHole(c,map,t){
+  if(!G||G.map!==map||!G.hole) return;
+  var h=G.hole, pts=h.geo.pts, cx=(h.x+0.5)*TILE, cy=(h.y+0.5)*TILE;
+  function strokeNew(w,style,dash){
+    c.save(); if(dash){ c.setLineDash(dash); c.lineDashOffset=-t*34; }
+    c.beginPath(); c.moveTo(pts[0].x,pts[0].y);
+    for(var i=1;i<=h.newSegs&&i<pts.length;i++) c.lineTo(pts[i].x,pts[i].y);
+    c.strokeStyle=style; c.lineWidth=w; c.lineJoin="round"; c.lineCap="round"; c.stroke(); c.restore();
+  }
+  if(!G.holeOpen){ /* 预警：虚线新路线 + 脉冲标记 + 小裂纹 */
+    strokeNew(11,"rgba(224,58,76,.75)",[13,11]);
+    c.save(); c.translate(cx,cy);
+    c.globalAlpha=0.72+Math.sin(t*6)*0.28;
+    c.strokeStyle="#e03a4c"; c.lineWidth=4.4; c.setLineDash([9,7]); c.lineDashOffset=-t*30;
+    c.beginPath(); c.arc(0,4,34+Math.sin(t*6)*3,0,7); c.stroke(); c.setLineDash([]);
+    c.strokeStyle="#7a3b2e"; c.lineWidth=3.2; c.lineCap="round";
+    [[-24,14,-8,4],[24,16,8,5],[-14,26,-3,12],[16,27,4,13]].forEach(function(q){
+      c.beginPath(); c.moveTo(q[0],q[1]); c.lineTo(q[2],q[3]); c.stroke(); });
+    c.restore();
+  }else{ /* 已开：土路 + 裂开的洞口 */
+    strokeNew(62,"#8a6a4a"); strokeNew(50,"#c9a876");
+    var prog=G.holeFx>0?1-G.holeFx/1.2:1;
+    c.save(); c.translate(cx,cy);
+    ell(c,0,14,38,16,map.pool===2?"#4a3f6e":"#9a7350");
+    ell(c,0,8,27,19,"#33222a");
+    ell(c,0,4,27,8,"rgba(0,0,0,.4)");
+    [[-32,4],[32,6],[-20,-8],[22,-10],[0,-14]].forEach(function(q){circ(c,q[0],q[1],6.4,map.pool===2?"#57487e":"#b08a5e")});
+    c.strokeStyle="#6e4a2b"; c.lineWidth=3.4; c.lineCap="round";
+    for(var ci=0;ci<7;ci++){
+      var ang=ci/7*6.28+0.4, r1=24, r2=24+30*prog;
+      c.beginPath(); c.moveTo(Math.cos(ang)*r1,10+Math.sin(ang)*r1*0.55);
+      c.lineTo(Math.cos(ang+0.22)*(r1+r2)/2,10+Math.sin(ang+0.22)*(r1+r2)/2*0.55);
+      c.lineTo(Math.cos(ang)*r2,10+Math.sin(ang)*r2*0.55); c.stroke();
+    }
+    c.restore();
+  }
+  var label=G.holeOpen?"新鼠洞":"第8波新鼠洞";
+  c.save(); c.font="900 16px 'Noto Sans SC',sans-serif";
+  var lw=c.measureText(label).width+24, lx=clamp(cx-lw/2,5,W-lw-5), ly=clamp(cy-66,5,H-40);
+  rrect(c,lx,ly,lw,29,14,"rgba(224,58,76,.94)");
+  c.strokeStyle="#ffffff"; c.lineWidth=2.4; rrect(c,lx,ly,lw,29,14,null); c.stroke();
+  c.fillStyle="#fff"; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,lx+lw/2,ly+15); c.restore();
+}
 
 /* ===== 地图小物品：占格 + 部分可互动（2026-12-29） =====
    每图按图池风格固定摆 5 件：占住格子不能放塔/站英雄；
@@ -5716,6 +5970,7 @@ function drawBoard(c,map,t,placing){
     [[-30,2],[30,4],[-18,-6],[20,-8]].forEach(function(p){circ(c,p[0],p[1],6,map.pool===2?"#57487e":"#b08a5e")});
     c.restore();
   });
+  drawHole(c,map,t);
   drawCafe(c,(map.cafe.x+0.5)*TILE,(map.cafe.y+0.5)*TILE+4,t,map.theme);
 }
 
@@ -6279,7 +6534,9 @@ var SND={
     else if(kind==="fall"){ tone(3200,300,1.1,"sawtooth",0.06); noiseBurst(0.4,0.15,500,1.05);
       tone(80,36,0.8,"triangle",0.2,1.05); }
     else if(kind==="splash"){ noiseBurst(1.0,0.13,1600); tone(140,50,0.9,"sine",0.16,0.3);
-      [660,880,1175].forEach(function(f,i){ tone(f,f*1.2,0.35,"sine",0.045,0.2+i*0.15); }); } },
+      [660,880,1175].forEach(function(f,i){ tone(f,f*1.2,0.35,"sine",0.045,0.2+i*0.15); }); }
+    else if(kind==="smoke"){ noiseBurst(0.7,0.1,2400); tone(520,180,0.6,"sine",0.07); tone(110,55,0.5,"triangle",0.12,0.35); }
+    else { tone(90,38,0.55,"triangle",0.2); noiseBurst(0.45,0.14,520); } },
   /* ---- 海克斯 / 特训 / 融合 ---- */
   hexReveal:function(tier){ /* 翻牌：银轻、金亮、棱彩先吊胃口 */
     if(tier==="prism"){ [1319,1568,1976,2637].forEach(function(f,i){
@@ -7418,7 +7675,7 @@ function newGame(idx,heroKey,mode){
      placing:null,ghost:null,hover:null,selected:null,selectedHero:false,movingHero:false,
      kills:0,earned:0,leaks:0,streak:0,streakT:0,shake:0,
      cdPaw:0,cdIce:0,frozenUntil:-1,pawFx:0,iceFx:0,zawarudoUntil:-1,zawarudoFx:null,zawarudoCdUntil:-1,startedAt:0,playTime:0,
-     waveLeaks:0,uid:1,seen:{},hero:null,shield:0,buffUntil:-1,say:null,coinRainUntil:-1,
+     waveLeaks:0,uid:1,seen:{},hero:null,hole:null,holeWarned:false,holeOpen:false,holeFx:0,holeSpawnN:0,shield:0,buffUntil:-1,say:null,coinRainUntil:-1,
      weather:daily?WEATHER_KEYS[hashStr("wx-"+daily.date)%WEATHER_KEYS.length]
        :(pendingWeather||(weatherChoice==="random"?rollWeather():weatherChoice)),
      lightningT:5,boltFx:null};
@@ -7470,6 +7727,7 @@ function tileFree(x,y,type){
   var k=x+","+y;
   if(G.map.geo.tiles[k]||G.map.blockSet[k]) return false;
   if(propAt(x,y)) return false; /* 地图小物品占格 */
+  if(G.hole&&(G.hole.routeTiles[k]||(G.hole.x===x&&G.hole.y===y))) return false; /* 新鼠洞及新路线占格 */
   var inWater=!!(G.map.waterSet&&G.map.waterSet[k]);
   if(type&&TOWERS[type]&&TOWERS[type].water){ if(!inWater) return false; } /* 水猫只能下水 */
   else if(inWater) return false; /* 陆地猫和英雄不下水 */
@@ -8451,6 +8709,8 @@ function startWave(auto){
   }
   recipe.forEach(function(g){ G.seen[g[0]]=1; });
   /* 这一波有天上/水里的，但一只塔都打不到：立刻提醒补塔 */
+  if(G.wave===7) warnHole(); /* 提前一波预警新鼠洞 */
+  if(G.wave===8) openHole(); /* 第8波地面裂开新洞 */
   ["air","water"].forEach(function(dom){
     var has=recipe.some(function(g){ return enemyDomainOf(g[0])===dom; });
     var covered=G.towers.some(function(t){ return (TOWER_DOMAINS[t.type]||[]).indexOf(dom)>=0; });
@@ -8472,10 +8732,12 @@ function spawn(type,opts){
   var hp = (isBossType(type)
     ? (2050+G.wave*410)*G.map.hp*1.32*(b.hpMul||0.88)*(opts.hpMul||1)*(1+lt*0.12)
     : b.hp*scale*(opts.hpMul||1))*modeHp;
+  if(G.mode!=="daily"&&G.wave<=G.map.waves) hp*=waveHpMul(G.idx,G.wave); /* 波次递进总血量校正 */
+  if(type==="boss_oneear"&&G.mode!=="daily"&&G.wave<=G.map.waves) hp=1500; /* 一只耳固定 1500 血（本体小，难点在舅舅） */
   var e={id:G.uid++,type:type,hp:hp,maxHp:hp,d:opts.d||0,elite:[],ate:0,
     pwr:1+lt*0.18+Math.max(0,G.wave-6)*0.02, /* 技能强度：回血更猛、召唤更勤 */
     speed:b.speed*(0.96+Math.random()*0.08)*(G.mods?G.mods.enemySpeed:1)*(eOver?1+Math.min(0.5,eOver*0.02):1)*
-      (1+Math.min(0.30,(G.wave-1)*0.010+lt*0.065)*(isBossType(type)?0.5:1)),
+      (1+Math.min(0.38,(G.wave-1)*0.014+lt*0.065)*(isBossType(type)?0.5:1)) /* 移速随波次递增 */,
     gold:Math.max(1,Math.round((b.gold+(isBossType(type)?0:G.wave*0.25))*(opts.goldMul||1)*
       (isBossType(type)?1+lt*0.08:1+lt*0.14+Math.max(0,G.wave-6)*0.02)*
       (eOver?1+eOver*0.06:1))),
@@ -8519,7 +8781,7 @@ function spawn(type,opts){
   /* 精英词缀：第 4 波起混进来，越往后的关/波次/无尽深处越多，后期双词缀。
      硬是真硬，但金币 2.6 倍、必掉收集物，打扁就是赚。 */
   if(!b.boss&&!opts.summoned&&!opts.noElite&&G.wave>=4){
-    var eChance=Math.min(0.26,0.03+(G.wave-4)*0.012+lt*0.045+eOver*0.006);
+    var eChance=Math.min(0.30,0.025+(G.wave-4)*0.016+lt*0.045+eOver*0.006); /* 精英率随波次递增 */
     if(Math.random()<eChance){
       var keys=Object.keys(ELITE_AFFIXES).slice();
       for(var ei=keys.length-1;ei>0;ei--){ var ej=Math.floor(Math.random()*(ei+1)), et=keys[ei]; keys[ei]=keys[ej]; keys[ej]=et; }
@@ -8535,6 +8797,7 @@ function spawn(type,opts){
     }
   }
   e.blindUntil=-1;
+  if(type==="boss_oneear") e.sizeMul=0.7; /* 一只耳体型缩小约三成，不再跟终极Boss一样大 */
   e.domain=enemyDomainOf(type);
   if(e.domain==="water"&&!G.map.waterGeo) e.domain="land";
   if(opts.geo) e.geo=opts.geo;
@@ -8542,24 +8805,33 @@ function spawn(type,opts){
   else if(e.domain==="air"&&G.map.airGeo) e.geo=G.map.airGeo;
   else{
     var landGeos=G.map.geos.filter(function(g){return g.domain==="land"});
-    e.geo=b.boss?landGeos[0]:landGeos[((G.routeN=G.routeN||0),G.routeN++)%landGeos.length];
+    if(G.holeOpen&&G.hole&&G.wave>=8&&!b.boss&&!opts.summoned){
+      G.holeSpawnN=(G.holeSpawnN||0)+1;
+      if(G.holeSpawnN%3===0){ e.geo=G.hole.geo; e.fromHole=true; } /* 约三分之一陆鼠走新洞 */
+    }
+    if(!e.geo) e.geo=b.boss?landGeos[0]:landGeos[((G.routeN=G.routeN||0),G.routeN++)%landGeos.length];
   }
   var p=posAt(e.geo,e.d), lane=Math.sin(e.wob)*10;
   e.x=p.x-p.dy*lane; e.y=p.y+p.dx*lane; e.dx=p.dx; e.dy=p.dy;
   G.enemies.push(e);
-  if(b.arch==="final"&&b.entrance) startBossEntrance(e,b);
-  if(opts.drop){ e.state="intro"; e.introKind="drop"; e.introDur=1.4; e.stateT=1.4; e.warnText="舅舅来了！"; }
+  if(b.boss&&!opts.noIntro) startBossEntrance(e,b); /* 所有Boss 1 秒出场动画 */
+  if(opts.drop){ e.state="intro"; e.introKind="drop"; e.introDur=1.0; e.stateT=1.0; e.warnText="舅舅来了！"; }
   return e;
 }
 /* ---- 四图池终极Boss出场：破门/擂鼓/坠落/破水，出场期不移动、打不着，地面预警圈给玩家布防留招 ---- */
-var ENTRANCE_DUR={door:1.6,drum:2.0,fall:1.7,splash:1.9};
+var ENTRANCE_DUR={door:1,drum:1,fall:1,splash:1,smash:1,smoke:1,drop:1}; /* 全部 1 秒内完成 */
+var BOSS_INTRO_BY_ARCH={summon:["smoke","烟雾登场！"],charge:["smash","砸地登场！"],shadow:["smoke","烟雾现身！"],
+  quake:["smash","砸地登场！"],mender:["smoke","烟雾登场！"],eater:["drop","从天而降！"]};
 function startBossEntrance(e,b){
-  e.state="intro"; e.introKind=b.entrance;
-  e.introDur=ENTRANCE_DUR[b.entrance]||1.6; e.stateT=e.introDur;
-  e.warnText=b.entranceName||"登场！"; e.skillT=5.5; e.phase=1;
-  SND.bossEntrance(b.entrance);
-  banner(bossFullName(e.type)+" · "+(b.entranceName||"登场！"),true);
-  toast("终极Boss出场中："+(b.entranceName||"")+" 出场期打不着它，先补塔、留冰冻和大招，现身就集火！",4200);
+  var gen=BOSS_INTRO_BY_ARCH[b.arch]||["smash","砸地登场！"];
+  e.state="intro"; e.introKind=b.entrance||gen[0];
+  e.introDur=1.0; e.stateT=1.0;
+  e.warnText=b.entranceName||gen[1]; e.phase=1;
+  if(b.arch==="final") e.skillT=5.5;
+  SND.bossEntrance(e.introKind);
+  banner(bossFullName(e.type)+" · "+e.warnText,true); /* 名字横幅 */
+  if(b.arch==="final")
+    toast("终极Boss出场中："+e.warnText+" 出场期打不着它，先补塔、留冰冻和大招，现身就集火！",4200);
 }
 function bossEntranceFx(e,dt){
   var k=e.introKind, p=1-Math.max(0,e.stateT)/e.introDur;
@@ -8571,6 +8843,8 @@ function bossEntranceFx(e,dt){
     burst(e.x+(Math.random()-0.5)*90,e.y-60-Math.random()*60,"#ffb703",2,"spark"); }
   else if(k==="fall"){ burst(e.x+(p-0.5)*160,e.y-420*(1-p)*(1-p)-40,"#ffe29a",3,"star"); }
   else if(k==="drop"){ burst(e.x+(Math.random()-0.5)*90,e.y+24,"#c9b083",2,"puff"); }
+  else if(k==="smash"){ burst(e.x+(Math.random()-0.5)*90,e.y+24,"#c9b083",3,"puff"); }
+  else if(k==="smoke"){ burst(e.x+(Math.random()-0.5)*80,e.y-20-Math.random()*40,"#8a7fa8",3,"puff"); }
   else if(k==="splash"){ burst(e.x+(Math.random()-0.5)*110,e.y+16,"#bdeaff",3,"puff");
     if(Math.random()<0.4) G.parts.push({x:e.x,y:e.y+22,vx:0,vy:0,life:0.7,age:0,color:"#7cc7e8",kind:"ring",r:50+p*150,rot:0}); }
 }
@@ -8580,9 +8854,11 @@ function bossEntranceEnd(e){
   if(k==="door"){ burst(e.x,e.y-40,"#ffffff",30,"puff"); burst(e.x,e.y,"#c98d54",18,"spark"); }
   else if(k==="drum"){ burst(e.x,e.y-70,"#f2604c",22,"spark"); burst(e.x,e.y-70,"#ffd166",16,"star"); }
   else if(k==="fall"||k==="drop"){ burst(e.x,e.y-20,k==="drop"?"#f2604c":"#ffe29a",34,"star"); burst(e.x,e.y+24,"#c9b083",26,"puff"); }
+  else if(k==="smash"){ burst(e.x,e.y+20,"#c9b083",30,"puff"); burst(e.x,e.y,"#a87a4a",16,"spark"); }
+  else if(k==="smoke"){ burst(e.x,e.y-24,"#8a7fa8",30,"puff"); burst(e.x,e.y-40,"#c9b8e8",14,"star"); }
   else { burst(e.x,e.y-10,"#bdeaff",32,"puff"); burst(e.x,e.y-30,"#7cc7e8",18,"spark"); }
   G.parts.push({x:e.x,y:e.y+24,vx:0,vy:0,life:0.6,age:0,
-    color:{door:"#ffb703",drum:"#f2604c",fall:"#ffe29a",drop:"#f2604c",splash:"#7cc7e8"}[k]||"#ffd166",kind:"ring",r:190,rot:0});
+    color:{door:"#ffb703",drum:"#f2604c",fall:"#ffe29a",drop:"#f2604c",splash:"#7cc7e8",smash:"#c9a86a",smoke:"#b07fe8"}[k]||"#ffd166",kind:"ring",r:190,rot:0});
   addFloat(e.x,e.y-150,b.name+"现身，打它！","#e03a4c",27);
   e.skillT=b.arch==="eater"?15:5.5;
 }
@@ -9776,6 +10052,8 @@ function update(dt){
       life:1.5,age:0,color:"#ffd166",kind:"coin",r:9+Math.random()*6,rot:Math.random()*6.28});
   }
   G.pawFx=Math.max(0,G.pawFx-dt); G.iceFx=Math.max(0,G.iceFx-dt);
+  if(G.holeFx>0){ G.holeFx=Math.max(0,G.holeFx-dt);
+    if(G.hole&&Math.random()<dt*26) burst((G.hole.x+0.5)*TILE+(Math.random()-0.5)*64,(G.hole.y+0.5)*TILE+16,"#a9713a",2,"puff"); }
   G.shake*=Math.pow(0.0018,dt); if(G.shake<0.1)G.shake=0;
   if(G.time-G.streakT>3) G.streak=0;
   if(G.weather==="thunder"&&G.phase==="wave"){ /* 雷暴：天上落雷劈跑最前面的 */
@@ -10364,6 +10642,16 @@ function render(){
         }
         drawEnemy(c,ex,ey,esize,e.type,G.time+e.wob,e.dx<-0.3,e.flash,frozen||G.time<e.freezeUntil,G.time<e.slowUntil,G.time<e.dotUntil,e);
         c.restore();
+      }else if(boss&&e.state==="intro"){
+        /* 普通鼠王 1 秒出场：砸地=从天上砸下压扁回弹，烟雾=淡入放大 */
+        var ip2=1-Math.max(0,e.stateT)/(e.introDur||1), ez2=1-Math.pow(1-ip2,3);
+        c.save();
+        c.beginPath(); c.ellipse(e.x,e.y+26,72,21,0,0,7);
+        c.strokeStyle="#e03a4c"; c.lineWidth=4; c.setLineDash([11,8]); c.lineDashOffset=-G.time*40; c.stroke(); c.setLineDash([]);
+        if(e.introKind==="smoke"){ c.globalAlpha=0.15+0.85*ez2; esize=size*(0.72+0.28*ez2); }
+        else { ey=e.y-300*Math.pow(1-ip2,2); esize=size*(0.85+0.15*ez2); }
+        drawEnemy(c,ex,ey,esize,e.type,G.time+e.wob,e.dx<-0.3,e.flash,frozen||G.time<e.freezeUntil,G.time<e.slowUntil,G.time<e.dotUntil,e);
+        c.restore();
       }else
       drawEnemy(c,e.x,e.y,size,e.type,G.time+e.wob,e.dx<-0.3,e.flash,frozen||G.time<e.freezeUntil,G.time<e.slowUntil,G.time<e.dotUntil,e);
       if((e.hp<e.maxHp||e.type==="burrower")&&!boss&&!e.hidden&&e.state!=="emerge"){
@@ -10780,6 +11068,15 @@ function render(){
     var zAge=G.time-G.zawarudoFx.t0, zLeft=G.zawarudoUntil-G.time;
     c.fillStyle="rgba(38,20,78,.30)"; c.fillRect(0,0,W,H);
     c.strokeStyle="rgba(176,127,232,.95)"; c.lineWidth=6; c.strokeRect(5,5,W-10,H-10);
+    /* 左上角时停倒计时：秒数 + 进度条 */
+    c.save();
+    rrect(c,14,14,196,54,16,"rgba(24,12,52,.88)");
+    c.strokeStyle="#b07fe8"; c.lineWidth=2.6; rrect(c,14,14,196,54,16,null); c.stroke();
+    c.font="900 25px 'Noto Sans SC',sans-serif"; c.textAlign="left"; c.textBaseline="middle";
+    c.fillStyle="#ffd166"; c.fillText("⏱ 时停 "+zLeft.toFixed(1)+" 秒",28,36);
+    rrect(c,28,52,168,7,4,"rgba(255,255,255,.22)");
+    rrect(c,28,52,Math.max(4,168*clamp(zLeft/(G.zawarudoFx.dur||5),0,1)),7,4,"#b07fe8");
+    c.restore();
     /* 时钟刻度环（静止不动，就是停了） */
     c.save(); c.translate(W/2,H*0.44);
     c.strokeStyle="rgba(234,246,255,.55)"; c.lineWidth=3;
@@ -10993,7 +11290,9 @@ board.addEventListener("click",function(ev){
       G.ghost={x:t.x,y:t.y}; SND.click();
     }else{
       var k=t.x+","+t.y;
-      toast(G.map.geo.tiles[k]?"路上不能放猫，会被老鼠踩尾巴"
+      toast((G.hole&&(G.hole.x===t.x&&G.hole.y===t.y))?(G.holeOpen?"新鼠洞占着这格，不能放猫":"这里第 8 波要裂开新鼠洞，先别放猫")
+        :(G.hole&&G.hole.routeTiles[k])?"新鼠洞的路线要从这里过，先别放猫"
+        :G.map.geo.tiles[k]?"路上不能放猫，会被老鼠踩尾巴"
         :(TOWERS[G.placing].water&&!(G.map.waterSet&&G.map.waterSet[k]))?TOWERS[G.placing].name+"只能放在蓝色水格里"
         :(G.map.waterSet&&G.map.waterSet[k])?"陆地猫不下水——水格留给河豚、电鳗、章鱼、鲸鱼猫"
         :(hitProp?hitProp.name+"占着这格，先点它互动或换个位置":"这里有东西挡着啦"));
@@ -11132,7 +11431,7 @@ function castHeroSkill2(){
     });
     banner("手里剑雨 · "+targets.length+" 枚！");
   }else if(h.key==="jotaro"){ /* 砸瓦鲁多：全场时停，猫照常打（复用 zawarudo 特效/停出生/停遁地） */
-    var zdur=3+0.4*(lv-1);
+    var zdur=5+0.6*(lv-1); /* 砸瓦鲁多 5 秒起，升级更长 */
     G.zawarudoUntil=G.time+zdur;
     G.zawarudoCdUntil=G.time+zdur+6;
     G.frozenUntil=Math.max(G.frozenUntil,G.zawarudoUntil);
