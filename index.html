@@ -220,6 +220,19 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 #heroSkillBtn:active{transform:translateY(4px);box-shadow:none}
 #heroSkillBtn:disabled{cursor:default;filter:saturate(.5)}
 #heroSkillBtn.ready{animation:heroReady 1.1s ease-in-out infinite}
+#heroSkill2Btn{position:relative;overflow:hidden;flex:none;min-height:47px;min-width:92px;border-radius:13px;border:2.5px solid var(--line);color:#fff;font-weight:900;font-size:14px;box-shadow:0 4px 0 var(--line);padding:3px 10px;line-height:1.12}
+#heroSkill2Btn small{display:block;font-size:10px;font-weight:700;opacity:.88}
+#heroSkill2Btn:active{transform:translateY(4px);box-shadow:none}
+#heroSkill2Btn.off{cursor:default;filter:saturate(.45)}
+#heroSkill2Btn.ready{animation:heroReady 1.1s ease-in-out infinite}
+.skill-learn{margin-top:10px;border:2.5px solid var(--line);border-radius:15px;padding:10px 12px;background:#fff8ec}
+.skill-learn h4{margin:0 0 7px;font-size:15px}
+.skill-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1.5px dashed #e3d3ae}
+.skill-row:first-of-type{border-top:none}
+.skill-row .sk-info{flex:1;font-size:12.5px;line-height:1.55;font-weight:650;color:var(--ink2)}
+.skill-row .sk-info b{color:var(--ink);font-size:13.5px}
+.skill-row .sk-lv{color:#b96f00;font-weight:900}
+.skill-row button{flex:none}
 @keyframes heroReady{50%{transform:scale(1.05) rotate(-.6deg);box-shadow:0 4px 0 var(--line),0 0 0 4px rgba(255,209,102,.65)}}
 #shieldNum{color:#1d7fb8;font-size:13px}
 
@@ -1274,7 +1287,9 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     <h3>弓箭手与天气</h3>
     <ul>
       <li><b>狸花弓箭手</b>：防空专精，只打天空（飞鼠、乌鸦），射程只输狙击。2 级一次两箭；升 3 级时二选一——<b>连珠箭</b>一次三箭清鸟群，或<b>穿云箭</b>一箭穿透一整排飞鼠。选了不能改，想换就卖了重放。</li>
-      <li><b>天气</b>在选英雄时定：随机、晴、雨、雪、雾、雷，开波前面板上写明全部影响。雨天飞鼠飞不动但毒雾更毒；雪天铁甲更硬却走得慢、冰霜更容易冻住；雾天隐身鼠更难抓，但金币多给；雷天爆炸鼠会连锁电塔，天上也会落雷劈老鼠；晴天猫塔手快，奶酪鼠回血也更勤。每日挑战天气按日期固定，无尽每 7 波换一次天。</li>
+      <li><b>天气</b>在选英雄时定：随机、晴、雨、雪、雾、雷。天气对每只猫的影响不一样（±10~20%），有些猫完全不受影响：比如晴天猫爪弓箭手狙击变强、冰霜被晒化；雨天毒雾水猫变强、鱼骨榴弹受潮；雪天冰霜激光狙击变强、猫爪毛线手冻僵；雾天只有激光穿雾变强、多数猫射程变短，狙击弓箭手毒雾不受影响；雷天激光电鳗变强、毛线哈吉米受扰。选天气面板和点任意猫塔都能看到它自己的加成/削弱/不受影响，融合猫按主形态算。老鼠也吃天气：雨天飞鼠飞不动，雪天全场变慢，雾天隐身鼠更难抓但金币多给，雷天落雷劈老鼠。每日挑战天气按日期固定，无尽每 7 波换一次天。</li>
+      <li><b>英雄双技能学习</b>：每位英雄自带两个技能——大招（Q）和二技能（E）：主英雄冰棱齐射、布丁招财铃、芝麻手里剑雨、奶盖珍珠奶茶。二技能开局未学习，点英雄头像在<b>技能学习</b>里花 80 金币学；两个技能各能升到 Lv.3（130/190 金币，需英雄 Lv.2/Lv.4），升级效果更强、冷却更短。学习只在本局内生效。</li>
+      <li><b>大胆路线</b>：部分关卡路线加宽或改形——咖啡馆小巷双车道、烘焙房分叉捷径、巷口黄昏环形绕行、青石老街与月下天台交叉斜切、荷叶大水池双岸夹击。老鼠分两路轮着进、尾段汇合，先守汇合口和交叉口。</li>
       <li><b>自动存档</b>：星星、纪录、成就、设置会自动存在这台设备上，刷新不丢。点菜单「账号」可以建本地账号分开存档，或接云存档跨设备同步；存档码照样能用。</li>
     </ul>
     <h3>金币特训（所有模式）</h3>
@@ -1522,8 +1537,9 @@ var MAPS=[
  {name:"咖啡馆花园", pool:0, route:"S 形三道弯", desc:"三道弯的石子路，拐角全是好位置。第一关，先拿老鼠练手。", waves:7, hp:1.4, gold:240, theme:"garden",
   path:[[1,-1],[1,2],[7,2],[7,5],[1,5],[1,8],[6,8],[6,10]], blocks:[[4,0],[8,3],[4,6],[0,10],[8,10]],
   c:{a:"#7ccb90",b:"#72c185",path:"#ecd0a0",pathEdge:"#c79c68",stone:"#dfba86",decor:"#3f9464"}},
- {name:"咖啡馆小巷", pool:0, route:"U 形三直道", desc:"送货小巷三条长直道折来折去。激光猫眼对准直道，一条线全穿。", waves:8, hp:1.48, gold:260, theme:"cafealley", focus:["dash","armor"],
-  path:[[1,-1],[1,8],[4,8],[4,2],[7,2],[7,10]], blocks:[[0,10],[8,0],[5,10],[2,0],[8,5]],
+ {name:"咖啡馆小巷", pool:0, route:"双车道加宽巷", desc:"送货巷拓宽成双车道：老鼠分两条平行车道折进来、尾段汇合。两条直道都要激光看着，汇合口放溅射。", waves:8, hp:1.38, gold:275, theme:"cafealley", focus:["dash","armor"],
+  path:[[1,-1],[1,8],[4,8],[4,2],[7,2],[7,10]],
+  path2:[[2,-1],[2,7],[5,7],[5,3],[6,3],[6,9],[7,9],[7,10]], blocks:[[0,10],[8,0],[5,10],[8,5]],
   c:{a:"#e0c39c",b:"#d8ba92",path:"#f4e3c2",pathEdge:"#b98d5f",stone:"#e6cf9f",decor:"#2e7d55"}},
  {name:"咖啡馆后院", pool:0, route:"双入口汇合", desc:"后门和侧门同时进鼠！两路在院子中间汇合，汇合口就是命门。", waves:9, hp:1.36, gold:290, theme:"backyard", focus:["speedy","cheese"],
   path:[[1,-1],[1,3],[4,3],[4,5],[7,5],[7,8],[1,8],[1,10]],
@@ -1535,8 +1551,9 @@ var MAPS=[
  {name:"猫咪露台", pool:0, route:"凹形双回廊", desc:"老鼠沿露台外圈跑满一圈，再钻进内回廊。内外两层之间的猫最忙。", waves:11, hp:1.74, gold:290, theme:"backyard", focus:["crow","cheese"],
   path:[[1,-1],[1,9],[7,9],[7,2],[3,2],[3,6],[5,6],[5,4]], blocks:[[8,5],[8,1],[0,1],[7,10],[3,10]],
   c:{a:"#8fbf7d",b:"#84b473",path:"#f0d9ae",pathEdge:"#c49a68",stone:"#e3c48d",decor:"#2e7d55"}},
- {name:"烘焙房", pool:0, route:"烤盘之字", desc:"烤盘一样层层折返的长道。塔摆在两层中间，上下左右全在射程里。", waves:12, hp:2.02, gold:290, theme:"cafealley", focus:["armor","bomber"],
-  path:[[-1,1],[7,1],[7,3],[1,3],[1,5],[7,5],[7,7],[1,7],[1,9],[5,9],[5,10]], blocks:[[8,3],[5,0],[0,2],[0,7],[7,10]],
+ {name:"烘焙房", pool:0, route:"烤盘之字 · 分叉捷径", desc:"烤盘层层折返，但一半老鼠会从中段斜切捷径、少绕一层。捷径口和汇合口都要守，塔摆两层中间上下全打。", waves:12, hp:1.90, gold:305, theme:"cafealley", focus:["armor","bomber"],
+  path:[[-1,1],[7,1],[7,3],[1,3],[1,5],[7,5],[7,7],[1,7],[1,9],[5,9],[5,10]],
+  path2:[[-1,1],[7,1],[7,3],[4,3],[4,6],[7,7],[1,7],[1,9],[5,9],[5,10]], blocks:[[8,3],[5,0],[0,2],[0,7],[7,10]],
   c:{a:"#e8cfa5",b:"#dfc294",path:"#f7e8c8",pathEdge:"#bd925f",stone:"#ecd3a0",decor:"#b07a4a"}},
  {name:"咖啡豆仓库", pool:0, route:"双货道汇合", desc:"两条货道同时运鼠进来，在豆袋山前汇合。汇合口先堵，货道后补。", waves:12, hp:1.72, gold:325, theme:"cafealley", focus:["tank","summoner"],
   path:[[1,-1],[1,6],[3,6],[3,3],[4,3],[4,7],[7,7],[7,10]],
@@ -1552,8 +1569,9 @@ var MAPS=[
   path:[[1,11],[1,2],[3,2],[3,7],[5,7],[5,2],[7,2],[7,9],[4,9],[4,5]], blocks:[[4,10],[0,4],[0,10],[4,0],[8,9]],
   c:{a:"#5c4a44",b:"#54423c",path:"#d9b48a",pathEdge:"#8a6a52",stone:"#c9a176",decor:"#ffb703"}},
  /* ---- 巷口老城图池 ---- */
- {name:"巷口黄昏", pool:1, route:"长巷急弯", desc:"路更长、弯更急，乌鸦和胖鼠成群结队。毛线塔在这里是命根子。", waves:12, hp:1.92, gold:275, theme:"alley",
-  path:[[-1,1],[6,1],[6,3],[2,3],[2,6],[7,6],[7,9],[4,9],[4,10]], blocks:[[0,0],[8,0],[4,5],[0,8],[8,8]],
+ {name:"巷口黄昏", pool:1, route:"长巷急弯 · 环形绕行", desc:"一半老鼠走长巷急弯，一半绕中间的小环再汇合——环心那块地四面都是路。毛线塔压汇合口，环心放溅射。", waves:12, hp:1.92, gold:290, theme:"alley",
+  path:[[-1,1],[6,1],[6,3],[2,3],[2,6],[7,6],[7,9],[4,9],[4,10]],
+  path2:[[-1,1],[4,1],[4,3],[6,3],[6,5],[2,5],[2,6],[7,6],[7,9],[4,9],[4,10]], blocks:[[0,0],[8,0],[0,8],[8,8]],
   c:{a:"#d98d68",b:"#d1815d",path:"#f2d5a8",pathEdge:"#b97a52",stone:"#e3bd8d",decor:"#9c5a44"}},
  {name:"夜市街", pool:1, route:"双街口汇合", desc:"灯笼街两头同时涌鼠，隐身鼠混在人流里。先守汇合口，再管两头。", waves:12, hp:1.7, gold:305, theme:"market", focus:["stealth","crow"],
   path:[[1,-1],[1,5],[4,5],[4,7],[1,7],[1,9],[6,9],[6,10]],
@@ -1566,8 +1584,9 @@ var MAPS=[
   path:[[1,-1],[1,2],[7,2],[7,4],[3,4],[3,9],[6,9],[6,10]], blocks:[[0,10],[8,8],[5,0],[0,5]],
   water:[[0,6],[1,6],[2,6],[4,6],[5,6],[6,6],[7,6],[8,6]],
   c:{a:"#79b98a",b:"#6fae80",path:"#ecd0a0",pathEdge:"#bd9663",stone:"#dfba86",decor:"#1d7fb8"}},
- {name:"青石老街", pool:1, route:"青石弯巷", desc:"青石板路三折两弯，老街坊的货箱全是掩体。直道对激光，弯口对榴弹。", waves:12, hp:2.04, gold:305, theme:"alley", focus:["armor","crow"],
-  path:[[2,-1],[2,3],[7,3],[7,6],[3,6],[3,8],[7,8],[7,10]], blocks:[[0,5],[0,10],[8,4],[0,1],[5,10]],
+ {name:"青石老街", pool:1, route:"青石弯巷 · 交叉斜切", desc:"第二路从东边斜切进来，和弯巷在中间交叉——交叉口老鼠要路过两回。直道对激光，交叉口对榴弹毒雾。", waves:12, hp:1.98, gold:320, theme:"alley", focus:["armor","crow"],
+  path:[[2,-1],[2,3],[7,3],[7,6],[3,6],[3,8],[7,8],[7,10]],
+  path2:[[6,-1],[6,1],[2,4],[7,6],[3,8],[7,8],[7,10]], blocks:[[0,5],[0,10],[8,4],[0,1],[5,10]],
   c:{a:"#b08a78",b:"#a6806e",path:"#e6cba4",pathEdge:"#96705c",stone:"#d8b98d",decor:"#6e5546"}},
  {name:"茶馆戏台", pool:1, route:"戏台环场", desc:"老鼠绕着戏台跑满场，再从台口钻进来。台中间的猫，四面都是观众。", waves:12, hp:2.1, gold:315, theme:"market", focus:["stealth","cheese"],
   path:[[-1,2],[2,2],[2,8],[7,8],[7,2],[5,2],[5,5],[4,5]], blocks:[[0,10],[8,6],[0,5],[2,0],[7,0]],
@@ -1600,8 +1619,9 @@ var MAPS=[
   path:[[1,-1],[1,2],[3,2],[3,5],[4,5],[4,7],[7,7],[7,9],[2,9],[2,10]],
   path2:[[7,-1],[7,2],[5,2],[5,5],[4,5],[4,7],[7,7],[7,9],[2,9],[2,10]], blocks:[[0,10],[8,5],[0,7]],
   c:{a:"#7d8fd0",b:"#7486c6",path:"#e8e2f4",pathEdge:"#a99cc9",stone:"#d5cbe8",decor:"#ffffff"}},
- {name:"月下天台", pool:2, route:"月牙回廊", desc:"月亮底下的长回廊，左边进、中间折、底下横穿。长直道是激光的主场。", waves:12, hp:2.16, gold:325, theme:"night", focus:["stealth","crow"],
-  path:[[1,-1],[1,7],[3,7],[3,3],[7,3],[7,9],[2,9],[2,10]], blocks:[[8,1],[8,7],[5,10],[0,5],[0,0]],
+ {name:"月下天台", pool:2, route:"月牙回廊 · 交叉捷径", desc:"长回廊照旧，但一半老鼠从右上斜切交叉、抄近道汇合。交叉点和汇合口是命门，长直道仍是激光主场。", waves:12, hp:1.95, gold:345, theme:"night", focus:["stealth","crow"],
+  path:[[1,-1],[1,7],[3,7],[3,3],[7,3],[7,9],[2,9],[2,10]],
+  path2:[[7,-1],[7,1],[3,5],[3,7],[7,9],[2,9],[2,10]], blocks:[[8,1],[8,7],[5,10],[0,5],[0,0]],
   c:{a:"#3f4a78",b:"#394370",path:"#8a76b0",pathEdge:"#5c4f86",stone:"#79669e",decor:"#ffd166"}},
  {name:"流星观测台", pool:2, route:"流星斜线", desc:"老鼠跟流星一样斜着划过来，一条直角弯都没有。防空猫管天上、毒雾铺满斜线管地上。", waves:12, hp:2.12, gold:340, theme:"star", focus:["flyer","dash"],
   path:[[-1,1],[5,3],[1,5],[7,7],[3,9],[3,10]], blocks:[[8,9],[4,0],[8,5],[0,0],[8,1]],
@@ -1620,8 +1640,9 @@ var MAPS=[
   path:[[4,11],[4,10],[1,10],[1,1],[7,1],[7,9],[3,9],[3,4],[6,4],[6,7],[4,7],[4,5]], blocks:[[8,8],[0,8],[6,0],[0,1],[5,10]],
   c:{a:"#272452",b:"#221e4a",path:"#8a7ab8",pathEdge:"#554a86",stone:"#7768a6",decor:"#ffd166"}},
  /* ---- 大水池图池：水域格只能放水猫、陆地格放陆地猫；陆路/水路/空中航线三路 ---- */
- {name:"荷叶大水池", pool:3, route:"西岸陆路 · 池心水路 · 东岸航线", desc:"大水池第一关，直接开放。西边走陆鼠、池里游水鼠、东边天上飞——水里先下河豚猫和电鳗猫，岸上别忘了防空。", waves:10, hp:1.52, gold:460, theme:"pool", focus:["diver","flyer"],
+ {name:"荷叶大水池", pool:3, route:"双岸陆路夹击 · 池心水路 · 空中航线", desc:"大水池第一关，直接开放。陆鼠从西岸东岸两边夹击、池里游水鼠、天上还飞——水里先下河豚电鳗，两岸都要陆地猫和防空。", waves:10, hp:1.52, gold:520, theme:"pool", focus:["diver","flyer"],
   path:[[1,-1],[1,9],[4,9],[4,10]],
+  path2:[[7,-1],[7,9],[4,9],[4,10]],
   waterPath:[[4,-1],[4,3],[6,3],[6,6],[4,6],[4,10]],
   airPath:[[8,-1],[7,2],[8,5],[6,8],[4,10]],
   blocks:[[0,10],[8,10],[0,1]],
@@ -1733,20 +1754,20 @@ var BRANCH_SETS={
 /* ---------- 天气：每局一种（无尽每 7 波换），老鼠和猫塔都有得有失，保证能通关 ---------- */
 var WEATHERS={
  sunny:{name:"晴空",ico:"晴",color:"#e08e00",
-   line:"猫塔攻速 +8%、射程 +5%；奶酪鼠回血 +60%，疾风鼠跑得更欢（+10%）。先点奶酪鼠。",
-   desc:"<b>猫塔</b>攻速 +8%、射程 +5%。<b>奶酪鼠</b>回血 +60%，<b>疾风鼠</b>移速 +10%。防空猫的主场，地上的奶酪鼠交给激光冰霜先招呼。"},
+   line:"猫爪/哈吉米攻速 +15%/+12%，弓箭手伤害射程 +10%/+12%，狙击射程 +15%；冰霜融化伤害 -15%、章鱼猫 -10%。奶酪鼠回血 +60%，疾风鼠 +10% 速。",
+   desc:"<b>加成</b>：猫爪攻速 +15%、哈吉米攻速 +12%、弓箭手伤害 +10% 射程 +12%、狙击射程 +15%。<b>削弱</b>：冰霜伤害 -15% 攻速 -10%（晒化了）、章鱼猫伤害 -10%。<b>不受影响</b>：鱼骨、毛线、激光、榴弹、毒雾、河豚、电鳗、鲸鱼。<b>奶酪鼠</b>回血 +60%，<b>疾风鼠</b>移速 +10%。"},
  rain:{name:"下雨",ico:"雨",color:"#1d7fb8",
-   line:"飞鼠 -32% 速、乌鸦 -15%，爆炸鼠引线受潮（晕塔减半）；毒雾中毒 +30%，鱼骨/榴弹伤害 -12%。",
-   desc:"<b>飞鼠</b>移速 -32%、<b>乌鸦</b> -15%，<b>爆炸鼠</b>引线受潮、晕塔时间减半。<b>毒雾</b>中毒 +30%，但鱼骨和榴弹被雨浇得伤害 -12%。"},
+   line:"毒雾中毒 +20%，河豚 +15%、电鳗 +20%、鲸鱼 +10% 伤害，冰霜冻结 +8%；鱼骨 -12%、榴弹 -15%、弓箭手 -10%。飞鼠 -32% 速。",
+   desc:"<b>加成</b>：毒雾中毒 +20% 伤害 +10%、河豚伤害 +15% 攻速 +10%、电鳗伤害 +20%、鲸鱼伤害 +10%、冰霜冻结概率 +8%。<b>削弱</b>：鱼骨伤害 -12%、榴弹 -15%、弓箭手伤害射程 -10%、哈吉米攻速 -10%（唱歌进水）。<b>不受影响</b>：猫爪、毛线、激光、狙击、章鱼猫。<b>飞鼠</b>移速 -32%、<b>乌鸦</b> -15%，<b>爆炸鼠</b>引线受潮晕塔减半。"},
  snow:{name:"下雪",ico:"雪",color:"#3d9bc4",
-   line:"全场老鼠 -12% 速；铁甲鼠更硬（物理再减伤）但 -24% 速；冰霜冻结概率大涨，猫塔攻速 -6%。",
-   desc:"全场老鼠移速 -12%。<b>铁甲鼠</b>冻出一层冰甲、物理伤害再打折，但移速 -24%——毒和激光照样穿。<b>冰霜</b>冻结概率大涨，猫塔手冻僵攻速 -6%。"},
+   line:"冰霜伤害 +20%、冻结 +12%，激光 +10%，狙击暴击 +10%；猫爪/毛线攻速 -10%/-12%，哈吉米/河豚伤害 -10%。全场老鼠 -12% 速。",
+   desc:"<b>加成</b>：冰霜伤害 +20% 冻结概率 +12%、激光伤害 +10%（雪地反光）、狙击暴击 +10%。<b>削弱</b>：猫爪攻速 -10%、毛线攻速 -12%（毛线冻硬）、哈吉米伤害 -10%、河豚伤害 -10%、电鳗攻速 -10%。<b>不受影响</b>：鱼骨、榴弹、毒雾、弓箭手、章鱼猫、鲸鱼。全场老鼠移速 -12%，<b>铁甲鼠</b>冰甲更硬但移速 -24%，毒和激光照样穿。"},
  fog:{name:"大雾",ico:"雾",color:"#6a5f8c",
-   line:"隐身鼠隐身更久、跑更快；多数猫塔射程 -12%（激光/狙击/弓箭手不受影响）；击杀金币 +18%。",
-   desc:"<b>隐身鼠</b>隐身时间拉长、移速 +15%。多数猫塔射程 -12%，但<b>激光、狙击、弓箭手</b>眼神好不受影响。雾里摸鱼，击杀金币 +18%。"},
+   line:"激光射程伤害 +10%；猫爪/鱼骨/毛线/榴弹/哈吉米/水猫射程 -12%，冰霜/电鳗 -8%；狙击弓箭手不受影响。金币 +18%。",
+   desc:"<b>加成</b>：激光射程 +10% 伤害 +10%（光束穿雾）。<b>削弱</b>：猫爪、鱼骨、毛线、榴弹、哈吉米、河豚、章鱼猫、鲸鱼射程 -12%，冰霜、电鳗射程 -8%。<b>不受影响</b>：狙击、弓箭手、毒雾（雾里毒更散得开，照常）。<b>隐身鼠</b>隐身更久移速 +15%，击杀金币 +18%。"},
  thunder:{name:"雷暴",ico:"雷",color:"#57487e",
-   line:"爆炸鼠带电连锁：炸晕范围更大、还会电到最近的另一座塔；激光 +25%，天上每几秒落雷劈最前面的老鼠。",
-   desc:"<b>爆炸鼠</b>浑身带电：爆炸范围更大，还会连锁电晕最近的另一座塔——塔别堆太密。<b>激光</b>伤害 +25%，天上每几秒落一道雷，劈跑在最前面的老鼠。"}
+   line:"激光/电鳗伤害 +20%，冰霜/鲸鱼 +10%，弓箭手攻速 +12%；毛线伤害 -12%，哈吉米攻速 -10%。落雷劈最前面的老鼠。",
+   desc:"<b>加成</b>：激光伤害 +20%、电鳗伤害 +20% 攻速 +10%、冰霜伤害 +10%、鲸鱼伤害 +10%、弓箭手攻速 +12%。<b>削弱</b>：毛线伤害 -12%（静电粘毛）、哈吉米攻速 -10%（怕打雷）。<b>不受影响</b>：猫爪、鱼骨、狙击、榴弹、毒雾、河豚、章鱼猫。<b>爆炸鼠</b>带电连锁电晕邻塔，天上落雷劈最前面的老鼠。"}
 };
 var WEATHER_KEYS=["sunny","rain","snow","fog","thunder"];
 var WEATHER_ENEMY_NOTE={flyer:"雨天飞不动（-32% 速）",crow:"雨天 -15% 速",
@@ -1757,6 +1778,54 @@ var weatherChoice="random", pendingWeather=null; /* random 或 WEATHER_KEYS 之�
 function rollWeather(){ var r=Math.random();
   return r<0.28?"sunny":r<0.50?"rain":r<0.68?"snow":r<0.84?"fog":"thunder"; }
 function curWeather(){ return (typeof G!=="undefined"&&G&&G.weather)||null; }
+/* 天气×猫差异化规则表（2026-12-29）：没写进表的猫 = 不受该天气影响。
+   字段：dmg/rate/range/dot 为倍率，freeze/crit 为概率加减。幅度控制在 ±10~20%。
+   融合猫按 WEATHER_FUSION_BASE 继承主形态的天气规则。 */
+var WEATHER_CAT={
+ sunny:{paw:{rate:1.15},hajimi:{rate:1.12},archer:{dmg:1.10,range:1.12},sniper:{range:1.15},
+        frost:{dmg:0.85,rate:0.90},octocat:{dmg:0.90}},
+ rain:{poison:{dmg:1.10,dot:1.20},puffer:{dmg:1.15,rate:1.10},eel:{dmg:1.20},whale:{dmg:1.10},
+       frost:{freeze:0.08},fish:{dmg:0.88},grenade:{dmg:0.85},archer:{dmg:0.90,range:0.90},hajimi:{rate:0.90}},
+ snow:{frost:{dmg:1.20,freeze:0.12},laser:{dmg:1.10},sniper:{crit:0.10},
+       paw:{rate:0.90},yarn:{rate:0.88},hajimi:{dmg:0.90},puffer:{dmg:0.90},eel:{rate:0.90}},
+ fog:{laser:{dmg:1.10,range:1.10},
+      paw:{range:0.88},fish:{range:0.88},yarn:{range:0.88},grenade:{range:0.88},hajimi:{range:0.88},
+      puffer:{range:0.88},octocat:{range:0.88},whale:{range:0.88},frost:{range:0.92},eel:{range:0.92}},
+ thunder:{laser:{dmg:1.20},eel:{dmg:1.20,rate:1.10},frost:{dmg:1.10},whale:{dmg:1.10},archer:{rate:1.12},
+          yarn:{dmg:0.88},hajimi:{rate:0.90}}
+};
+var WEATHER_FUSION_BASE={f_pawlaser:"laser",f_aurora:"frost",f_deepsea:"grenade",
+  f_toxicfish:"poison",f_glacier:"frost",f_venomsniper:"sniper"};
+function weatherCatRule(type,wx){
+  if(!wx||!WEATHER_CAT[wx]) return null;
+  return WEATHER_CAT[wx][WEATHER_FUSION_BASE[type]||type]||null;
+}
+function weatherCatNote(type,wx){
+  wx=wx||curWeather(); if(!wx) return "";
+  var r=weatherCatRule(type,wx), wname=WEATHERS[wx].name;
+  if(!r) return wname+"不受影响";
+  var parts=[], F={dmg:"伤害",rate:"攻速",range:"射程",dot:"中毒"};
+  Object.keys(F).forEach(function(k){
+    if(r[k]) parts.push(F[k]+" "+(r[k]>1?"+":"")+Math.round((r[k]-1)*100)+"%");
+  });
+  if(r.freeze) parts.push("冻结 "+(r.freeze>0?"+":"")+Math.round(r.freeze*100)+"%");
+  if(r.crit) parts.push("暴击 "+(r.crit>0?"+":"")+Math.round(r.crit*100)+"%");
+  var good=(r.dmg||1)*(r.rate||1)*(r.range||1)*(r.dot||1)>1||r.freeze>0||r.crit>0;
+  return wname+(good?"加成 · ":"削弱 · ")+parts.join("、");
+}
+function weatherCatSummary(wx){
+  if(!wx||!WEATHER_CAT[wx]) return "";
+  var up=[],down=[];
+  TOWER_KEYS.forEach(function(k){
+    var r=weatherCatRule(k,wx); if(!r) return;
+    var good=(r.dmg||1)*(r.rate||1)*(r.range||1)*(r.dot||1)>1||r.freeze>0||r.crit>0;
+    (good?up:down).push(TOWERS[k].name);
+  });
+  var same=TOWER_KEYS.filter(function(k){return !weatherCatRule(k,wx)})
+    .map(function(k){return TOWERS[k].name});
+  return "<br><b>天气×猫</b>：加成 "+(up.join("、")||"无")+"；削弱 "+(down.join("、")||"无")+
+    "；不受影响 "+(same.join("、")||"无")+"。点任意猫塔面板能看它自己的数值。";
+}
 
 /* ---------- 塔融合：两座满级相邻（斜对角也算）+ 100 金币 ---------- */
 var FUSION_COST=100;
@@ -1817,6 +1886,18 @@ var HEROES={
    lines:{intro:"奶盖来啦，不加冰哦。",skill:"奶盖结界，甜甜的！",level:"甜度升级啦！",wave:"大家加油，奶茶管够！",hurt:"哎呀，洒出来了…"}}
 };
 var HERO_KEYS=["yukino","pudding","zhima","naigai"];
+/* 英雄双技能学习模式（2026-12-29）：每位英雄自带大招（Q）+ 二技能（E）。
+   二技能开局未学习，花金币在英雄面板「技能学习」里学；两个技能各可升到 Lv.3，
+   升级要金币 + 英雄等级门槛。学习只在本局内生效，不进存档。 */
+var HERO_SKILL2={
+ yukino:{name:"冰棱齐射",cd:18,desc:"向射程内的老鼠齐射冰棱：范围伤害 + 减速，Lv.3 还能概率冻结。冷却 18 秒。"},
+ pudding:{name:"招财铃",cd:22,desc:"摇响招财铃立刻掉一笔金币，金额随波次成长。冷却 22 秒。"},
+ zhima:{name:"手里剑雨",cd:16,desc:"对跑在最前面的几只老鼠各掷一枚大手里剑，必暴击。冷却 16 秒。"},
+ naigai:{name:"珍珠奶茶",cd:20,desc:"请全场喝奶茶：回 1 点生命（满血转护盾），全塔攻速 +30% 几秒。冷却 20 秒。"}
+};
+var SKILL_LEARN_COST=[0,80,130,190]; /* 学到 Lv.1/2/3 的金币 */
+var SKILL_LEARN_HERO_LV=[0,1,2,4];    /* 学到该级需要的英雄等级 */
+function heroSkillLv(h,which){ return (h.skillLv&&h.skillLv[which])||(which==="ult"?1:0); }
 var HERO_XP=[0,28,70,130,210]; /* cumulative kills-ish xp per level */
 var chosenHero="yukino", pendingLevel=null, pendingMode="normal";
 var heroName=""; /* 主英雄名字：玩家自己取，不限字数/字符；空字符串 = 还没取，显示「主英雄」 */
@@ -6899,7 +6980,7 @@ function newGame(idx,heroKey,mode){
   }
   G.hero={key:heroKey||chosenHero,tileX:best.x,tileY:best.y,
     x:(best.x+0.5)*TILE,y:(best.y+0.5)*TILE,tx:(best.x+0.5)*TILE,ty:(best.y+0.5)*TILE,
-    level:1,xp:0,cd:0,cdSkill:0,recoil:0,clones:[],born:0,train:newTrain(),trainSpent:0};
+    level:1,xp:0,cd:0,cdSkill:0,cdSkill2:0,skillLv:{ult:1,sub:0},recoil:0,clones:[],born:0,train:newTrain(),trainSpent:0};
   if(daily){ G.mods.hp=clamp(1.7/map.hp,0.62,0.95); /* 每日只有 12 波，后期图把血量拉回能打的范围 */ DAILY_RULES[daily.rule].apply(G); }
   progress.stats.plays++;
 }
@@ -6966,19 +7047,15 @@ function towerStats(type,level,branch,train){
     st.rate*=G.temp.rateMul; st.dmg*=G.temp.dmgMul; st.dot*=G.temp.dmgMul;
     st.crit=Math.min(0.88,st.crit+G.temp.critAdd);
   }
-  /* 天气对塔的影响（只在局内；图鉴里 G 可能没天气） */
-  var wx=curWeather();
-  if(wx==="sunny"){ st.rate*=1.08; st.range*=1.05; }
-  else if(wx==="rain"){
-    if(type==="poison"||type==="f_toxicfish"||type==="f_venomsniper") st.dot*=1.30;
-    if(type==="fish"||type==="grenade"||type==="f_deepsea") st.dmg*=0.88;
-  }
-  else if(wx==="snow"){ st.rate*=0.94; if(st.freeze) st.freeze=Math.min(0.6,st.freeze+0.14); }
-  else if(wx==="fog"){
-    if(["laser","sniper","archer","f_pawlaser","f_aurora","f_venomsniper"].indexOf(type)<0) st.range*=0.88;
-  }
-  else if(wx==="thunder"){
-    if(type==="laser"||type==="f_pawlaser"||type==="f_aurora") st.dmg*=1.25;
+  /* 天气×猫差异化（WEATHER_CAT 规则表；表里没有的猫不受影响） */
+  var wr=weatherCatRule(type,curWeather());
+  if(wr){
+    if(wr.dmg) st.dmg*=wr.dmg;
+    if(wr.rate) st.rate*=wr.rate;
+    if(wr.range) st.range*=wr.range;
+    if(wr.dot) st.dot*=wr.dot;
+    if(wr.freeze) st.freeze=Math.min(0.65,(st.freeze||0)+wr.freeze);
+    if(wr.crit) st.crit=Math.min(0.88,st.crit+wr.crit);
   }
   return st;
 }
@@ -7161,6 +7238,7 @@ function renderMenu(){
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+escapeHtml(b.name)+'</h3><span class="role" style="background:'+b.color+'">'+b.title+"</span>"+
       '<p>'+b.quote+'</p><div class="skill-line"><b style="background:'+b.color+'">'+b.skill+"</b> "+b.skillDesc+"</div>"+
+      '<div class="skill-line"><b style="background:'+b.color+'">'+HERO_SKILL2[k].name+"</b> "+HERO_SKILL2[k].desc+"（开局未学习，局内花金币学）</div>"+
       '<div class="pass">'+b.passive+"</div>";
     d.appendChild(rest); hcx.appendChild(d);
   });
@@ -7256,7 +7334,7 @@ function renderWeatherPick(){
     box.appendChild(b);
   });
   var w=WEATHERS[pendingWeather];
-  desc.innerHTML="<b>"+(daily?"今日固定天气 · ":weatherChoice==="random"?"这次随机到 · ":"")+w.name+"</b><br>"+w.desc+
+  desc.innerHTML="<b>"+(daily?"今日固定天气 · ":weatherChoice==="random"?"这次随机到 · ":"")+w.name+"</b><br>"+w.desc+weatherCatSummary(pendingWeather)+
     (weatherChoice==="random"&&!daily?"<br>不满意就再点一次「随机」重摇，或直接选一种。":"");
 }
 
@@ -7472,8 +7550,13 @@ function buildHeroBar(){
   skill.style.background="linear-gradient(180deg,"+b.color+"dd,"+b.color+")";
   skill.innerHTML=b.skill+"<small>大招 · Q</small>";
   skill.addEventListener("click",function(){ audio(); castHeroSkill(); });
-  bar.appendChild(port); bar.appendChild(meta); bar.appendChild(move); bar.appendChild(skill);
-  heroUI={lv:meta.querySelector(".lv"),xp:meta.querySelector(".xpbar i"),move:move,skill:skill};
+  var s2=HERO_SKILL2[h.key];
+  var skill2=document.createElement("button"); skill2.id="heroSkill2Btn";
+  skill2.style.background="linear-gradient(180deg,"+b.color+"bb,"+b.color+"99)";
+  skill2.innerHTML=s2.name+"<small>二技能 · E</small>";
+  skill2.addEventListener("click",function(){ audio(); castHeroSkill2(); });
+  bar.appendChild(port); bar.appendChild(meta); bar.appendChild(move); bar.appendChild(skill2); bar.appendChild(skill);
+  heroUI={lv:meta.querySelector(".lv"),xp:meta.querySelector(".xpbar i"),move:move,skill:skill,skill2:skill2};
   refreshHeroBar();
 }
 function refreshHeroBar(){
@@ -7493,6 +7576,25 @@ function refreshHeroBar(){
     if(veil) veil.remove();
     btn.classList.toggle("off",!!G.over); btn.setAttribute("aria-disabled",G.over?"true":"false");
     btn.classList.toggle("ready",!G.over&&(G.enemies.length>0||h.key==="pudding"));
+  }
+  var btn2=heroUI.skill2;
+  if(btn2){
+    var learned=heroSkillLv(h,"sub")>0, veil2=btn2.querySelector(".cd");
+    if(!learned){
+      if(!veil2){ veil2=document.createElement("span"); veil2.className="cd"; btn2.appendChild(veil2); }
+      veil2.textContent="未学习"; btn2.classList.add("off"); btn2.classList.remove("ready");
+      btn2.setAttribute("aria-disabled","true");
+    }else if((h.cdSkill2||0)>0.05){
+      if(!veil2){ veil2=document.createElement("span"); veil2.className="cd"; btn2.appendChild(veil2); }
+      veil2.textContent=Math.ceil(h.cdSkill2)+" 秒";
+      btn2.classList.add("off"); btn2.classList.remove("ready");
+      btn2.setAttribute("aria-disabled","true");
+    }else{
+      if(veil2) veil2.remove();
+      btn2.classList.toggle("off",!!G.over);
+      btn2.classList.toggle("ready",!G.over&&G.enemies.length>0);
+      btn2.setAttribute("aria-disabled",G.over?"true":"false");
+    }
   }
 }
 function startHeroMove(){
@@ -7594,6 +7696,7 @@ function statLine(type,level,branch,train){
     :level>=2?"<b>一次两箭</b>":"<b>2 级两箭 · 满级选分支</b>");
   if(type==="hajimi") parts.push(level>=3&&branch?"<b>"+HAJIMI_BRANCHES[branch].name+"</b>":"<b>音波一片 · 卖萌定身 · 满级选分支</b>");
   parts.push(domainBadge(type)); if(TOWERS[type].water) parts.push("<b>只能放水格</b>");
+  var wxn=weatherCatNote(type); if(wxn) parts.push("<b>天气</b> "+wxn);
   return parts.join(" · ");
 }
 function renderSheet(){
@@ -7610,7 +7713,9 @@ function renderSheet(){
     hmid.innerHTML="<h3>"+escapeHtml(hb.name)+' <span style="color:var(--gold-d)">Lv.'+h.level+"</span></h3>"+
       '<div class="stats">伤害 <b>'+Math.round(hs.dmg)+"</b> · 攻速 <b>"+hs.rate.toFixed(1)+"/秒</b> · 射程 <b>"+(hs.range/TILE).toFixed(1)+"</b>"+
       (hs.crit>0.005?" · 暴击 <b>"+Math.round(hs.crit*100)+"% ×"+hs.critMul.toFixed(1)+"</b>":"")+" · "+xpTxt+
-      "<br><b>"+hb.skill+"</b>："+hb.skillDesc+"<br>"+hb.passive+"</div>";
+      "<br><b>"+hb.skill+"</b> Lv."+heroSkillLv(h,"ult")+"："+hb.skillDesc+
+      "<br><b>"+HERO_SKILL2[h.key].name+"</b> "+(heroSkillLv(h,"sub")>0?"Lv."+heroSkillLv(h,"sub"):"未学习")+"："+HERO_SKILL2[h.key].desc+
+      "<br>"+hb.passive+"</div>";
     hrow.appendChild(hmid);
     var hx=document.createElement("button"); hx.className="icon-btn sheet-close";
     hx.setAttribute("aria-label","关闭"); hx.textContent="✕";
@@ -7624,12 +7729,20 @@ function renderSheet(){
     sk.disabled=h.cdSkill>0.05;
     sk.addEventListener("click",function(){ castHeroSkill(); renderSheet(); });
     hbtns.appendChild(mv); hbtns.appendChild(sk);
+    var sk2=document.createElement("button"); sk2.className="big-btn teal";
+    sk2.textContent=heroSkillLv(h,"sub")<=0?HERO_SKILL2[h.key].name+" · 未学习"
+      :(h.cdSkill2||0)>0.05?HERO_SKILL2[h.key].name+" · 还差 "+Math.ceil(h.cdSkill2)+" 秒"
+      :"放"+HERO_SKILL2[h.key].name+"！";
+    sk2.disabled=heroSkillLv(h,"sub")<=0||(h.cdSkill2||0)>0.05;
+    sk2.addEventListener("click",function(){ castHeroSkill2(); renderSheet(); });
+    hbtns.appendChild(sk2);
     if(h.key==="yukino"){
       var rn=document.createElement("button"); rn.className="big-btn plain"; rn.textContent="改名";
       rn.addEventListener("click",function(){ audio(); openNameModal(!heroName,null); });
       hbtns.appendChild(rn);
     }
     sh.appendChild(hbtns);
+    sh.appendChild(buildSkillLearnBox(h));
     sh.appendChild(buildTrainBox(h,100,function(tr){ return heroStats(tr); },
       function(){ return {x:h.x,y:h.y}; }));
     return;
@@ -8894,7 +9007,8 @@ function hitProj(p){
 function update(dt){
   G.time+=dt; G.playTime+=dt;
   G.cdPaw=Math.max(0,G.cdPaw-dt); G.cdIce=Math.max(0,G.cdIce-dt);
-  if(G.hero) G.hero.cdSkill=Math.max(0,G.hero.cdSkill-dt);
+  if(G.hero){ G.hero.cdSkill=Math.max(0,G.hero.cdSkill-dt);
+    G.hero.cdSkill2=Math.max(0,(G.hero.cdSkill2||0)-dt); }
   if(G.time<G.coinRainUntil&&Math.random()<0.75){
     G.parts.push({x:30+Math.random()*(W-60),y:-16,vx:(Math.random()-0.5)*60,vy:240+Math.random()*220,
       life:1.5,age:0,color:"#ffd166",kind:"coin",r:9+Math.random()*6,rot:Math.random()*6.28});
@@ -10082,6 +10196,7 @@ document.addEventListener("keydown",function(ev){
   else if(ev.key===" "){ ev.preventDefault(); startWave(); }
   else if(ev.key==="f"||ev.key==="F"){ setSpeed(G.speed>=3?1:G.speed+1); }
   else if(ev.key==="q"||ev.key==="Q") castHeroSkill();
+  else if(ev.key==="e"||ev.key==="E") castHeroSkill2();
   else if(ev.key==="Escape"){ G.placing=null;G.ghost=null;G.selected=null;G.selectedHero=false;G.movingHero=false;G.locked=null;refreshUI();renderSheet();refreshHeroBar(); }
   else if(ev.key==="p"||ev.key==="P") togglePause();
 });
@@ -10093,12 +10208,13 @@ function castHeroSkill(){
   if((h.key==="yukino"||h.key==="zhima")&&G.enemies.length===0){
     toast("场上没敌人，大招留着别浪费"); return;
   }
-  h.cdSkill=b.cd*G.mods.heroCd; h.recoil=1;
+  var ultLv=heroSkillLv(h,"ult"), ultMul=1+0.35*(ultLv-1);
+  h.cdSkill=b.cd*G.mods.heroCd*(1-0.08*(ultLv-1)); h.recoil=1;
   fxSkillVeil(b.color); /* 英雄大招全屏特效 */
   heroSay(b.lines.skill,2.4);
   SND.heroSkill(h.key);
   if(h.key==="yukino"){
-    var dur=3+(h.level-1)*0.25, dmg=130+G.wave*26+h.level*45;
+    var dur=(3+(h.level-1)*0.25)*(1+0.15*(ultLv-1)), dmg=(130+G.wave*26+h.level*45)*ultMul;
     G.frozenUntil=Math.max(G.frozenUntil,G.time+dur); G.iceFx=dur; G.shake=7;
     banner("绝对零度！");
     G.parts.push({x:h.x,y:h.y,vx:0,vy:0,life:0.6,age:0,color:"#bdeaff",kind:"ring",r:640,rot:0});
@@ -10109,18 +10225,18 @@ function castHeroSkill(){
     if(healed>0){ G.lives+=healed; addFloat(h.x,h.y-84,"+"+healed+" ♥","#e03a4c",28); }
     else { G.shield=Math.min(10,G.shield+2); addFloat(h.x,h.y-84,"满血，转成护盾+2","#1d7fb8",22); }
   }else if(h.key==="pudding"){
-    var gold=60+G.wave*6+h.level*14;
+    var gold=Math.round((60+G.wave*6+h.level*14)*ultMul);
     G.gold+=gold; G.earned+=gold; G.coinRainUntil=G.time+1.6;
     banner("金币雨 +"+gold+"！");
     addFloat(h.x,h.y-84,"+"+gold+" 金币","#e08e00",32);
     popChip("goldChip");
   }else if(h.key==="zhima"){
-    var n=h.level>=4?3:2;
+    var n=(h.level>=4?3:2)+(ultLv>=3?1:0);
     var offs=[[-84,6],[84,6],[0,-78]];
     h.clones=h.clones.filter(function(c){ return c.perm; }); /* 英雄双生的分身不被大招顶掉 */
     for(var i=0;i<n;i++){
       h.clones.push({ox:offs[i][0],oy:offs[i][1],x:h.x+offs[i][0],y:h.y+offs[i][1],
-        cd:i*0.12,until:G.time+10,recoil:1});
+        cd:i*0.12,until:G.time+10*(1+0.2*(ultLv-1)),recoil:1});
       burst(h.x+offs[i][0],h.y+offs[i][1],"#5b548c",18,"puff");
     }
     banner("影分身 ×"+n+"！");
@@ -10128,7 +10244,7 @@ function castHeroSkill(){
     var heal2=Math.min(3,G.maxLives-G.lives);
     G.lives+=heal2;
     G.shield=Math.min(10,G.shield+3+h.level+(3-heal2));
-    G.buffUntil=G.time+10;
+    G.buffUntil=G.time+10*(1+0.25*(ultLv-1));
     banner("奶盖结界！");
     addFloat(h.x,h.y-84,(heal2?"+"+heal2+" ♥ · ":"")+"护盾 "+G.shield+" · 全塔加速","#d96a95",24);
     G.parts.push({x:h.x,y:h.y,vx:0,vy:0,life:0.6,age:0,color:"#f28bb4",kind:"ring",r:520,rot:0});
@@ -10140,6 +10256,97 @@ function castHeroSkill(){
     burst(h.x,h.y-20,"#c9a8f5",20,"star"); SND.buff();
   }
   refreshUI(); refreshHeroBar();
+}
+function castHeroSkill2(){
+  if(!G||!G.hero||G.over) return;
+  var h=G.hero,b=HEROES[h.key],s2=HERO_SKILL2[h.key],lv=heroSkillLv(h,"sub");
+  if(lv<=0){ toast("二技能「"+s2.name+"」还没学习——点英雄头像，在技能学习里花 "+SKILL_LEARN_COST[1]+" 金币学",3600); return; }
+  if((h.cdSkill2||0)>0) return;
+  if(h.key!=="pudding"&&h.key!=="naigai"&&G.enemies.length===0){
+    toast("场上没敌人，二技能留着别浪费"); return;
+  }
+  h.cdSkill2=s2.cd*G.mods.heroCd*(1-0.08*(lv-1)); h.recoil=1;
+  heroSay(s2.name+"！",1.8); SND.heroSkill(h.key);
+  var mul=1+0.45*(lv-1);
+  if(h.key==="yukino"){
+    var R=heroStats().range*1.15, dmg=(70+G.wave*14+h.level*22)*mul, hit=0;
+    G.parts.push({x:h.x,y:h.y,vx:0,vy:0,life:0.5,age:0,color:"#bdeaff",kind:"ring",r:R,rot:0});
+    G.enemies.slice().forEach(function(e){
+      if(e.hp>0&&dist2(e.x,ecy(e),h.x,h.y)<=R*R){ hit++;
+        applySlow(e,0.55,2.2);
+        if(lv>=3&&Math.random()<0.35&&!isBossType(e.type)) freezeEnemy(e,1.1);
+        burst(e.x,ecy(e)-10,"#bdeaff",9,"spark"); damage(e,dmg,"yukino2");
+      }
+    });
+    banner("冰棱齐射 · "+hit+" 只！");
+  }else if(h.key==="pudding"){
+    var gold=Math.round((34+G.wave*3+h.level*7)*mul);
+    G.gold+=gold; G.earned+=gold; G.coinRainUntil=G.time+1.1;
+    banner("招财铃 +"+gold+" 金币！");
+    addFloat(h.x,h.y-84,"+"+gold+" 金币","#e08e00",30); popChip("goldChip");
+  }else if(h.key==="zhima"){
+    var targets=G.enemies.filter(function(e){return e.hp>0})
+      .sort(function(a,b2){return progOf(b2)-progOf(a)}).slice(0,2+lv);
+    var dmg2=(150+G.wave*20+h.level*30)*mul;
+    targets.forEach(function(e){
+      burst(e.x,ecy(e)-12,"#c9ccd6",14,"spark");
+      addFloat(e.x,ecy(e)-66,"手里剑暴击！","#c22f3d",22);
+      damage(e,dmg2,"zhima2");
+    });
+    banner("手里剑雨 · "+targets.length+" 枚！");
+  }else if(h.key==="naigai"){
+    var healed=Math.min(1,G.maxLives-G.lives);
+    G.lives+=healed;
+    if(!healed) G.shield=Math.min(10,G.shield+2);
+    G.buffUntil=Math.max(G.buffUntil,G.time+(4+2*lv));
+    banner("珍珠奶茶 · 全塔加速！");
+    addFloat(h.x,h.y-84,(healed?"+1 ♥ · ":"护盾+2 · ")+"全塔攻速 +30%","#d96a95",23);
+    G.towers.forEach(function(t){ burst((t.x+0.5)*TILE,(t.y+0.5)*TILE-16,"#f6a8c0",6,"star"); });
+  }
+  refreshUI(); refreshHeroBar();
+}
+function learnHeroSkill(which){
+  if(!G||!G.hero||G.over) return false;
+  var h=G.hero, cur=heroSkillLv(h,which), next=cur+1;
+  var name=which==="ult"?HEROES[h.key].skill:HERO_SKILL2[h.key].name;
+  if(next>3){ toast(name+"已经满级 Lv.3"); return false; }
+  if(h.level<SKILL_LEARN_HERO_LV[next]){
+    toast("英雄要先升到 Lv."+SKILL_LEARN_HERO_LV[next]+" 才能把「"+name+"」学到 Lv."+next,3200); return false;
+  }
+  var cost=SKILL_LEARN_COST[next];
+  if(G.gold<cost){ toast("金币不够：学「"+name+"」Lv."+next+" 要 "+cost+" 金币",3200); return false; }
+  G.gold-=cost;
+  if(!h.skillLv) h.skillLv={ult:1,sub:0};
+  h.skillLv[which]=next;
+  burst(h.x,h.y-16,"#ffd166",24,"star"); SND.upgrade();
+  addFloat(h.x,h.y-92,name+" Lv."+next+"！","#b96f00",27);
+  heroSay(next===1?"新技能，学会了！":"技能升级！",2);
+  refreshUI(); refreshHeroBar(); renderSheet();
+  return true;
+}
+function buildSkillLearnBox(h){
+  var box=document.createElement("div"); box.className="skill-learn";
+  var s2=HERO_SKILL2[h.key];
+  box.innerHTML="<h4>技能学习（本局内 · 金币学习升级）</h4>";
+  [["ult",HEROES[h.key].skill+"（大招 · Q）",HEROES[h.key].skillDesc+" 升级：效果 +35%/级、冷却 -8%/级。"],
+   ["sub",s2.name+"（二技能 · E）",s2.desc+" 升级：效果 +45%/级、冷却 -8%/级。"]].forEach(function(row){
+    var which=row[0], cur=heroSkillLv(h,which), next=cur+1;
+    var div=document.createElement("div"); div.className="skill-row";
+    var info=document.createElement("div"); info.className="sk-info";
+    info.innerHTML="<b>"+row[1]+"</b> <span class='sk-lv'>"+(cur>0?"Lv."+cur:"未学习")+"</span><br>"+row[2]+
+      (next<=3?"<br>学到 Lv."+next+"："+SKILL_LEARN_COST[next]+" 金币"+(SKILL_LEARN_HERO_LV[next]>1?" · 需英雄 Lv."+SKILL_LEARN_HERO_LV[next]:""):"<br>已满级");
+    div.appendChild(info);
+    var btn=document.createElement("button");
+    if(next>3){ btn.className="big-btn gold"; btn.disabled=true; btn.textContent="满级"; }
+    else{
+      btn.className="big-btn "+(cur===0?"go":"teal");
+      btn.innerHTML=(cur===0?"学习":"升级")+" Lv."+next+" · <span class='coin'></span> "+SKILL_LEARN_COST[next];
+      btn.disabled=G.gold<SKILL_LEARN_COST[next]||h.level<SKILL_LEARN_HERO_LV[next];
+      btn.addEventListener("click",function(){ audio(); learnHeroSkill(which); });
+    }
+    div.appendChild(btn); box.appendChild(div);
+  });
+  return box;
 }
 $("skillPaw").addEventListener("click",function(){
   if(!G||G.cdPaw>0||G.enemies.length===0||G.over) return;
@@ -11278,7 +11485,7 @@ function scanDetails(){
 /* 游戏里的几条：名字常驻，说明进浮层，内容跟着战局走 */
 registerDetail($("weatherBar"),{delay:200,
   title:function(){ return G&&G.weather?WEATHERS[G.weather].name:"天气"; },
-  html:function(){ return G&&G.weather?"<p>"+WEATHERS[G.weather].desc+"</p>":""; }});
+  html:function(){ return G&&G.weather?"<p>"+WEATHERS[G.weather].desc+weatherCatSummary(G.weather)+"</p>":""; }});
 registerDetail($("featureBar"),{delay:320,
   title:function(){ if(!G) return "收集"; var f=curFeature(); return f.item+" · "+f.shop; },
   html:function(){
