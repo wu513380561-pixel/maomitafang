@@ -239,6 +239,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 /* hero select + codex */
 .modal.wide{max-width:780px}
 .hero-pick{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#heroPick .hero-card:last-child{grid-column:1/-1}
 .hero-card{text-align:left;display:flex;gap:11px;background:#fff;border:2.5px solid var(--line);border-radius:19px;padding:10px 12px 11px;box-shadow:0 4px 0 var(--line);transition:transform .1s,background .1s;position:relative}
 .hero-card:hover{transform:translateY(-2px)}
 .hero-card.sel{background:#ffe9b8;transform:translateY(-3px) rotate(-.4deg);box-shadow:0 7px 0 var(--line)}
@@ -648,10 +649,10 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   .hero-bar .portrait{width:40px;height:40px}
   #heroSkillBtn{min-height:42px}
   .skills .skill{min-height:40px}
-  /* 20 只猫正好 10×2：棋盘拿回一整行高度，格子才点得准 */
+  /* 20 只猫正好 10×2 */
   .towers{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
   .tower-card{border-width:2px;border-radius:10px;box-shadow:0 3px 0 var(--line)}
-  .tower-card canvas{width:22px;height:22px}
+  .tower-card canvas{width:27px;height:27px}
   .tower-card .nm{font-size:8.5px;letter-spacing:-.04em;white-space:nowrap;overflow:hidden}
   .tower-card .dom-badge{font-size:7.5px;padding:0 3px}
   .tower-card .pr{font-size:10px}
@@ -1079,7 +1080,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   <p class="detail-hint">卡片只留名字啦，详情都藏在名字里 · <b class="hint-hover">鼠标悬停</b><b class="hint-tap">点一下名字</b> 就能看</p>
 
   <section class="steps" aria-label="玩法四步">
-    <div class="step"><b>1</b><p><strong>选英雄放猫塔</strong>开局四选一带英雄上场，再点猫咪卡把塔摆到路边。</p></div>
+    <div class="step"><b>1</b><p><strong>选英雄放猫塔</strong>开局五选一带英雄上场，再点猫咪卡把塔摆到路边。</p></div>
     <div class="step"><b>2</b><p><strong>看天开波</strong>晴雨雪雾雷各有脾气，开波前写明。第一波手动开，之后每波间隔 5 秒自动下一波。</p></div>
     <div class="step"><b>3</b><p><strong>看鼠下菜碟</strong>每只猫有攻击域：只打陆地、只打天空、陆空双打，或下水打水鼠。<b>点任意老鼠</b>就能锁定集火。</p></div>
     <div class="step"><b>4</b><p><strong>捡掉落救小猫</strong>掉落点着捡，拖久了会被偷吃。遁地鼠钻出来抓猫时，<b>立刻点它锁定</b>，猫们才会集火救援。</p></div>
@@ -1095,10 +1096,10 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   <div class="section-head"><h2>金币特训 · 无尽海克斯</h2><span>每只猫 10 点自由加点 · 无尽每 4 波银 / 金 / 棱彩三选一 · 能刷新</span></div>
   <section id="hexCodex"></section>
 
-  <div class="section-head"><h2>英雄出战</h2><span>每局选一位 · 可移动站位 · 打怪升级 · 都有大招</span></div>
+  <div class="section-head"><h2>英雄出战</h2><span>五位英雄 · 每局选一位 · 可移动站位 · 打怪升级 · 双技能学习</span></div>
   <section class="codex" id="heroCodex"></section>
 
-  <div class="section-head"><h2>猫咪防线</h2><span>十四只猫 · 新来的哈吉米唱歌打群+卖萌定身 · 陆地 / 天空 / 双栖 / 水中四种攻击域</span></div>
+  <div class="section-head"><h2>猫咪防线</h2><span>二十只猫 · 哈吉米唱歌打群+卖萌定身 · 陆地 / 天空 / 双栖 / 水中四种攻击域</span></div>
   <section class="codex" id="codex"></section>
 
   <div class="section-head"><h2>地图特色玩法 · 精英老鼠</h2><span>掉落要亲手点着捡，拖久了被老鼠偷吃 · 越往后老鼠越硬越快，精英越多</span></div>
@@ -1245,7 +1246,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     </ul>
     <h3>英雄</h3>
     <ul>
-      <li>开局四选一：<b id="helpHeroName">主英雄</b>（名字你自己取，不限字数，随时能改）全屏冰封回血，<b>布丁</b>金币雨，<b>芝麻</b>影分身，<b>奶盖</b>治疗护盾加速全塔。</li>
+      <li>开局五选一：<b id="helpHeroName">主英雄</b>（名字你自己取，不限字数，随时能改）全屏冰封回血，<b>布丁</b>金币雨，<b>芝麻</b>影分身，<b>奶盖</b>治疗护盾加速全塔，<b>承太郎</b>替身欧拉连打+砸瓦鲁多时停。</li>
       <li>点英雄或「移动」按钮，再点草地<b>换站位</b>；英雄打怪攒经验，最高 5 级，大招按钮亮了就能放。</li>
       <li>护盾会先替咖啡馆挡漏怪，顶栏红心旁边的蓝数字就是剩余护盾。</li>
     </ul>
@@ -1295,7 +1296,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     <ul>
       <li><b>狸花弓箭手</b>：防空专精，只打天空（飞鼠、乌鸦），射程只输狙击。2 级一次两箭；升 3 级时二选一——<b>连珠箭</b>一次三箭清鸟群，或<b>穿云箭</b>一箭穿透一整排飞鼠。选了不能改，想换就卖了重放。</li>
       <li><b>天气</b>在选英雄时定：随机、晴、雨、雪、雾、雷。天气对每只猫的影响不一样（±10~20%），有些猫完全不受影响：比如晴天猫爪弓箭手狙击变强、冰霜被晒化；雨天毒雾水猫变强、鱼骨榴弹受潮；雪天冰霜激光狙击变强、猫爪毛线手冻僵；雾天只有激光穿雾变强、多数猫射程变短，狙击弓箭手毒雾不受影响；雷天激光电鳗变强、毛线哈吉米受扰。选天气面板和点任意猫塔都能看到它自己的加成/削弱/不受影响，融合猫按主形态算。老鼠也吃天气：雨天飞鼠飞不动，雪天全场变慢，雾天隐身鼠更难抓但金币多给，雷天落雷劈老鼠。每日挑战天气按日期固定，无尽每 7 波换一次天。</li>
-      <li><b>英雄双技能学习</b>：每位英雄自带两个技能——大招（Q）和二技能（E）：主英雄冰棱齐射、布丁招财铃、芝麻手里剑雨、奶盖珍珠奶茶。二技能开局未学习，点英雄头像在<b>技能学习</b>里花 80 金币学；两个技能各能升到 Lv.3（130/190 金币，需英雄 Lv.2/Lv.4），升级效果更强、冷却更短。学习只在本局内生效。</li>
+      <li><b>英雄双技能学习</b>：每位英雄自带两个技能——大招（Q）和二技能（E）：主英雄冰棱齐射、布丁招财铃、芝麻手里剑雨、奶盖珍珠奶茶、承太郎砸瓦鲁多（大招欧拉欧拉连打）。二技能开局未学习，点英雄头像在<b>技能学习</b>里花 80 金币学；两个技能各能升到 Lv.3（130/190 金币，需英雄 Lv.2/Lv.4），升级效果更强、冷却更短。学习只在本局内生效。</li>
       <li><b>大胆路线</b>：部分关卡路线加宽或改形——咖啡馆小巷双车道、烘焙房分叉捷径、巷口黄昏环形绕行、青石老街与月下天台交叉斜切、荷叶大水池双岸夹击。老鼠分两路轮着进、尾段汇合，先守汇合口和交叉口。</li>
       <li><b>自动存档</b>：星星、纪录、成就、设置会自动存在这台设备上，刷新不丢。点菜单「账号」可以建本地账号分开存档，或接云存档跨设备同步；存档码照样能用。</li>
     </ul>
@@ -1910,9 +1911,14 @@ var HEROES={
    skill:"奶盖结界", cd:46, skillDesc:"回复 3 点生命、给咖啡馆套护盾，10 秒内全塔攻速 +30%。",
    passive:"被动 · 光环里的猫塔伤害 +18%",
    quote:"「先喝杯奶茶，再慢慢打。」",
-   lines:{intro:"奶盖来啦，不加冰哦。",skill:"奶盖结界，甜甜的！",level:"甜度升级啦！",wave:"大家加油，奶茶管够！",hurt:"哎呀，洒出来了…"}}
+   lines:{intro:"奶盖来啦，不加冰哦。",skill:"奶盖结界，甜甜的！",level:"甜度升级啦！",wave:"大家加油，奶茶管够！",hurt:"哎呀，洒出来了…"}},
+ jotaro:{name:"承太郎", title:"替身使者", color:"#5b4a9e", dmg:15, rate:1.7, range:2.7, splash:0.62,
+   skill:"欧拉欧拉", cd:36, skillDesc:"白金之星拳影连打：对身边大范围内的老鼠轮番砸出十发拳影（升级更多），每拳主目标全额、身边一小片吃 55%。",
+   passive:"被动 · 普攻是替身拳影，主目标全额、身边一小片吃 55%",
+   quote:"「呀嘞呀嘞……老鼠就该有老鼠的样子。」",
+   lines:{intro:"呀嘞呀嘞。承太郎，参上。",skill:"欧拉欧拉欧拉欧拉！",level:"替身，又强了一点。",wave:"来了。站我身后别动。",hurt:"……大意了。"}}
 };
-var HERO_KEYS=["yukino","pudding","zhima","naigai"];
+var HERO_KEYS=["yukino","pudding","zhima","naigai","jotaro"];
 /* 英雄双技能学习模式（2026-12-29）：每位英雄自带大招（Q）+ 二技能（E）。
    二技能开局未学习，花金币在英雄面板「技能学习」里学；两个技能各可升到 Lv.3，
    升级要金币 + 英雄等级门槛。学习只在本局内生效，不进存档。 */
@@ -1920,7 +1926,8 @@ var HERO_SKILL2={
  yukino:{name:"冰棱齐射",cd:18,desc:"向射程内的老鼠齐射冰棱：范围伤害 + 减速，Lv.3 还能概率冻结。冷却 18 秒。"},
  pudding:{name:"招财铃",cd:22,desc:"摇响招财铃立刻掉一笔金币，金额随波次成长。冷却 22 秒。"},
  zhima:{name:"手里剑雨",cd:16,desc:"对跑在最前面的几只老鼠各掷一枚大手里剑，必暴击。冷却 16 秒。"},
- naigai:{name:"珍珠奶茶",cd:20,desc:"请全场喝奶茶：回 1 点生命（满血转护盾），全塔攻速 +30% 几秒。冷却 20 秒。"}
+ naigai:{name:"珍珠奶茶",cd:20,desc:"请全场喝奶茶：回 1 点生命（满血转护盾），全塔攻速 +30% 几秒。冷却 20 秒。"},
+ jotaro:{name:"砸瓦鲁多",cd:42,desc:"时间暂停 3 秒（Lv.2 3.4 秒、Lv.3 3.8 秒）：全场老鼠停滞、出生和遁地偷袭也停，猫们照常开火。冷却 42 秒。"}
 };
 var SKILL_LEARN_COST=[0,80,130,190]; /* 学到 Lv.1/2/3 的金币 */
 var SKILL_LEARN_HERO_LV=[0,1,2,4];    /* 学到该级需要的英雄等级 */
@@ -2687,7 +2694,8 @@ var CAT_LOOK={
  banker:{fur:"#ffd98a",dark:"#d99a2b",belly:"#fff6dd",cushion:"#c22f3d",cushion2:"#941c28"},
  kite:{fur:"#f3e7d7",dark:"#8a6a4a",belly:"#fffaf2",cushion:"#3fae8c",cushion2:"#2e8268"},
  rocket:{fur:"#4a4658",dark:"#2e2a3a",belly:"#8d87a3",cushion:"#7a3fc0",cushion2:"#5c2e96"},
- medic:{fur:"#fff6ea",dark:"#d9b8a8",belly:"#ffffff",cushion:"#f28bb4",cushion2:"#d96a95"}
+ medic:{fur:"#fff6ea",dark:"#d9b8a8",belly:"#ffffff",cushion:"#f28bb4",cushion2:"#d96a95"},
+ jotaro:{fur:"#eec39b",dark:"#2b2b3a",belly:"#ffe6c6",cushion:"#1e3d3d",cushion2:"#12292c"}
 };
 
 
@@ -3159,6 +3167,35 @@ function drawCat(c,x,y,size,type,level,t,recoil){
     c.quadraticCurveTo(-34,-8+Math.sin(t*4+2)*4,-36,10);
     c.quadraticCurveTo(-24,4,-12,-4); c.closePath(); c.fillStyle="#a32432"; c.fill();
   }
+  if(type==="jotaro"){ /* 替身白金之星虚影：紫蓝肌肉身影站在身后，拳头随时欧拉 */
+    var stBob=Math.sin(t*2.2)*2.2, stA=0.62+0.16*Math.sin(t*3.1)+recoil*0.25;
+    c.save(); c.translate(31,-25+stBob); c.scale(1.18,1.18); c.globalAlpha=stA;
+    c.shadowColor="#8a6fe0"; c.shadowBlur=16+recoil*16;
+    ell(c,0,16,17,24,"#6a55b8"); ell(c,0,20,10,16,"#8a76d6"); /* 躯干 */
+    circ(c,0,-16,13,"#7a64c8"); /* 头 */
+    c.beginPath(); c.moveTo(-13,-22); c.quadraticCurveTo(0,-34,13,-22); c.lineTo(11,-14);
+    c.quadraticCurveTo(0,-20,-11,-14); c.closePath(); c.fillStyle="#4a3a8c"; c.fill(); /* 头巾发冠 */
+    circ(c,0,-24,3.4,"#ffd166");
+    ell(c,-5,-16,2.2,3.2,"#eaf6ff"); ell(c,5,-16,2.2,3.2,"#eaf6ff");
+    line(c,-9,-21,-2,-19,"#2c2140",2.2); line(c,9,-21,2,-19,"#2c2140",2.2);
+    /* 双臂：右拳蓄势前伸（recoil 时猛地打出），左拳护胸 */
+    var punch=recoil*16;
+    c.strokeStyle="#6a55b8"; c.lineWidth=11; c.lineCap="round";
+    c.beginPath(); c.moveTo(12,2); c.quadraticCurveTo(26,0,30+punch,-4); c.stroke();
+    c.beginPath(); c.moveTo(-12,2); c.quadraticCurveTo(-24,10,-16,20); c.stroke();
+    circ(c,33+punch,-4,8.5,"#8a76d6"); circ(c,-15,22,7.5,"#8a76d6");
+    c.strokeStyle="rgba(234,246,255,.85)"; c.lineWidth=2;
+    c.beginPath(); c.arc(33+punch,-4,8.5,0,7); c.stroke();
+    /* 肩甲+腰带金饰 */
+    ell(c,-14,-2,8,6,"#4a3a8c"); ell(c,14,-2,8,6,"#4a3a8c");
+    rrect(c,-11,32,22,6,3,"#ffd166");
+    c.restore();
+    /* 替身气焰粒子 */
+    c.save(); c.globalAlpha=0.5+0.3*Math.sin(t*4.2);
+    c.fillStyle="#b07fe8"; c.font="900 13px sans-serif"; c.textAlign="center";
+    c.fillText("✦",-30,-34+Math.sin(t*3.4)*3); c.fillText("✦",36,-40+Math.cos(t*3)*3);
+    c.restore();
+  }
   /* tail */
   c.beginPath(); c.moveTo(18,18); c.quadraticCurveTo(40,14,37,-6+Math.sin(t*3+x)*3);
   c.strokeStyle=L.fur; c.lineWidth=8; c.lineCap="round"; c.stroke();
@@ -3584,6 +3621,41 @@ function drawCat(c,x,y,size,type,level,t,recoil){
     [4,9].forEach(function(yy){ line(c,-6,yy,2,yy,"#e8b8a8",2); });
     c.restore();
     circ(c,17,12,6,L.fur); ell(c,-20,9,6,9,L.fur);
+  }
+  if(type==="jotaro"){ /* 学帽+长风衣+金链子，帽檐压着黑发，眉头紧锁 */
+    /* 长风衣：深青色大衣罩住身体，敞开的衣襟+金扣 */
+    c.beginPath(); c.moveTo(-15,-2); c.lineTo(15,-2); c.lineTo(20,32); c.lineTo(6,32);
+    c.lineTo(0,10); c.lineTo(-6,32); c.lineTo(-20,32); c.closePath(); c.fillStyle="#1e3d3d"; c.fill();
+    c.beginPath(); c.moveTo(-15,-2); c.lineTo(0,10); c.lineTo(-6,32); c.lineTo(-20,32); c.closePath();
+    c.fillStyle="#26504e"; c.fill();
+    c.beginPath(); c.moveTo(-15,-2); c.lineTo(-4,-8); c.lineTo(0,4); c.lineTo(-9,6); c.closePath(); c.fillStyle="#12292c"; c.fill();
+    c.beginPath(); c.moveTo(15,-2); c.lineTo(4,-8); c.lineTo(0,4); c.lineTo(9,6); c.closePath(); c.fillStyle="#12292c"; c.fill();
+    [-13,13].forEach(function(dx){ [12,20,28].forEach(function(dy){ circ(c,dx+(dx<0?-1:1)*(dy-12)*0.12,dy,2.2,"#ffd166"); }); });
+    /* 金链子：从领口垂到胸前 */
+    c.strokeStyle="#ffd166"; c.lineWidth=3; c.lineCap="round"; c.setLineDash([4.4,3]);
+    c.beginPath(); c.moveTo(-8,-4); c.quadraticCurveTo(0,12,9,-3); c.stroke(); c.setLineDash([]);
+    circ(c,0,7,3.6,"#ffb703"); circ(c,-1,5.8,1.3,"#fff3c9");
+    /* 黑发鬓角 */
+    [-1,1].forEach(function(s){
+      c.beginPath(); c.moveTo(s*20,-30); c.lineTo(s*23,-12); c.lineTo(s*17,-16); c.lineTo(s*16,-28);
+      c.closePath(); c.fillStyle="#23232e"; c.fill(); });
+    /* 学帽：帽身+帽檐+金徽章 */
+    c.save(); c.translate(0,-30); c.rotate(-0.04);
+    c.beginPath(); c.moveTo(-22,4); c.quadraticCurveTo(-21,-13,0,-14);
+    c.quadraticCurveTo(21,-13,22,4); c.closePath(); c.fillStyle="#1e3d3d"; c.fill();
+    c.beginPath(); c.moveTo(-22,4); c.quadraticCurveTo(0,-4,22,4); c.lineTo(22,8);
+    c.quadraticCurveTo(0,1,-22,8); c.closePath(); c.fillStyle="#12292c"; c.fill();
+    ell(c,4,7,22,3.6,"#0f2124"); /* 帽檐向前压 */
+    circ(c,-11,-6,5.6,"#ffd166"); c.strokeStyle="#e08e00"; c.lineWidth=1.8;
+    c.beginPath(); c.arc(-11,-6,5.6,0,7); c.stroke();
+    c.fillStyle="#b96f00"; c.font="900 8px sans-serif"; c.textAlign="center"; c.textBaseline="middle";
+    c.fillText("★",-11,-5.6);
+    circ(c,13,-8,3.2,"#ffd166"); /* 另一侧小徽章 */
+    c.restore();
+    /* 紧锁的眉头+抿嘴，呀嘞呀嘞的表情（盖掉腮红的卖萌感） */
+    line(c,-15,-20.5,-3,-17.5,"#23232e",3.4); line(c,15,-20.5,3,-17.5,"#23232e",3.4);
+    line(c,-4,-3.4,4,-3.4,"#8a5a44",2.2);
+    ell(c,-20,10,6,9,"#1e3d3d"); circ(c,19,8-recoil*5,6,L.fur);
   }
   if(!isHero&&level>=3){
     c.save(); c.translate(0,-40); c.rotate(Math.sin(t*2.4)*0.06);
@@ -5995,6 +6067,7 @@ var SND={
     else if(k==="coral"){ tone(420,240,0.14,"sine",0.055); noiseBurst(0.08,0.04,900,0.02); }
     else if(k==="rocket"){ tone(180,900,0.3,"sawtooth",0.045); noiseBurst(0.14,0.06,1600,0.18); }
     else if(k==="medic"){ tone(660,880,0.12,"sine",0.045); tone(990,1320,0.1,"sine",0.03,0.07); }
+    else if(k==="jotaro"){ noiseBurst(0.06,0.07,2200); tone(520,180,0.07,"triangle",0.07); tone(700,240,0.06,"triangle",0.05,0.05); } /* 欧拉拳风 */
     else if(k==="yukino") tone(2100,2900,0.1,"sine",0.04);
     else if(k==="zhima") tone(1700,900,0.05,"square",0.02);
     else if(k==="pudding") tone(1560,1560,0.07,"square",0.028);
@@ -6004,6 +6077,7 @@ var SND={
     if(k==="yukino"){ [2340,1970,1560,1170,780].forEach(function(f,i){tone(f,f*0.99,0.5,"sine",0.07,i*0.07)}); tone(120,55,0.6,"sine",0.1,0.1); }
     else if(k==="pudding"){ for(var i=0;i<10;i++) tone(1300+Math.random()*900,1900,0.1,"square",0.035,i*0.06); }
     else if(k==="zhima"){ tone(300,1400,0.18,"sawtooth",0.05); [880,1170,1560].forEach(function(f,i){tone(f,f,0.12,"square",0.04,0.12+i*0.07)}); }
+    else if(k==="jotaro"){ tone(98,49,0.9,"sine",0.14); for(var oi2=0;oi2<6;oi2++){ noiseBurst(0.05,0.06,2400,oi2*0.07); tone(640-oi2*30,220,0.06,"triangle",0.06,oi2*0.07); } }
     else { [659,784,988,1319].forEach(function(f,i){tone(f,f,0.32,"sine",0.07,i*0.09)}); }
   },
   boom:function(){ if(!sfxGate("boom",80)) return; tone(130,48,0.28,"triangle",0.16);tone(80,40,0.34,"sine",0.14,0.02)},
@@ -6033,6 +6107,12 @@ var SND={
   hajimiCute:function(){ if(!sfxGate("cute",300)) return; /* 卖萌：小猫撒娇上滑音+星星 */
     tone(1046,1568,0.16,"sine",0.07); tone(1568,2093,0.2,"sine",0.06,0.1);
     [2349,2637,3136].forEach(function(f,i){ tone(f,f,0.22,"sine",0.035,0.16+i*0.06); }); },
+  zawarudo:function(){ /* 砸瓦鲁多：低钟+时间倒流的下滑音+静止的嗡鸣 */
+    tone(98,49,1.1,"sine",0.16); tone(147,73,0.9,"triangle",0.1,0.04);
+    tone(2400,300,0.7,"sine",0.06,0.02); noiseBurst(0.5,0.08,500,0.03);
+    [880,880,880].forEach(function(f,i){ tone(f,f,0.16,"square",0.03,0.55+i*0.16); }); },
+  ora:function(){ if(!sfxGate("ora",90)) return; noiseBurst(0.05,0.06,2600);
+    tone(640,220,0.06,"triangle",0.06); },
   hajimiHit:function(){ if(!sfxGate("hajimiHit",120)) return;
     tone(1319,1760,0.12,"sine",0.04); tone(1760,2349,0.1,"sine",0.025,0.04); },
   pickupDrop:function(){ if(!sfxGate("drop",150)) return; /* 掉落：叮一声提醒去捡 */
@@ -7259,7 +7339,7 @@ function newGame(idx,heroKey,mode){
      queue:[],spawnT:0,time:0,speed:preferredSpeed,paused:false,over:false,autoT:null,buffPending:false,
      placing:null,ghost:null,hover:null,selected:null,selectedHero:false,movingHero:false,
      kills:0,earned:0,leaks:0,streak:0,streakT:0,shake:0,
-     cdPaw:0,cdIce:0,frozenUntil:-1,pawFx:0,iceFx:0,startedAt:0,playTime:0,
+     cdPaw:0,cdIce:0,frozenUntil:-1,pawFx:0,iceFx:0,zawarudoUntil:-1,zawarudoFx:null,zawarudoCdUntil:-1,startedAt:0,playTime:0,
      waveLeaks:0,uid:1,seen:{},hero:null,shield:0,buffUntil:-1,say:null,coinRainUntil:-1,
      weather:daily?WEATHER_KEYS[hashStr("wx-"+daily.date)%WEATHER_KEYS.length]
        :(pendingWeather||(weatherChoice==="random"?rollWeather():weatherChoice)),
@@ -9219,6 +9299,16 @@ function fire(t,target){
 }
 function heroFire(ux,uy,target,dmgMul,srcKey){
   var h=G.hero,s=heroStats(),k=h.key;
+  if(k==="jotaro"){ /* 普攻：白金之星一记拳影，主目标全额、身边一小片 55%（hitProj jotaro 分支） */
+    var jcrit=Math.random()<0.12+(s.crit||0);
+    if(jcrit){ burst(ux,uy-40,"#ffd166",9,"star"); SND.crit(); }
+    SND.shoot(k);
+    G.projs.push({type:"jotaro",x:ux+20,y:uy-26,target:target,tx:target.x,ty:ecy(target)-6,
+      speed:920,dmg:s.dmg*(dmgMul||1)*(jcrit?2:1),splash:s.splash,slow:0,slowDur:0,
+      critHit:jcrit,oraIdx:3,src:"jotaro",rot:0,arc:0,t0:G.time,sx:ux,sy:uy});
+    if(Math.random()<0.25) addFloat(ux,uy-58,"欧拉！","#5b4a9e",20);
+    return;
+  }
   var critHit=s.crit>0&&Math.random()<s.crit;
   if(critHit){ s.dmg*=s.critMul; burst(ux,uy-40,"#ffd166",9,"star"); SND.crit(); }
   SND.shoot(k);
@@ -9348,6 +9438,17 @@ function hitProj(p){
       if(p.type==="magnet") knockBack(e,20+(p.level||1)*6);
       damage(e,p.dmg,p.type);
     });
+  }else if(p.type==="jotaro"){ /* 拳影砸中：主目标全额，身边一小片吃 55% */
+    burst(p.x,p.y,"#b07fe8",10,"spark"); burst(p.x,p.y,"#eaf6ff",5,"puff");
+    G.parts.push({x:p.x,y:p.y,vx:0,vy:0,life:0.3,age:0,color:"#8a6fe0",kind:"ring",r:p.splash*0.8,rot:0});
+    SND.ora();
+    if(p.oraIdx===3) addFloat(p.x,p.y-40,"欧拉！","#5b4a9e",24);
+    if(p.critHit&&p.oraIdx===0) addFloat(p.x,p.y-58,"拳影暴击！","#7a3fc0",22);
+    G.enemies.slice().forEach(function(e){
+      if(e.hp<=0||e.hidden||(e.type==="burrower"&&G.locked!==e)) return; /* 英雄全域，隐身/遁地未锁定打不着 */
+      if(e===p.target) damage(e,p.dmg,"jotaro");
+      else if(dist2(e.x,ecy(e),p.x,p.y)<=p.splash*p.splash) damage(e,p.dmg*0.55,"jotaro");
+    });
   }else if(p.type==="naigai"){
     burst(p.x,p.y,"#fff3df",12,"puff"); burst(p.x,p.y,"#f28bb4",6,"puff");
     G.enemies.slice().forEach(function(e){
@@ -9428,7 +9529,7 @@ function update(dt){
   }
 
   /* spawning */
-  if(G.phase==="wave"&&G.queue.length){
+  if(G.phase==="wave"&&G.queue.length&&G.time>=(G.zawarudoUntil||-1)){ /* 时停中连出生都停 */
     G.spawnT-=dt;
     if(G.spawnT<=0){
       var next=G.queue.shift();
@@ -9438,7 +9539,7 @@ function update(dt){
     }
   }
   if(G.locked&&(G.locked.hp<=0||G.enemies.indexOf(G.locked)<0)) G.locked=null;
-  tickBurrowSchedule(dt); /* 遁地鼠随机偷袭 */
+  if(G.time>=(G.zawarudoUntil||-1)) tickBurrowSchedule(dt); /* 遁地鼠随机偷袭（时停中也停） */
   var frozen=G.time<G.frozenUntil;
   /* enemies */
   for(var i=G.enemies.length-1;i>=0;i--){
@@ -10342,6 +10443,16 @@ function render(){
       c.textAlign="center"; c.textBaseline="middle";
       c.fillText(Math.sin(p.rot)>0?"♪":"♫",0,1);
       circ(c,-17,8,3.4,"#ffd166"); circ(c,-24,13,2.4,"#f6a8c0");
+    }else if(p.type==="jotaro"){ /* 白金之星的拳影 */
+      var ja=Math.atan2(p.ty-p.y,p.tx-p.x); c.rotate(ja);
+      c.save(); c.shadowColor="#8a6fe0"; c.shadowBlur=14;
+      ell(c,-16,0,17,7,"rgba(138,111,224,.45)"); /* 拳风残影 */
+      circ(c,2,0,12,"#8a76d6"); c.restore();
+      [[-6,-8],[1,-10],[8,-8]].forEach(function(q){ circ(c,q[0],q[1],5,"#a58fe8"); });
+      ell(c,4,4,8,6,"#6a55b8");
+      c.strokeStyle="rgba(234,246,255,.9)"; c.lineWidth=2.2;
+      c.beginPath(); c.arc(2,0,12,0,7); c.stroke();
+      line(c,-4,-6,6,-6,"rgba(44,33,64,.5)",2); line(c,-2,1,9,1,"rgba(44,33,64,.4)",2);
     }else if(p.type==="naigai"){
       c.rotate(Math.sin(p.rot)*0.4);
       circ(c,0,2,13,"#e8c39a");
@@ -10390,6 +10501,35 @@ function render(){
   if(frozen){
     c.fillStyle="rgba(140,215,245,.14)"; c.fillRect(0,0,W,H);
     c.strokeStyle="rgba(220,248,255,.8)"; c.lineWidth=5; c.strokeRect(4,4,W-8,H-8);
+  }
+  /* 砸瓦鲁多全屏特效：紫色时停幕+时钟刻度+大字 */
+  if(G.zawarudoFx&&G.time<G.zawarudoUntil){
+    var zAge=G.time-G.zawarudoFx.t0, zLeft=G.zawarudoUntil-G.time;
+    c.fillStyle="rgba(38,20,78,.30)"; c.fillRect(0,0,W,H);
+    c.strokeStyle="rgba(176,127,232,.95)"; c.lineWidth=6; c.strokeRect(5,5,W-10,H-10);
+    /* 时钟刻度环（静止不动，就是停了） */
+    c.save(); c.translate(W/2,H*0.44);
+    c.strokeStyle="rgba(234,246,255,.55)"; c.lineWidth=3;
+    c.beginPath(); c.arc(0,0,150,0,7); c.stroke();
+    for(var zi3=0;zi3<12;zi3++){ var za3=zi3/12*6.283;
+      line(c,Math.cos(za3)*132,Math.sin(za3)*132,Math.cos(za3)*148,Math.sin(za3)*148,
+        zi3%3?"rgba(234,246,255,.5)":"#ffd166",zi3%3?3:5); }
+    line(c,0,0,0,-104,"#ffd166",6); line(c,0,0,66,40,"rgba(234,246,255,.9)",5);
+    circ(c,0,0,9,"#ffd166");
+    c.restore();
+    /* 大字：先砸进来再停住 */
+    var zScale=zAge<0.22?0.6+ (zAge/0.22)*0.55:1.15-Math.min(0.15,(zAge-0.22)*0.2);
+    c.save(); c.translate(W/2,H*0.44); c.scale(zScale,zScale);
+    c.globalAlpha=zLeft<0.5?Math.max(0,zLeft*2):1;
+    c.font="900 64px 'ZCOOL KuaiLe','Noto Sans SC',sans-serif";
+    c.textAlign="center"; c.textBaseline="middle";
+    c.strokeStyle="rgba(20,10,44,.95)"; c.lineWidth=11; c.lineJoin="round";
+    c.strokeText("砸瓦鲁多！",0,0);
+    c.fillStyle="#e9dcff"; c.fillText("砸瓦鲁多！",0,0);
+    c.font="900 25px 'Noto Sans SC',sans-serif";
+    c.strokeText("时间停止 · 还剩 "+zLeft.toFixed(1)+" 秒",0,58);
+    c.fillStyle="#ffd166"; c.fillText("时间停止 · 还剩 "+zLeft.toFixed(1)+" 秒",0,58);
+    c.restore();
   }
   /* giant paw skill */
   if(G.pawFx>0){
@@ -10609,7 +10749,7 @@ document.addEventListener("keydown",function(ev){
 function castHeroSkill(){
   if(!G||!G.hero||G.over||G.hero.cdSkill>0) return;
   var h=G.hero,b=HEROES[h.key];
-  if((h.key==="yukino"||h.key==="zhima")&&G.enemies.length===0){
+  if((h.key==="yukino"||h.key==="zhima"||h.key==="jotaro")&&G.enemies.length===0){
     toast("场上没敌人，大招留着别浪费"); return;
   }
   var ultLv=heroSkillLv(h,"ult"), ultMul=1+0.35*(ultLv-1);
@@ -10644,6 +10784,26 @@ function castHeroSkill(){
       burst(h.x+offs[i][0],h.y+offs[i][1],"#5b548c",18,"puff");
     }
     banner("影分身 ×"+n+"！");
+  }else if(h.key==="jotaro"){ /* 欧拉欧拉：大范围拳影连打，轮番砸向范围内每只老鼠 */
+    var jR=heroStats().range*1.45;
+    var jTargets=G.enemies.filter(function(e){
+      return e.hp>0&&!e.hidden&&e.type!=="burrower"&&dist2(e.x,ecy(e),h.x,h.y)<=jR*jR;
+    }).sort(function(a,b2){return progOf(b2)-progOf(a)});
+    if(!jTargets.length) jTargets=G.enemies.filter(function(e){return e.hp>0&&!e.hidden&&e.type!=="burrower"})
+      .sort(function(a,b2){return progOf(b2)-progOf(a)}).slice(0,3);
+    var jFists=10+2*(ultLv-1)+(h.level>=4?2:0);
+    var jDmg=(24+G.wave*4+h.level*8)*ultMul; /* 拳数多+溅射，单拳压低防扎堆爆炸 */
+    banner("欧拉欧拉欧拉！");
+    G.shake=Math.max(G.shake,8);
+    G.parts.push({x:h.x,y:h.y,vx:0,vy:0,life:0.6,age:0,color:"#8a6fe0",kind:"ring",r:jR,rot:0});
+    for(var ji=0;ji<jFists&&jTargets.length;ji++){
+      var jt=jTargets[ji%jTargets.length];
+      G.projs.push({type:"jotaro",x:h.x+18,y:h.y-30+(ji%2?12:-12),target:jt,
+        tx:jt.x+((ji%3)-1)*16,ty:ecy(jt)-6+(ji%2?10:-10),
+        speed:1080-ji*38,dmg:jDmg,splash:0.62*TILE,slow:0,slowDur:0,
+        critHit:false,oraIdx:ji%4,src:"jotaro",rot:0,arc:0,t0:G.time,sx:h.x,sy:h.y});
+    }
+    addFloat(h.x,h.y-84,"欧拉 ×"+jFists+"！","#5b4a9e",30);
   }else if(h.key==="naigai"){
     var heal2=Math.min(3,G.maxLives-G.lives);
     G.lives+=heal2;
@@ -10698,6 +10858,17 @@ function castHeroSkill2(){
       damage(e,dmg2,"zhima2");
     });
     banner("手里剑雨 · "+targets.length+" 枚！");
+  }else if(h.key==="jotaro"){ /* 砸瓦鲁多：全场时停，猫照常打（复用 zawarudo 特效/停出生/停遁地） */
+    var zdur=3+0.4*(lv-1);
+    G.zawarudoUntil=G.time+zdur;
+    G.zawarudoCdUntil=G.time+zdur+6;
+    G.frozenUntil=Math.max(G.frozenUntil,G.zawarudoUntil);
+    G.zawarudoFx={t0:G.time,dur:zdur,x:h.x,y:h.y};
+    G.shake=Math.max(G.shake,9);
+    SND.zawarudo();
+    banner("砸瓦鲁多！时间停止 "+zdur.toFixed(1)+" 秒");
+    burst(h.x,h.y-30,"#b07fe8",26,"star");
+    G.parts.push({x:h.x,y:h.y,vx:0,vy:0,life:0.7,age:0,color:"#8a6fe0",kind:"ring",r:2.6*TILE,rot:0});
   }else if(h.key==="naigai"){
     var healed=Math.min(1,G.maxLives-G.lives);
     G.lives+=healed;
@@ -12048,7 +12219,7 @@ function setNameMode(mode,focus){
 /* ---------- 攻击特效层 ---------- */
 var FX_COLORS={paw:"#f6a94c",fish:"#ffb703",yarn:"#f28bb4",laser:"#b07fe8",sniper:"#ffd166",
   grenade:"#ffb703",poison:"#57c95c",frost:"#bdeaff",archer:"#bfe8c8",hajimi:"#f6a8c0",
-  puffer:"#7cc7e8",eel:"#cdbcf5",octocat:"#8a6fb8",whale:"#7cc7e8",magnet:"#f28b7a",banker:"#ffd166",kite:"#3fae8c",coral:"#f2604c",rocket:"#b07fe8",medic:"#f6a8c0",yukino:"#bdeaff",
+  puffer:"#7cc7e8",eel:"#cdbcf5",octocat:"#8a6fb8",whale:"#7cc7e8",magnet:"#f28b7a",banker:"#ffd166",kite:"#3fae8c",coral:"#f2604c",rocket:"#b07fe8",medic:"#f6a8c0",jotaro:"#8a6fe0",yukino:"#bdeaff",
   pudding:"#ffd166",zhima:"#c9ccd6",naigai:"#fff3df"};
 function fxColor(type){ return FX_COLORS[type]||"#ffe29a"; }
 function fxFlash(x,y,color,r){
