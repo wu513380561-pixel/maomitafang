@@ -1317,7 +1317,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     <h3>哈吉米 · 精英老鼠 · 地图特色玩法</h3>
     <ul>
       <li><b>哈吉米</b>（120 金币，陆地+天空）：抱着蜂蜜罐驻唱的小猫。普攻<b>哈吉米之歌</b>一串音符打一片+减速；每隔几秒<b>卖萌</b>，射程里的老鼠看呆定身（鼠王被拖慢）。升 3 级二选一：<b>演唱会</b>音波更大、卖萌更勤，或<b>蜂蜜主唱</b>伤害 +55%、暴击拉满、定身翻倍。摆在拐弯和汇合口最赚。</li>
-      <li><b>老鼠越往后越凶</b>：波次越深、图池和关卡越靠后，老鼠血越厚、跑越快，奶酪鼠回血更猛、召唤鼠喊得更勤，鼠王也更硬。击杀金币同步上涨，不会让你没钱布防。</li>
+      <li><b>老鼠越往后越凶</b>：波次越深、图池和关卡越靠后，老鼠血越厚、跑越快，奶酪鼠回血更猛、召唤鼠喊得更勤，鼠王也更硬。不少小兵还会放技能：抱团冲锋、俯冲啄塔、队长怒吼套盾、重铸护盾、偷金币……放招前有飘字预警，冰冻和致盲能打断，图鉴里写了每只的克制。击杀金币同步上涨，不会让你没钱布防。</li>
       <li><b>精英老鼠</b>第 4 波起混进鼠群，头顶有牌子、脚下有光圈：<b>狂暴</b>血厚跑快、<b>护盾</b>顶厚盾（中毒能绕）、<b>再生</b>边跑边回血。后期还会双词缀。打扁金币 2.6 倍起、<b>必掉收集物</b>。</li>
       <li><b>地图小物品</b>：每张图都有符合图池风格的小物品占住格子（不能放猫），带金色光圈的可以点——捡走收集物并空出格子、卖东西得金币、减速或震晕附近老鼠，触发型有冷却。</li>
       <li><b>掉落要亲手捡</b>：老鼠随机掉收集物，<b>点它</b>就会飞进咖啡馆（点击范围很大）。停留几秒没人捡会闪红圈报警，再拖附近的老鼠就来<b>偷吃</b>——吃完回血、加速、套盾，头顶留个红标记。精英必掉、鼠王一次掉 3 个，太久没掉也会保底。</li>
@@ -1940,22 +1940,21 @@ var LV_DMG=[1,1.7,2.9], LV_RANGE=[0,0.18,0.38], LV_RATE=[1,1.12,1.28];
 /* 敌人：属性 / 技能（主动）/ 被动 / 克制，图鉴和战斗共用这一份数据 */
 var ENEMIES={
  mouse:{name:"老鼠", role:"鼠潮主力", color:"#7d8496", hp:54, speed:1.08, gold:6, dmg:1, gap:0.8, note:"成群结队",
-   skill:"无", passive:"数量就是正义，越挤越难缠", counter:"克制：鱼骨炮、橘猫榴弹一窝端"},
+   skill:"群鼠胆量：每 5 秒若身边同伴够多，整群一起加速冲一截（头顶飘字预警）",passive:"数量就是正义，抱团时跑得更快",counter:"克制：鱼骨炮、橘猫榴弹一窝端，别让它们抱团"},
  speedy:{name:"疾风鼠", role:"全程快跑", color:"#e65d4f", hp:42, speed:1.85, gold:7, dmg:1, gap:0.52, note:"跑得飞快",
-   skill:"无", passive:"移速全场最快，但身板最脆", counter:"克制：毛线缠脚、冰霜减速",
+   skill:"疾风甩尾：每 4.5 秒甩掉减速并短暂加速（脚下起风）",passive:"移速全场最快，减速只能按住它一会儿",counter:"克制：冰霜冻结定身，毛线要连续覆盖",
    tip:"疾风鼠来了——毛线塔缠住它最管用"},
  dash:{name:"疾跑鼠", role:"蓄力冲刺", color:"#178f8d", hp:62, speed:0.95, gold:9, dmg:1, gap:0.85, note:"周期猛冲",
    skill:"冲刺：每隔几秒蹲下蓄力，然后 2.6 倍速猛冲一截", passive:"冲刺时减速效果减半",
    counter:"克制：蓄力时集火，毛线+冰霜提前埋伏",
    tip:"新敌人·疾跑鼠：蹲下蓄力后会猛冲，减速塔埋伏它"},
  crow:{name:"乌鸦", domain:"air", role:"天空 · 低空快打", color:"#5b548c", hp:76, speed:1.42, gold:8, dmg:1, gap:0.7, note:"又快又硬",
-   skill:"无", passive:"低空飞行，算天空：只打陆地的猫够不着", counter:"克制：狙击、弓箭手防空，或激光冰霜双栖", tip:"乌鸦算天空敌人——猫爪/榴弹/毒雾打不到，要防空或双栖猫！"},
+   skill:"俯冲啄塔：每 6 秒预警后俯冲，啄晕身边最近的猫塔 0.7 秒",passive:"低空飞行，算天空：只打陆地的猫够不着",counter:"克制：狙击、弓箭手防空，预警时冰冻打断", tip:"乌鸦算天空敌人——猫爪/榴弹/毒雾打不到，要防空或双栖猫！"},
  tank:{name:"胖鼠队长", role:"血厚肉盾", color:"#8d99b0", hp:360, speed:0.64, gold:16, dmg:2, gap:1.5, note:"血厚攻高",
-   skill:"无", passive:"漏进店扣 2 血，替小弟扛伤害", counter:"克制：毒雾磨血、激光榴弹集火（狙击只打天空，管不了它）",
+   skill:"队长怒吼：每 7 秒预警后吼一嗓子，给周围同伴套盾并加速，自己回血",passive:"漏进店扣 2 血，替小弟扛伤害还会带队冲锋",counter:"克制：毒雾磨血、激光榴弹集火，先杀队长再清小弟",
    tip:"胖鼠队长来了——毒雾磨血加激光榴弹集火"},
  armor:{name:"铁甲鼠", role:"重甲减伤", color:"#4a5568", hp:215, speed:0.72, gold:18, dmg:2, gap:1.3, note:"怕毒和激光",
-   skill:"无", passive:"铁甲：受到的伤害减 55%，但毒雾和激光穿甲、伤害反而 +50%",
-   counter:"克制：三花毒雾、激光猫眼，物理塔打它像刮痧",
+   skill:"重铸铁甲：每 8 秒若护盾已碎，重新套一层铁甲护盾",passive:"铁甲减伤 55% 且抗减速，毒雾和激光穿甲 +50%",counter:"克制：三花毒雾、激光猫眼，护盾重铸前集火",
    tip:"新敌人·铁甲鼠：减伤过半，只怕毒雾和激光！"},
  cheese:{name:"奶酪鼠", role:"回血光环", color:"#e08e00", hp:135, speed:0.88, gold:15, dmg:1, gap:1.2, note:"治疗周围",
    skill:"奶酪补给：每 2.6 秒给周围敌人回一口血（鼠王也吃，效果打折）", passive:"自己不吃自己的奶酪",
@@ -1974,8 +1973,7 @@ var ENEMIES={
    counter:"克制：冰霜冻住打断节奏，激光毒雾集火",
    tip:"新敌人·召唤鼠：不停喊小弟，冰霜冻住它再集火！"},
  flyer:{name:"飞鼠", domain:"air", role:"天空 · 高空飞行", color:"#3d7fc4", hp:88, speed:1.28, gold:11, dmg:1, gap:0.75, note:"部分塔打不到", fly:1,
-   skill:"无", passive:"飞得高：只打陆地的猫（猫爪/榴弹/毒雾）全都够不着",
-   counter:"克制：狙击、弓箭手防空专精，鱼骨/毛线/激光/冰霜双栖也能打",
+   skill:"乘风滑翔：每 5.5 秒借风加速并甩掉减速",passive:"飞得高：只打陆地的猫够不着，还会乘风跑",counter:"克制：狙击、弓箭手防空，冰霜冻结定身",
    tip:"新敌人·飞鼠（天空）：猫爪榴弹毒雾打不到！上狙击、弓箭手或双栖猫"},
  roller:{name:"滚动鼠", role:"蜷球滚动 · 滚动超硬", color:"#b06a2e", hp:148, speed:0.94, gold:15, dmg:1, gap:1.15, note:"滚动时减伤",
    skill:"滚动：走几秒就蜷成一颗球，2.1 倍速滚一截再展开继续走；滚动时甲壳朝外，减伤 68%（毒雾和激光只减 40%）",
@@ -1996,8 +1994,7 @@ var ENEMIES={
    counter:"克制：章鱼猫喷墨致盲（技能放不出）、电鳗以电制电",
    tip:"新敌人·水母鼠（水中）：会放电晕塔，章鱼猫的墨汁能让它哑火！"},
  pirate:{name:"海盗鼠", domain:"water", role:"水中 · 乘船护盾", color:"#8a5a2b", hp:182, speed:0.68, gold:18, dmg:2, gap:1.4, note:"船就是护盾",
-   skill:"无", passive:"小船自带厚护盾，先打碎船才伤得到它；漏进店扣 2 血",
-   counter:"克制：河豚水柱冲退拖时间，鲸鱼喷泉大伤害破船",
+   skill:"舰炮轰塔：每 7 秒预警后开炮，轰晕身边最近的猫塔 0.9 秒",passive:"小船自带厚护盾，先打碎船才伤得到它；漏进店扣 2 血",counter:"克制：河豚冲退拖时间，鲸鱼破船，预警时致盲",
    tip:"新敌人·海盗鼠（水中）：船带护盾，河豚冲退+鲸鱼破船！"},
  octomouse:{name:"章鱼鼠", domain:"water", role:"水中 · 喊水母", color:"#7a3fa0", hp:162, speed:0.78, gold:18, dmg:1, gap:1.4, note:"不停召唤",
    skill:"召唤：每 7 秒挥触手喊出两只水母鼠", passive:"拖得越久池子里水母越多，塔被电得越勤",
@@ -2007,8 +2004,7 @@ var ENEMIES={
    skill:"咖啡因：被打中就亢奋加速一截，越打跑得越快", passive:"咖啡馆图池特色鼠，别的地方见不着",
    counter:"克制：毛线冰霜先按住再集火，别用小伤害慢慢磨", tip:"咖啡馆特色·咖啡豆鼠：越打越快，先减速再集火！"},
  foam:{name:"奶泡鼠", role:"咖啡馆特色 · 奶泡护盾", color:"#e8d8c8", hp:105, speed:0.92, gold:13, dmg:1, gap:0.9, note:"顶着奶泡盾",
-   skill:"无", passive:"头顶一层奶泡护盾，先打碎奶泡才伤得到它；中毒能绕过奶泡",
-   counter:"克制：毒雾渗奶泡，鱼骨榴弹一炮碎盾", tip:"咖啡馆特色·奶泡鼠：顶着奶泡护盾，毒雾能绕过去！"},
+   skill:"重新打奶泡：每 8 秒若奶泡盾快碎了，重新顶一层奶泡护盾",passive:"头顶奶泡护盾且会补盾；中毒能绕过奶泡",counter:"克制：毒雾渗奶泡，鱼骨榴弹碎盾后立刻集火", tip:"咖啡馆特色·奶泡鼠：顶着奶泡护盾，毒雾能绕过去！"},
  steam:{name:"蒸汽鼠", role:"咖啡馆特色 · 喷汽晕塔", color:"#b8c4cc", hp:88, speed:0.98, gold:13, dmg:1, gap:0.85, note:"会喷蒸汽",
    skill:"喷汽：每 6.5 秒喷一口滚烫蒸汽，烫晕身边最近的一座猫塔 1.2 秒", passive:"咖啡馆图池特色鼠，塔堆太密容易被轮流烫",
    counter:"克制：章鱼猫喷墨致盲、冰霜冻住，塔别全堆一处", tip:"咖啡馆特色·蒸汽鼠：会喷汽烫晕猫塔，塔别堆太密！"},
@@ -2019,8 +2015,7 @@ var ENEMIES={
    skill:"擂鼓：每 7 秒敲一通鼓，周围老鼠一起加速冲一截", passive:"巷口老城特色鼠，鼓声一响整队都亢奋",
    counter:"克制：冰霜冻住打断鼓点，激光毒雾集火", tip:"老城特色·擂鼓鼠：敲鼓让周围老鼠加速，先集火它！"},
  brick:{name:"砖墙鼠", role:"老城特色 · 砖墙减伤", color:"#9c6a52", hp:240, speed:0.66, gold:19, dmg:2, gap:1.4, note:"背着砖墙",
-   skill:"无", passive:"背一面砖墙：受到的伤害减 55%，但毒雾和激光穿墙、伤害反而 +50%",
-   counter:"克制：三花毒雾、激光猫眼，物理塔打它像刮痧", tip:"老城特色·砖墙鼠：砖墙减伤过半，只怕毒雾和激光！"},
+   skill:"现砌砖墙：每 8 秒补一层砖墙护盾并回一口血",passive:"砖墙减伤 55% 且抗减速，毒雾和激光穿墙 +50%",counter:"克制：三花毒雾、激光猫眼，别跟它磨物理", tip:"老城特色·砖墙鼠：砖墙减伤过半，只怕毒雾和激光！"},
  star:{name:"星尘鼠", role:"夜空特色 · 星尘隐身", color:"#8a7ab8", hp:92, speed:1.16, gold:13, dmg:1, gap:0.8, note:"化作星尘",
    skill:"星尘隐身：现身几秒、化作星尘消失 2 秒，循环往复", passive:"屋顶夜空特色鼠，隐身时锁不住，溅射毒雾激光照样扫得到",
    counter:"克制：鱼骨溅射、毒雾、激光穿透", tip:"夜空特色·星尘鼠：会化作星尘隐身，靠溅射和毒雾扫！"},
@@ -2031,11 +2026,9 @@ var ENEMIES={
    skill:"召唤：每 7 秒挥月亮杖喊出两只星尘鼠", passive:"屋顶夜空特色鼠，拖得越久天上星尘越多",
    counter:"克制：冰霜冻住打断节奏，激光毒雾集火", tip:"夜空特色·月亮鼠：不停喊星尘鼠，先集火它！"},
  thief:{name:"偷钱鼠", role:"周期小冲刺 · 金币多", color:"#e8a90c", hp:78, speed:1.22, gold:22, dmg:1, gap:0.8, note:"抱着钱袋跑",
-   skill:"抱钱跑路：每隔几秒抱紧钱袋加速冲一截", passive:"钱袋沉甸甸，拍扁掉的金币格外多",
-   counter:"克制：毛线冰霜按住它，金币就是你的", tip:"新敌人·偷钱鼠：抱着钱袋周期加速，拍扁金币多！"},
+   skill:"抱钱跑路：每隔几秒加速冲一截，还会顺手偷走你的金币（拍扁它全额掉回）",passive:"钱袋沉甸甸，拍扁掉的金币格外多，被它漏过去偷的钱就没了",counter:"克制：毛线冰霜按住它，漏怪前务必拍扁", tip:"新敌人·偷钱鼠：抱着钱袋周期加速，拍扁金币多！"},
  shieldbearer:{name:"举盾鼠", role:"木盾护身", color:"#8a6a4a", hp:195, speed:0.74, gold:17, dmg:1, gap:1.25, note:"顶着大木盾",
-   skill:"无", passive:"大木盾先吃伤害，盾碎了才伤得到它；中毒能绕过木盾",
-   counter:"克制：毒雾渗盾，榴弹烟花一炮碎盾", tip:"新敌人·举盾鼠：木盾护身，毒雾能绕过去！"},
+   skill:"举盾掩护：每 7 秒预警后给周围同伴套木盾，自己也补盾",passive:"大木盾先吃伤害还会掩护队友；中毒能绕过木盾",counter:"克制：毒雾渗盾，先点名它再清被掩护的", tip:"新敌人·举盾鼠：木盾护身，毒雾能绕过去！"},
  spitter:{name:"毒囊鼠", role:"死亡毒雾", color:"#57a83d", hp:86, speed:1.0, gold:13, dmg:1, gap:0.9, note:"死了也喷毒",
    skill:"毒囊爆裂：被拍扁时毒囊炸开，毒晕身边的猫塔 0.9 秒", passive:"背着鼓鼓的毒囊，塔堆里打爆最亏",
    counter:"克制：激光狙击远处解决，别在塔堆里打爆", tip:"新敌人·毒囊鼠：死了毒雾晕塔，远处解决它！"},
@@ -2052,8 +2045,7 @@ var ENEMIES={
    skill:"暗影庇护：每 7 秒给周围老鼠套一层暗影护盾", passive:"屋顶夜空特色鼠，它活着整队都硬一截",
    counter:"克制：先点名集火它，中毒绕盾磨血", tip:"夜空特色·日食鼠：给周围套护盾，先打它！"},
  crab:{name:"螃蟹鼠", domain:"water", role:"水中 · 蟹壳减伤", color:"#e65d4f", hp:215, speed:0.62, gold:19, dmg:2, gap:1.4, note:"横着走甲壳硬",
-   skill:"无", passive:"蟹壳：受到的伤害减 55%，但毒雾和激光穿壳、伤害反而 +50%；漏进店扣 2 血",
-   counter:"克制：珊瑚毒刺、毒雾磨血，物理水猫打它像刮痧", tip:"新敌人·螃蟹鼠（水中）：蟹壳减伤过半，只怕毒和激光！"}
+   skill:"蟹钳夹塔：每 6.5 秒预警后横行夹击，夹晕身边最近的猫塔 0.8 秒",passive:"蟹壳减伤 55% 且抗减速，毒雾和激光穿壳 +50%；漏进店扣 2 血",counter:"克制：珊瑚毒刺、毒雾磨血，预警时致盲", tip:"新敌人·螃蟹鼠（水中）：蟹壳减伤过半，只怕毒和激光！"}
 };
 var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth","bomber","summoner","flyer","roller","burrower","thief","shieldbearer","spitter","bat","bean","foam","steam","cake","lantern","drum","brick","gong","star","comet","moon","eclipse","diver","jelly","pirate","octomouse","crab"];
 
@@ -2441,10 +2433,10 @@ function waveRecipe(mapIdx,w){
   return T[clamp(w-1,0,T.length-1)];
 }
 function hpScale(map,w){
-  /* 老鼠加强：波次曲线更陡 + 图池/关卡威胁 + 第 8 波起再加码。
-     第 1 关只硬一点点，后期关最后一波比旧版硬约三成；金币和特色增益同步跟上。 */
+  /* 老鼠加强（2026-12-29）：第1关首波不变、末波约+6%不劝退；
+     中期关末波约+20%，后期关末波约+27%，越后越硬。 */
   var lt=levelThreatOf(map);
-  return (1+(w-1)*0.315+Math.pow(w-1,1.65)*0.019)*map.hp*(1+lt*0.085+Math.max(0,w-7)*0.014);
+  return (1+(w-1)*0.34+Math.pow(w-1,1.65)*0.023)*map.hp*(1+lt*0.18+Math.max(0,w-7)*0.028);
 }
 
 /* ================= path geometry ================= */
@@ -8354,21 +8346,23 @@ function spawn(type,opts){
   if(G.mode==="daily"&&isBossType(type)) modeHp*=0.70;
   var lt=levelThreatOf(G.map);
   var hp = (isBossType(type)
-    ? (1900+G.wave*360)*G.map.hp*1.25*(b.hpMul||0.88)*(1+lt*0.07)
+    ? (2050+G.wave*410)*G.map.hp*1.32*(b.hpMul||0.88)*(1+lt*0.12)
     : b.hp*scale*(opts.hpMul||1))*modeHp;
   var e={id:G.uid++,type:type,hp:hp,maxHp:hp,d:opts.d||0,elite:[],ate:0,
     pwr:1+lt*0.18+Math.max(0,G.wave-6)*0.02, /* 技能强度：回血更猛、召唤更勤 */
     speed:b.speed*(0.96+Math.random()*0.08)*(G.mods?G.mods.enemySpeed:1)*(eOver?1+Math.min(0.5,eOver*0.02):1)*
-      (1+Math.min(0.22,(G.wave-1)*0.008+lt*0.045)*(isBossType(type)?0.5:1)),
+      (1+Math.min(0.30,(G.wave-1)*0.010+lt*0.065)*(isBossType(type)?0.5:1)),
     gold:Math.max(1,Math.round((b.gold+(isBossType(type)?0:G.wave*0.25))*(opts.goldMul||1)*
-      (isBossType(type)?1+lt*0.08:1+lt*0.12+Math.max(0,G.wave-6)*0.02)*
+      (isBossType(type)?1+lt*0.08:1+lt*0.14+Math.max(0,G.wave-6)*0.02)*
       (eOver?1+eOver*0.06:1))),
     dmg:b.dmg,summoned:!!opts.summoned,
     state:null,stateT:0,warnText:"",hidden:false,shield:0,enraged:false,castCount:0,
     skillT:0,skillT2:0,hasteUntil:-1,
     slowUntil:-1,slowFactor:1,freezeUntil:-1,dotUntil:-1,dotDps:0,flash:0,
     wob:Math.random()*6.28,x:0,y:0,dx:0,dy:1};
-  if(type==="roller") e.skillT=2.3+Math.random()*1.3;
+  var NEW_SKILL_T={mouse:3.5,speedy:3,crow:4,tank:5,armor:6,flyer:3.5,pirate:5,foam:6,brick:6,crab:4.5,shieldbearer:5};
+  if(NEW_SKILL_T[type]!==undefined) e.skillT=NEW_SKILL_T[type]+Math.random()*1.5;
+  else if(type==="roller") e.skillT=2.3+Math.random()*1.3;
   else if(type==="dash") e.skillT=2.0+Math.random()*1.6;
   else if(type==="cheese") e.skillT=1.5+Math.random();
   else if(type==="stealth") e.skillT=3.2+Math.random()*1.4;
@@ -8394,13 +8388,13 @@ function spawn(type,opts){
   }
   /* 三路分流：水鼠走水路、天空走航线、陆鼠走陆路（双入口轮着进）。
      没水路的图（无尽轮到水鼠王）水域降为陆地，不许出现打不到的怪 */
-  if(type==="pirate") e.shield=e.maxHp*0.38; /* 船就是护盾 */
-  if(type==="foam") e.shield=e.maxHp*0.42; /* 奶泡护盾 */
-  if(type==="shieldbearer") e.shield=e.maxHp*0.38; /* 木盾护身 */
+  if(type==="pirate") e.shield=e.maxHp*0.48; /* 船就是护盾 */
+  if(type==="foam") e.shield=e.maxHp*0.52; /* 奶泡护盾 */
+  if(type==="shieldbearer") e.shield=e.maxHp*0.48; /* 木盾护身 */
   /* 精英词缀：第 4 波起混进来，越往后的关/波次/无尽深处越多，后期双词缀。
      硬是真硬，但金币 2.6 倍、必掉收集物，打扁就是赚。 */
   if(!b.boss&&!opts.summoned&&!opts.noElite&&G.wave>=4){
-    var eChance=Math.min(0.22,0.03+(G.wave-4)*0.012+lt*0.035+eOver*0.006);
+    var eChance=Math.min(0.26,0.03+(G.wave-4)*0.012+lt*0.045+eOver*0.006);
     if(Math.random()<eChance){
       var keys=Object.keys(ELITE_AFFIXES).slice();
       for(var ei=keys.length-1;ei>0;ei--){ var ej=Math.floor(Math.random()*(ei+1)), et=keys[ei]; keys[ei]=keys[ej]; keys[ej]=et; }
@@ -8411,7 +8405,7 @@ function spawn(type,opts){
         else if(k==="regen"){ e.maxHp*=1.5; }
       });
       e.hp=e.maxHp;
-      if(e.elite.indexOf("shield")>=0) e.shield=(e.shield||0)+e.maxHp*0.55;
+      if(e.elite.indexOf("shield")>=0) e.shield=(e.shield||0)+e.maxHp*0.65;
       e.gold=Math.round(e.gold*(e.elite.length>1?4:2.6));
     }
   }
@@ -8495,6 +8489,7 @@ function enemySpeedMul(e){
   if(e.state==="charge") m*=2.3;
   if(e.enraged) m*=1.5;
   if(G.time<e.hasteUntil) m*=1.45;                                    /* 被爆炸吓加速 */
+  if(G.time<(e.rushUntil||-1)) m*=(e.rushMul||1.25);                   /* 小兵技能加速 */
   if(e.hidden&&isBossType(e.type)) m*=0.85;
   var slow=e.slowFactor;
   if(e.state==="sprint") slow=1-(1-slow)*0.5;    /* 冲刺时减速减半 */
@@ -8887,6 +8882,101 @@ function nearestPickupDist(px,py){
   return bd;
 }
 
+
+/* ---- 小兵新技能（2026-12-29 加强）：带预警/飘字/光圈，冻住和致盲能打断 ---- */
+function nearestTowerTo(e,maxTiles){
+  var near=null,nd=Math.pow(maxTiles*TILE,2);
+  G.towers.forEach(function(t){
+    var d2=dist2((t.x+0.5)*TILE,(t.y+0.5)*TILE,e.x,e.y);
+    if(d2<nd){ nd=d2; near=t; }
+  });
+  return near;
+}
+function stunTowerFrom(e,t,secs,label,color){
+  if(!t){ addFloat(e.x,e.y-56,label+"扑空","#178f8d",17); return; }
+  t.stunUntil=Math.max(t.stunUntil||-1,G.time+secs);
+  G.beams.push({x1:e.x,y1:e.y-14,x2:(t.x+0.5)*TILE,y2:(t.y+0.5)*TILE-18,age:0,life:0.26,kind:"bolt"});
+  burst((t.x+0.5)*TILE,(t.y+0.5)*TILE-18,color,10,"spark");
+  addFloat(e.x,e.y-56,label,color,19); SND.zap();
+}
+function alliesNear(e,tiles){
+  var R=tiles*TILE;
+  return G.enemies.filter(function(a){ return a!==e&&a.hp>0&&a.type!=="burrower"&&dist2(e.x,e.y,a.x,a.y)<=R*R; });
+}
+function castNewSkill(e){
+  var type=e.type;
+  if(type==="crow") stunTowerFrom(e,nearestTowerTo(e,2.4),0.7,"俯冲啄塔！","#5b548c");
+  else if(type==="pirate") stunTowerFrom(e,nearestTowerTo(e,2.6),0.9,"舰炮轰塔！","#8a5a2b");
+  else if(type==="crab") stunTowerFrom(e,nearestTowerTo(e,2.2),0.8,"蟹钳夹塔！","#e65d4f");
+  else if(type==="tank"){
+    var n=0;
+    alliesNear(e,2.2).forEach(function(a){
+      if(isBossType(a.type)) return;
+      a.shield=Math.min(a.maxHp*0.5,(a.shield||0)+a.maxHp*0.10);
+      a.rushUntil=G.time+2; a.rushMul=1.2; n++;
+      burst(a.x,ecy(a)-16,"#ffd166",5,"spark");
+    });
+    healEnemy(e,e.maxHp*0.03);
+    addFloat(e.x,e.y-64,"队长怒吼！×"+n,"#c25a3a",20);
+    G.parts.push({x:e.x,y:e.y+18,vx:0,vy:0,life:0.5,age:0,color:"#f2604c",kind:"ring",r:2.2*TILE,rot:0});
+    SND.drum&&SND.drum();
+  }else if(type==="shieldbearer"){
+    var n2=0;
+    alliesNear(e,2.0).forEach(function(a){
+      if(isBossType(a.type)) return;
+      a.shield=Math.min(a.maxHp*0.45,(a.shield||0)+a.maxHp*0.12); n2++;
+      burst(a.x,ecy(a)-16,"#7cc7e8",5,"spark");
+    });
+    e.shield=Math.min(e.maxHp*0.55,(e.shield||0)+e.maxHp*0.10);
+    addFloat(e.x,e.y-64,"举盾掩护！×"+n2,"#8a6a4a",19);
+    G.parts.push({x:e.x,y:e.y+18,vx:0,vy:0,life:0.5,age:0,color:"#7cc7e8",kind:"ring",r:2.0*TILE,rot:0});
+    SND.bossShield&&SND.bossShield();
+  }
+}
+function tickNewEnemySkill(e,dt){
+  var type=e.type;
+  var CD={mouse:5,speedy:4.5,crow:6,tank:7,armor:8,flyer:5.5,pirate:7,foam:8,brick:8,crab:6.5,shieldbearer:7};
+  if(CD[type]===undefined) return false;
+  e.skillT-=dt;
+  if(e.skillT>0) return true;
+  e.skillT=CD[type]/(e.pwr||1);
+  if(type==="mouse"){
+    var pack=alliesNear(e,2.0).filter(function(a){return !isBossType(a.type)});
+    if(pack.length>=3){
+      pack.concat([e]).forEach(function(a){ a.rushUntil=G.time+2; a.rushMul=1.25; });
+      addFloat(e.x,e.y-56,"群鼠冲锋！","#7d8496",18);
+      G.parts.push({x:e.x,y:e.y+18,vx:0,vy:0,life:0.45,age:0,color:"#aab4c8",kind:"ring",r:2.0*TILE,rot:0});
+    }
+  }else if(type==="speedy"||type==="flyer"){
+    e.slowUntil=-1; e.slowFactor=1;
+    e.rushUntil=G.time+(type==="speedy"?1.2:1.4); e.rushMul=type==="speedy"?1.35:1.4;
+    addFloat(e.x,e.y-56,type==="speedy"?"疾风甩尾！":"乘风滑翔！",type==="speedy"?"#e65d4f":"#3d7fc4",18);
+    burst(e.x,e.y+14,"#bdeaff",8,"puff");
+  }else if(type==="armor"){
+    if(e.shield<=e.maxHp*0.03){
+      e.shield=e.maxHp*0.18;
+      addFloat(e.x,e.y-60,"重铸铁甲！","#4a5568",19);
+      G.parts.push({x:e.x,y:e.y,vx:0,vy:0,life:0.45,age:0,color:"#9aa3b5",kind:"ring",r:80,rot:0});
+      SND.bossShield&&SND.bossShield();
+    }
+  }else if(type==="foam"){
+    if(e.shield<=e.maxHp*0.08){
+      e.shield=e.maxHp*0.25;
+      addFloat(e.x,e.y-60,"重新打奶泡！","#c9a86a",19);
+      burst(e.x,e.y-24,"#fff3df",12,"puff");
+    }
+  }else if(type==="brick"){
+    e.shield=Math.min(e.maxHp*0.5,(e.shield||0)+e.maxHp*0.20);
+    healEnemy(e,e.maxHp*0.02);
+    addFloat(e.x,e.y-60,"现砌砖墙！","#9c6a52",19);
+    G.parts.push({x:e.x,y:e.y,vx:0,vy:0,life:0.45,age:0,color:"#c98d6a",kind:"ring",r:84,rot:0});
+  }else{ /* crow/tank/pirate/crab/shieldbearer：先预警再放招 */
+    e.state="cast"; e.stateT=0.65;
+    e.warnText={crow:"要俯冲了",tank:"要怒吼了",pirate:"舰炮装填",crab:"蟹钳张开",shieldbearer:"举盾掩护"}[type];
+    e.pendingSkill=type;
+  }
+  return true;
+}
 /* 每个敌人的技能状态机；冻住时不走表 */
 function updateEnemySkills(e,dt){
   var type=e.type;
@@ -8922,11 +9012,13 @@ function updateEnemySkills(e,dt){
     }else if(type==="comet"){
       if(was==="warn"){ e.state="sprint"; e.stateT=1.25; burst(e.x,e.y+10,"#ffd166",10,"spark"); SND.dash(); }
       else e.skillT=3.6+Math.random()*1.2;
-    }else if(was==="intro"){ bossEntranceEnd(e); }
+    }else if(e.pendingSkill){ var pk=e.pendingSkill; e.pendingSkill=null; castNewSkill(e); }
+    else if(was==="intro"){ bossEntranceEnd(e); }
     else if(isBossType(type)){ bossStateEnd(e,was); }
     return;
   }
   if(blinded) return; /* 致盲只哑火新技能，滚动/冲刺的计时照走，不许白嫖延长 */
+  if(tickNewEnemySkill(e,dt)) return;
   if(type==="roller"){
     e.skillT-=dt;
     if(e.skillT<=0){ e.state="warn"; e.stateT=0.6; e.warnText="要滚了"; }
@@ -8952,7 +9044,10 @@ function updateEnemySkills(e,dt){
   }else if(type==="thief"){
     e.skillT-=dt;
     if(e.skillT<=0){ e.skillT=3.6+Math.random()*1.2; e.hasteUntil=G.time+1.3;
-      addFloat(e.x,e.y-56,"抱钱跑！","#b96f00",18); burst(e.x,e.y+16,"#ffd166",7,"star"); SND.coin&&SND.coin(); }
+      var steal=Math.min(G.gold,3+Math.floor(Math.random()*4));
+      if(steal>0){ G.gold-=steal; e.stolen=(e.stolen||0)+steal; }
+      addFloat(e.x,e.y-56,steal>0?("偷走 "+steal+" 金！"):"抱钱跑！","#b96f00",18);
+      burst(e.x,e.y+16,"#ffd166",7,"star"); SND.coin&&SND.coin(); refreshUI(); }
   }else if(type==="eclipse"){
     e.skillT-=dt;
     if(e.skillT<=0){
@@ -9083,7 +9178,7 @@ function damage(e,amount,src){
 function kill(e,src){
   if(G.locked===e) G.locked=null;
   if(e.type==="burrower") rescueCat(e);
-  var boss=isBossType(e.type), gold=e.gold;
+  var boss=isBossType(e.type), gold=e.gold+(e.stolen||0); /* 偷的钱拍扁全额掉回 */
   if(src==="pudding"&&!boss){ gold=Math.round(gold*1.6); burst(e.x,ecy(e)-14,"#ffd166",6,"star"); }
   gold=Math.max(1,Math.round(gold*(G.mods?G.mods.gold:1)*(curWeather()==="fog"&&!boss?1.18:1)));
   G.kills++; G.gold+=gold; G.earned+=gold;
@@ -9320,6 +9415,7 @@ function heroFire(ux,uy,target,dmgMul,srcKey){
 }
 function applySlow(e,factor,dur){
   if(!factor) return;
+  if(e.type==="armor"||e.type==="brick"||e.type==="crab") factor=1-(1-factor)*0.55; /* 重甲抗减速 */
   if(G.time>e.slowUntil) e.slowFactor=1;
   e.slowUntil=Math.max(e.slowUntil,G.time+dur);
   e.slowFactor=Math.min(e.slowFactor||1,factor);
