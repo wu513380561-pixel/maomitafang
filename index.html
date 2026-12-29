@@ -627,7 +627,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
 @media (max-width:900px){.feature-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.feature-grid,.elite-strip,.feature-pick{grid-template-columns:1fr}#featureBar .fname{font-size:14.5px}.feat-dots i{width:13px;height:13px}#featureBtn{padding:4px 9px;font-size:13px}}
 
-/* 手机面板压缩：14 只猫+天气+收集条也别把棋盘挤没了 */
+/* 手机面板压缩：20 只猫+天气+收集条也别把棋盘挤没了 */
 .towers{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:899px){
   .panel{gap:6px;padding:0 8px 8px}
@@ -648,11 +648,11 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   .hero-bar .portrait{width:40px;height:40px}
   #heroSkillBtn{min-height:42px}
   .skills .skill{min-height:40px}
-  /* 14 只猫正好 7×2：棋盘拿回一整行高度，格子才点得准 */
-  .towers{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  /* 20 只猫正好 10×2：棋盘拿回一整行高度，格子才点得准 */
+  .towers{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
   .tower-card{border-width:2px;border-radius:10px;box-shadow:0 3px 0 var(--line)}
-  .tower-card canvas{width:26px;height:26px}
-  .tower-card .nm{font-size:9px;letter-spacing:-.02em}
+  .tower-card canvas{width:22px;height:22px}
+  .tower-card .nm{font-size:8.5px;letter-spacing:-.04em;white-space:nowrap;overflow:hidden}
   .tower-card .dom-badge{font-size:7.5px;padding:0 3px}
   .tower-card .pr{font-size:10px}
   .tower-card .key{display:none}
@@ -1241,6 +1241,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
       <li><b>点击锁定集火</b>：战斗中<b>点任意一只老鼠</b>（鼠王也行），它身上会出现红色准星，射程内能打到它的猫、英雄和分身全都优先打它——奶酪鼠、召唤鼠、精英、残血鼠王都值得点名。再点它一下、点空地或按 Esc 取消；点塔升级不会取消。隐身/潜水时准星变虚线，现身继续集火。摆塔和挪英雄时普通老鼠不抢你的点击，掉落和老鼠叠在一起时点谁近算谁，遁地鼠永远优先。</li>
       <li><b>设置</b>在首页右上，游戏里点顶栏<b>喇叭</b>或暂停里都能开（会自动暂停）：<b>总音量、音效、背景音乐</b>各一条滑杆直接拖，拖的时候就出声给你听大小，还有静音和单独开关，全部自动存档。<b>每张图一首曲子</b>：咖啡馆爵士摇摆、巷口老城笛子锣鼓、屋顶夜空八音盒、大水池马林巴海浪，菜单是钢琴小调；布防时收着打、开波全编制、鼠王在场自动变紧张变奏，雨雪雷雾还有环境声。</li>
       <li>新猫塔：<b>奶牛狙击</b>只打天空、超远暴击专点血最厚的飞鼠，<b>橘猫榴弹</b>慢速大溅射，<b>三花毒雾</b>持续磨血，<b>布偶冰霜</b>减速还有概率冻成冰雕。</li>
+      <li>后段新猫：<b>磁力猫</b>磁场整片拽退减速、<b>招财猫</b>战斗中摇铃生钱、<b>风筝猫</b>只打天空一片横扫、<b>珊瑚猫</b>水里毒刺减速中毒、<b>烟花猫</b>慢速大爆发陆空齐炸、<b>奶瓶猫</b>光环让身边猫伤害攻速都涨。</li>
     </ul>
     <h3>英雄</h3>
     <ul>
@@ -1250,9 +1251,9 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     </ul>
     <h3>渐进解锁</h3>
     <ul>
-      <li><b>猫一张张解锁</b>：开局默认 <b>6 只猫</b>（猫爪、鱼骨、毛线、激光、冰霜、弓箭手）+ <b>1 位英雄</b>。之后通关指定关解锁下一只：通关第 1 关毒雾、第 2 关河豚（第一次进大水池也直接送）、第 4 关榴弹、第 6 关狙击、第 8 关哈吉米、第 11 关电鳗、第 15 关章鱼、第 20 关鲸鱼。未解锁的猫在选猫栏和图鉴里带锁，写着解锁条件。老存档按已通关最高关直接折算，不倒退。</li>
-      <li><b>老鼠一关关登场</b>：每张图只出现已经登场的通用鼠，不会一上来全种类。疾跑第 2 关、铁甲奶酪第 3 关、乌鸦第 4 关、爆炸第 5 关、胖鼠飞鼠第 6 关、隐身第 8 关、召唤第 9 关、滚动第 10 关、遁地第 12 关。</li>
-      <li><b>每图池特色鼠</b>（只在自己图池出现）：咖啡馆——咖啡豆鼠（越打越快）、奶泡鼠（奶泡护盾）、蒸汽鼠（喷汽晕塔）；巷口老城——灯笼鼠（提灯回血）、擂鼓鼠（敲鼓加速全队）、砖墙鼠（砖墙减伤）；屋顶夜空——星尘鼠（星尘隐身）、彗星鼠（天空俯冲）、月亮鼠（喊星尘鼠）；大水池——潜水、水母、海盗、章鱼鼠。</li>
+      <li><b>猫一张张解锁</b>：开局默认 <b>6 只猫</b>（猫爪、鱼骨、毛线、激光、冰霜、弓箭手）+ <b>1 位英雄</b>。之后通关指定关解锁下一只：通关第 1 关毒雾、第 2 关河豚（第一次进大水池也直接送）、第 4 关榴弹、第 6 关狙击、第 8 关哈吉米、第 9 关磁力、第 11 关电鳗、第 13 关招财、第 15 关章鱼、第 17 关风筝、第 20 关鲸鱼、第 21 关珊瑚、第 24 关烟花、第 27 关奶瓶，一共 20 只猫。未解锁的猫在选猫栏和图鉴里带锁，写着解锁条件。老存档按已通关最高关直接折算，不倒退。</li>
+      <li><b>老鼠一关关登场</b>：每张图只出现已经登场的通用鼠，不会一上来全种类。疾跑第 2 关、铁甲奶酪第 3 关、乌鸦第 4 关、爆炸第 5 关、胖鼠飞鼠第 6 关、偷钱第 7 关、隐身第 8 关、召唤第 9 关、滚动第 10 关、遁地第 12 关、举盾第 13 关、毒囊第 16 关、蝙蝠第 19 关，一共 34 种小兵。</li>
+      <li><b>每图池特色鼠</b>（只在自己图池出现）：咖啡馆——咖啡豆鼠（越打越快）、奶泡鼠（奶泡护盾）、蛋糕鼠（死亡分裂）、蒸汽鼠（喷汽晕塔）；巷口老城——灯笼鼠（提灯回血）、擂鼓鼠（敲鼓加速全队）、铜锣鼠（敲锣震塔）、砖墙鼠（砖墙减伤）；屋顶夜空——星尘鼠（星尘隐身）、彗星鼠（天空俯冲）、日食鼠（给队友套盾）、月亮鼠（喊星尘鼠）；大水池——潜水、水母、海盗、章鱼鼠、螃蟹鼠（蟹壳减伤怕毒）。</li>
     </ul>
     <h3>敌人图鉴</h3>
     <div class="enemy-row" id="enemyRow"></div>
@@ -1709,9 +1710,21 @@ var TOWERS={
  octocat:{name:"章鱼猫", role:"水中 · 缠绕喷墨", color:"#d96a95", cost:120, dmg:21, rate:0.72, range:2.7, water:1,
       desc:"八条触手轮流上班：一条缠住定身，顺手再喷一脸墨——被致盲的老鼠技能放不出来，海盗船和水母都怕她。打水中和陆地。", short:"触手定身·墨汁致盲"},
  whale:{name:"鲸鱼猫", role:"水中 · 喷泉全能", color:"#3d7fc4", cost:180, dmg:80, rate:0.42, range:3.0, splash:1.45, water:1,
-      desc:"池子里最大的猫。头顶喷泉一开，一整片老鼠被冲退震晕，潜水的也被炸出水面。水、陆、天全都能打，就是贵。", short:"喷泉一片·三域全能"}
+      desc:"池子里最大的猫。头顶喷泉一开，一整片老鼠被冲退震晕，潜水的也被炸出水面。水、陆、天全都能打，就是贵。", short:"喷泉一片·三域全能"},
+ magnet:{name:"磁力猫", role:"控制 · 磁场拽退", color:"#c2432f", cost:115, dmg:9, rate:0.9, range:2.8, splash:1.15, slow:0.55, slowDur:1.8,
+      desc:"抱着一块大磁铁。磁场一开，整片老鼠被拽退一截还走不动，陆地天上都吸得住。伤害不高，专管拖时间，给队友多打好几轮。", short:"磁场拽退·整片减速"},
+ banker:{name:"招财猫", role:"经济 · 摇铃生钱", color:"#e8a90c", cost:100, dmg:7, rate:1.1, range:2.4,
+      desc:"金光闪闪的招财猫。打架一般，但战斗中每 11 秒摇一次铃掉一笔金币，等级越高掉得越多。越早摆越赚，别指望她守线。", short:"摇铃生钱·越早越赚"},
+ kite:{name:"风筝猫", role:"防空 · 风筝扫空", color:"#3fae8c", cost:110, dmg:27, rate:1.25, range:3.6, splash:0.95,
+      desc:"只打天空。放一只大风筝在天上横扫，飞鼠乌鸦成群来一扫一片。地上水里他一眼都不看，防空清群专精。", short:"只打天空·一片横扫"},
+ coral:{name:"珊瑚猫", role:"水中 · 珊瑚毒刺", color:"#f2604c", cost:125, dmg:15, rate:0.8, range:2.8, splash:1.05, slow:0.62, slowDur:1.6, dot:10, dotDur:3.5, water:1,
+      desc:"头顶一丛珊瑚。毒刺扎出去一片，又减速又持续掉血，铁甲螃蟹都怕。打水中和陆地，守水道拐弯慢慢磨。", short:"毒刺一片·减速中毒"},
+ rocket:{name:"烟花猫", role:"爆发 · 烟花齐放", color:"#7a3fc0", cost:175, dmg:92, rate:0.32, range:3.1, splash:1.35, crit:0.2, critMul:2.2,
+      desc:"扛着烟花筒的夜猫子。半天一发，但一发在鼠群头顶炸开花，陆地天上一起挨炸，还有概率炸出大暴击。贵，但清潮一绝。", short:"慢速大爆发·陆空齐炸"},
+ medic:{name:"奶瓶猫", role:"辅助 · 奶香光环", color:"#f28bb4", cost:105, dmg:10, rate:1.0, range:2.6, slow:0.8, slowDur:1.2,
+      desc:"抱着大奶瓶的治愈系。自己打得不疼，但身边 2.2 格内的猫塔闻着奶香，伤害 +12%、攻速 +15%。摆在主力塔堆中间最赚。", short:"光环增益·身边猫变强"}
 };
-var TOWER_KEYS=["paw","fish","yarn","laser","sniper","grenade","poison","frost","archer","hajimi","puffer","eel","octocat","whale"];
+var TOWER_KEYS=["paw","fish","yarn","laser","sniper","grenade","poison","frost","archer","hajimi","puffer","eel","octocat","whale","magnet","banker","kite","coral","rocket","medic"];
 /* 攻击域：每只猫能打哪一层。陆地专精便宜打群、防空专精伤害特化、双栖万金油、水猫管水里 */
 var TOWER_DOMAINS={
  paw:["land"], grenade:["land"], poison:["land"],
@@ -1719,7 +1732,9 @@ var TOWER_DOMAINS={
  fish:["land","air"], yarn:["land","air"], laser:["land","air"], frost:["land","air"], hajimi:["land","air"],
  f_pawlaser:["land","air"], f_aurora:["land","air"], f_glacier:["land","air"], f_toxicfish:["land","air"],
  f_deepsea:["land","air","water"],
- puffer:["water","land"], octocat:["water","land"], eel:["water","air"], whale:["water","land","air"]
+ puffer:["water","land"], octocat:["water","land"], eel:["water","air"], whale:["water","land","air"],
+ magnet:["land","air"], banker:["land","air"], kite:["air"], coral:["water","land"],
+ rocket:["land","air"], medic:["land","air"]
 };
 var DOMAIN_NAME={land:"陆地",air:"天空",water:"水中"};
 var DOMAIN_COLOR={land:"#2e7d55",air:"#57487e",water:"#1d7fb8"};
@@ -1760,19 +1775,19 @@ var BRANCH_SETS={
 /* ---------- 天气：每局一种（无尽每 7 波换），老鼠和猫塔都有得有失，保证能通关 ---------- */
 var WEATHERS={
  sunny:{name:"晴空",ico:"晴",color:"#e08e00",
-   line:"猫爪/哈吉米攻速 +15%/+12%，弓箭手伤害射程 +10%/+12%，狙击射程 +15%；冰霜融化伤害 -15%、章鱼猫 -10%。奶酪鼠回血 +60%，疾风鼠 +10% 速。",
+   line:"猫爪/哈吉米攻速 +15%/+12%，弓箭手伤害射程 +10%/+12%，狙击射程 +15%，风筝伤害 +15%、磁力射程 +10%、烟花暴击 +8%；冰霜融化伤害 -15%、章鱼猫/珊瑚 -10%。招财、奶瓶不受影响。奶酪鼠回血 +60%，疾风鼠 +10% 速。",
    desc:"<b>加成</b>：猫爪攻速 +15%、哈吉米攻速 +12%、弓箭手伤害 +10% 射程 +12%、狙击射程 +15%。<b>削弱</b>：冰霜伤害 -15% 攻速 -10%（晒化了）、章鱼猫伤害 -10%。<b>不受影响</b>：鱼骨、毛线、激光、榴弹、毒雾、河豚、电鳗、鲸鱼。<b>奶酪鼠</b>回血 +60%，<b>疾风鼠</b>移速 +10%。"},
  rain:{name:"下雨",ico:"雨",color:"#1d7fb8",
-   line:"毒雾中毒 +20%，河豚 +15%、电鳗 +20%、鲸鱼 +10% 伤害，冰霜冻结 +8%；鱼骨 -12%、榴弹 -15%、弓箭手 -10%。飞鼠 -32% 速。",
+   line:"毒雾中毒 +20%，河豚 +15%、电鳗 +20%、鲸鱼 +10% 伤害，冰霜冻结 +8%；珊瑚 +15%；鱼骨 -12%、榴弹/烟花 -15%（受潮）、弓箭手/磁力 -10%、风筝射程 -10%。招财、奶瓶不受影响。飞鼠 -32% 速。",
    desc:"<b>加成</b>：毒雾中毒 +20% 伤害 +10%、河豚伤害 +15% 攻速 +10%、电鳗伤害 +20%、鲸鱼伤害 +10%、冰霜冻结概率 +8%。<b>削弱</b>：鱼骨伤害 -12%、榴弹 -15%、弓箭手伤害射程 -10%、哈吉米攻速 -10%（唱歌进水）。<b>不受影响</b>：猫爪、毛线、激光、狙击、章鱼猫。<b>飞鼠</b>移速 -32%、<b>乌鸦</b> -15%，<b>爆炸鼠</b>引线受潮晕塔减半。"},
  snow:{name:"下雪",ico:"雪",color:"#3d9bc4",
-   line:"冰霜伤害 +20%、冻结 +12%，激光 +10%，狙击暴击 +10%；猫爪/毛线攻速 -10%/-12%，哈吉米/河豚伤害 -10%。全场老鼠 -12% 速。",
+   line:"冰霜伤害 +20%、冻结 +12%，激光 +10%，狙击暴击 +10%，奶瓶热奶 +10%；猫爪/毛线攻速 -10%/-12%，哈吉米/河豚/风筝伤害 -10%、磁力攻速 -10%。招财、烟花、珊瑚不受影响。全场老鼠 -12% 速。",
    desc:"<b>加成</b>：冰霜伤害 +20% 冻结概率 +12%、激光伤害 +10%（雪地反光）、狙击暴击 +10%。<b>削弱</b>：猫爪攻速 -10%、毛线攻速 -12%（毛线冻硬）、哈吉米伤害 -10%、河豚伤害 -10%、电鳗攻速 -10%。<b>不受影响</b>：鱼骨、榴弹、毒雾、弓箭手、章鱼猫、鲸鱼。全场老鼠移速 -12%，<b>铁甲鼠</b>冰甲更硬但移速 -24%，毒和激光照样穿。"},
  fog:{name:"大雾",ico:"雾",color:"#6a5f8c",
-   line:"激光射程伤害 +10%；猫爪/鱼骨/毛线/榴弹/哈吉米/水猫射程 -12%，冰霜/电鳗 -8%；狙击弓箭手不受影响。金币 +18%。",
+   line:"激光射程伤害 +10%，磁力靠磁场定位射程 +10%；猫爪/鱼骨/毛线/榴弹/哈吉米/水猫/风筝/烟花射程 -12%，冰霜/电鳗/奶瓶 -8%；狙击、弓箭手、招财不受影响。金币 +18%。",
    desc:"<b>加成</b>：激光射程 +10% 伤害 +10%（光束穿雾）。<b>削弱</b>：猫爪、鱼骨、毛线、榴弹、哈吉米、河豚、章鱼猫、鲸鱼射程 -12%，冰霜、电鳗射程 -8%。<b>不受影响</b>：狙击、弓箭手、毒雾（雾里毒更散得开，照常）。<b>隐身鼠</b>隐身更久移速 +15%，击杀金币 +18%。"},
  thunder:{name:"雷暴",ico:"雷",color:"#57487e",
-   line:"激光/电鳗伤害 +20%，冰霜/鲸鱼 +10%，弓箭手攻速 +12%；毛线伤害 -12%，哈吉米攻速 -10%。落雷劈最前面的老鼠。",
+   line:"激光/电鳗/磁力伤害 +20%，冰霜/鲸鱼/烟花/珊瑚 +10%，弓箭手攻速 +12%；毛线伤害 -12%，哈吉米/奶瓶攻速 -10%（怕打雷）。招财、风筝不受影响。落雷劈最前面的老鼠。",
    desc:"<b>加成</b>：激光伤害 +20%、电鳗伤害 +20% 攻速 +10%、冰霜伤害 +10%、鲸鱼伤害 +10%、弓箭手攻速 +12%。<b>削弱</b>：毛线伤害 -12%（静电粘毛）、哈吉米攻速 -10%（怕打雷）。<b>不受影响</b>：猫爪、鱼骨、狙击、榴弹、毒雾、河豚、章鱼猫。<b>爆炸鼠</b>带电连锁电晕邻塔，天上落雷劈最前面的老鼠。"}
 };
 var WEATHER_KEYS=["sunny","rain","snow","fog","thunder"];
@@ -1789,16 +1804,22 @@ function curWeather(){ return (typeof G!=="undefined"&&G&&G.weather)||null; }
    融合猫按 WEATHER_FUSION_BASE 继承主形态的天气规则。 */
 var WEATHER_CAT={
  sunny:{paw:{rate:1.15},hajimi:{rate:1.12},archer:{dmg:1.10,range:1.12},sniper:{range:1.15},
-        frost:{dmg:0.85,rate:0.90},octocat:{dmg:0.90}},
+        kite:{dmg:1.15},magnet:{range:1.10},rocket:{crit:0.08},
+        frost:{dmg:0.85,rate:0.90},octocat:{dmg:0.90},coral:{dmg:0.90}},
  rain:{poison:{dmg:1.10,dot:1.20},puffer:{dmg:1.15,rate:1.10},eel:{dmg:1.20},whale:{dmg:1.10},
-       frost:{freeze:0.08},fish:{dmg:0.88},grenade:{dmg:0.85},archer:{dmg:0.90,range:0.90},hajimi:{rate:0.90}},
- snow:{frost:{dmg:1.20,freeze:0.12},laser:{dmg:1.10},sniper:{crit:0.10},
-       paw:{rate:0.90},yarn:{rate:0.88},hajimi:{dmg:0.90},puffer:{dmg:0.90},eel:{rate:0.90}},
- fog:{laser:{dmg:1.10,range:1.10},
+       coral:{dmg:1.15,dot:1.10},
+       frost:{freeze:0.08},fish:{dmg:0.88},grenade:{dmg:0.85},archer:{dmg:0.90,range:0.90},hajimi:{rate:0.90},
+       magnet:{dmg:0.90},rocket:{dmg:0.85},kite:{range:0.90}},
+ snow:{frost:{dmg:1.20,freeze:0.12},laser:{dmg:1.10},sniper:{crit:0.10},medic:{dmg:1.10},
+       paw:{rate:0.90},yarn:{rate:0.88},hajimi:{dmg:0.90},puffer:{dmg:0.90},eel:{rate:0.90},
+       magnet:{rate:0.90},kite:{dmg:0.90}},
+ fog:{laser:{dmg:1.10,range:1.10},magnet:{range:1.10},
       paw:{range:0.88},fish:{range:0.88},yarn:{range:0.88},grenade:{range:0.88},hajimi:{range:0.88},
-      puffer:{range:0.88},octocat:{range:0.88},whale:{range:0.88},frost:{range:0.92},eel:{range:0.92}},
+      puffer:{range:0.88},octocat:{range:0.88},whale:{range:0.88},frost:{range:0.92},eel:{range:0.92},
+      kite:{range:0.88},rocket:{range:0.88},coral:{range:0.88},medic:{range:0.92}},
  thunder:{laser:{dmg:1.20},eel:{dmg:1.20,rate:1.10},frost:{dmg:1.10},whale:{dmg:1.10},archer:{rate:1.12},
-          yarn:{dmg:0.88},hajimi:{rate:0.90}}
+          magnet:{dmg:1.20,rate:1.10},rocket:{dmg:1.10},coral:{dmg:1.10},
+          yarn:{dmg:0.88},hajimi:{rate:0.90},medic:{rate:0.90}}
 };
 var WEATHER_FUSION_BASE={f_pawlaser:"laser",f_aurora:"frost",f_deepsea:"grenade",
   f_toxicfish:"poison",f_glacier:"frost",f_venomsniper:"sniper"};
@@ -2001,9 +2022,33 @@ var ENEMIES={
    counter:"克制：狙击弓箭手防空，蓄力时集火", tip:"夜空特色·彗星鼠（天空）：拖尾俯冲，防空猫提前埋伏！"},
  moon:{name:"月亮鼠", role:"夜空特色 · 喊星尘鼠", color:"#c9b8e8", hp:165, speed:0.78, gold:18, dmg:1, gap:1.4, note:"不停召唤",
    skill:"召唤：每 7 秒挥月亮杖喊出两只星尘鼠", passive:"屋顶夜空特色鼠，拖得越久天上星尘越多",
-   counter:"克制：冰霜冻住打断节奏，激光毒雾集火", tip:"夜空特色·月亮鼠：不停喊星尘鼠，先集火它！"}
+   counter:"克制：冰霜冻住打断节奏，激光毒雾集火", tip:"夜空特色·月亮鼠：不停喊星尘鼠，先集火它！"},
+ thief:{name:"偷钱鼠", role:"周期小冲刺 · 金币多", color:"#e8a90c", hp:78, speed:1.22, gold:22, dmg:1, gap:0.8, note:"抱着钱袋跑",
+   skill:"抱钱跑路：每隔几秒抱紧钱袋加速冲一截", passive:"钱袋沉甸甸，拍扁掉的金币格外多",
+   counter:"克制：毛线冰霜按住它，金币就是你的", tip:"新敌人·偷钱鼠：抱着钱袋周期加速，拍扁金币多！"},
+ shieldbearer:{name:"举盾鼠", role:"木盾护身", color:"#8a6a4a", hp:195, speed:0.74, gold:17, dmg:1, gap:1.25, note:"顶着大木盾",
+   skill:"无", passive:"大木盾先吃伤害，盾碎了才伤得到它；中毒能绕过木盾",
+   counter:"克制：毒雾渗盾，榴弹烟花一炮碎盾", tip:"新敌人·举盾鼠：木盾护身，毒雾能绕过去！"},
+ spitter:{name:"毒囊鼠", role:"死亡毒雾", color:"#57a83d", hp:86, speed:1.0, gold:13, dmg:1, gap:0.9, note:"死了也喷毒",
+   skill:"毒囊爆裂：被拍扁时毒囊炸开，毒晕身边的猫塔 0.9 秒", passive:"背着鼓鼓的毒囊，塔堆里打爆最亏",
+   counter:"克制：激光狙击远处解决，别在塔堆里打爆", tip:"新敌人·毒囊鼠：死了毒雾晕塔，远处解决它！"},
+ bat:{name:"蝙蝠鼠", domain:"air", role:"天空 · 周期隐身", color:"#4a3a6e", hp:72, speed:1.52, gold:14, dmg:1, gap:0.7, note:"又快又会藏", fly:1,
+   skill:"夜幕隐身：现身几秒、融入夜色消失 1.6 秒，循环往复", passive:"算天空：只打陆地的猫够不着；隐身时锁不住，溅射毒雾激光照样扫",
+   counter:"克制：风筝弓箭手防空，激光穿透扫隐身", tip:"新敌人·蝙蝠鼠（天空）：又快还会隐身，防空猫管它！"},
+ cake:{name:"蛋糕鼠", role:"咖啡馆特色 · 死亡分裂", color:"#f6a8c0", hp:125, speed:0.9, gold:14, dmg:1, gap:1.0, note:"切开还有两只",
+   skill:"切蛋糕：被拍扁时从蛋糕里蹦出两只小老鼠", passive:"咖啡馆图池特色鼠，溅射塔守着它死最划算",
+   counter:"克制：鱼骨榴弹溅射连小弟一起端", tip:"咖啡馆特色·蛋糕鼠：死了蹦出两只小鼠，溅射守它！"},
+ gong:{name:"铜锣鼠", role:"老城特色 · 敲锣震塔", color:"#c98d2e", hp:135, speed:0.84, gold:16, dmg:1, gap:1.2, note:"锣声震塔",
+   skill:"敲锣：每 7 秒猛敲铜锣，震晕身边最近的一座猫塔 1.3 秒", passive:"巷口老城特色鼠，塔堆太密容易被轮流震",
+   counter:"克制：章鱼猫喷墨致盲、冰霜冻住，塔别全堆一处", tip:"老城特色·铜锣鼠：敲锣震晕猫塔，塔别堆太密！"},
+ eclipse:{name:"日食鼠", role:"夜空特色 · 暗影护盾", color:"#3a3560", hp:150, speed:0.8, gold:18, dmg:1, gap:1.3, note:"给队友套盾",
+   skill:"暗影庇护：每 7 秒给周围老鼠套一层暗影护盾", passive:"屋顶夜空特色鼠，它活着整队都硬一截",
+   counter:"克制：先点名集火它，中毒绕盾磨血", tip:"夜空特色·日食鼠：给周围套护盾，先打它！"},
+ crab:{name:"螃蟹鼠", domain:"water", role:"水中 · 蟹壳减伤", color:"#e65d4f", hp:215, speed:0.62, gold:19, dmg:2, gap:1.4, note:"横着走甲壳硬",
+   skill:"无", passive:"蟹壳：受到的伤害减 55%，但毒雾和激光穿壳、伤害反而 +50%；漏进店扣 2 血",
+   counter:"克制：珊瑚毒刺、毒雾磨血，物理水猫打它像刮痧", tip:"新敌人·螃蟹鼠（水中）：蟹壳减伤过半，只怕毒和激光！"}
 };
-var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth","bomber","summoner","flyer","roller","burrower","bean","foam","steam","lantern","drum","brick","star","comet","moon","diver","jelly","pirate","octomouse"];
+var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth","bomber","summoner","flyer","roller","burrower","thief","shieldbearer","spitter","bat","bean","foam","steam","cake","lantern","drum","brick","gong","star","comet","moon","eclipse","diver","jelly","pirate","octomouse","crab"];
 
 
 /* ================= 渐进解锁：猫一张张开，老鼠一关关登场 =================
@@ -2011,7 +2056,7 @@ var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth"
    老存档进度直接折算，不倒退）。河豚猫例外：第一次进大水池就报到送。
    老鼠：每张图只出现「登场关 <= 本关」的通用鼠 + 本图池特色鼠，
    不会每张图都把所有老鼠端上来。 */
-var CAT_UNLOCK={paw:0,fish:0,yarn:0,laser:0,frost:0,archer:0,poison:1,puffer:2,grenade:4,sniper:6,hajimi:8,eel:11,octocat:15,whale:20};
+var CAT_UNLOCK={paw:0,fish:0,yarn:0,laser:0,frost:0,archer:0,poison:1,puffer:2,grenade:4,sniper:6,hajimi:8,eel:11,octocat:15,whale:20,magnet:9,banker:13,kite:17,coral:21,rocket:24,medic:27};
 function highestCleared(){ var h=0; for(var i=0;i<progress.stars.length;i++) if(progress.stars[i]>0) h=i+1; return h; }
 function catUnlocked(k){
   var need=CAT_UNLOCK[k]; if(need===undefined) return true;
@@ -2022,10 +2067,10 @@ function catUnlockText(k){
   if(k==="puffer") return "通关第 2 关解锁（进大水池也送）";
   return "通关第 "+CAT_UNLOCK[k]+" 关解锁";
 }
-var ENEMY_UNLOCK={mouse:1,speedy:1,dash:2,armor:3,cheese:3,crow:4,bomber:5,tank:6,flyer:6,stealth:8,summoner:9,roller:10,burrower:12,
- bean:1,foam:4,steam:7,lantern:11,drum:14,brick:17,star:21,comet:24,moon:27,diver:31,jelly:31,pirate:31,octomouse:32};
-var POOL_SPECIALS=[["bean","foam","steam"],["lantern","drum","brick"],["star","comet","moon"],["diver","jelly","pirate","octomouse"]];
-var SPECIAL_POOL={bean:0,foam:0,steam:0,lantern:1,drum:1,brick:1,star:2,comet:2,moon:2,diver:3,jelly:3,pirate:3,octomouse:3};
+var ENEMY_UNLOCK={mouse:1,speedy:1,dash:2,armor:3,cheese:3,crow:4,bomber:5,tank:6,flyer:6,thief:7,stealth:8,summoner:9,roller:10,burrower:12,shieldbearer:13,spitter:16,bat:19,
+ bean:1,foam:4,cake:5,steam:7,lantern:11,drum:14,gong:15,brick:17,star:21,comet:24,eclipse:25,moon:27,diver:31,jelly:31,pirate:31,octomouse:32,crab:32};
+var POOL_SPECIALS=[["bean","foam","steam","cake"],["lantern","drum","brick","gong"],["star","comet","moon","eclipse"],["diver","jelly","pirate","octomouse","crab"]];
+var SPECIAL_POOL={bean:0,foam:0,steam:0,cake:0,lantern:1,drum:1,brick:1,gong:1,star:2,comet:2,moon:2,eclipse:2,diver:3,jelly:3,pirate:3,octomouse:3,crab:3};
 function enemyAllowedAt(type,mapIdx){
   if(isBossType(type)) return true;
   var pool=MAPS[mapIdx].pool;
@@ -2326,10 +2371,10 @@ HAND_TABLES[32]=[ /* 深池漩涡 12 波 */
  [["flyer",6],["diver",8],["cheese",1]],
  [["armor",3],["octomouse",1],["tank",2]],
  [["stealth",7],["jelly",8],["crow",7]],
- [["pirate",4],["roller",3],["summoner",2],["speedy",8]],
+ [["pirate",4],["crab",2],["summoner",2],["speedy",8]],
  [["flyer",9],["diver",9],["bomber",6]],
  [["octomouse",2],["armor",3],["cheese",2],["mouse",10]],
- [["tank",3],["roller",3],["pirate",5],["jelly",8],["dash",7]],
+ [["tank",3],["crab",3],["pirate",5],["jelly",8],["dash",7]],
  [["flyer",9],["stealth",7],["octomouse",2],["diver",8]],
  [["jelly",6],["mouse",9],["boss_octoking",1],["flyer",7],["pirate",3]]];
 var WAVE_TABLES=null;
@@ -2366,11 +2411,11 @@ function genWaveTable(map,idx){
     if(fin) scale*=0.74; else if(w===map.waves-1) scale*=1.02;
     var wave=picked.map(function(k){
       var n=Math.max(1,Math.round(ENEMY_BASE_COUNT[k]*scale*(0.88+rng()*0.24)));
-      if(k==="cheese"||k==="summoner"||k==="lantern"||k==="drum"||k==="moon") n=Math.min(3,n);
+      if(k==="cheese"||k==="summoner"||k==="lantern"||k==="drum"||k==="moon"||k==="gong"||k==="eclipse"||k==="crab") n=Math.min(3,n);
       if(k==="tank") n=Math.min(fin?2:w<12?3:5,n);   /* Boss 波难在鼠王，护卫别再叠一排肉盾 */
       if(k==="armor"||k==="brick") n=Math.min(fin?3:w<12?4:6,n);
       if(k==="roller") n=Math.min(fin?3:5,n);   /* 滚动鼠一滚一串太无解，封顶 */
-      if(k==="steam"||k==="foam") n=Math.min(4,n);
+      if(k==="steam"||k==="foam"||k==="cake"||k==="shieldbearer") n=Math.min(4,n);
       return [k,n];
     });
     if(fin) wave.splice(2,0,[BOSS_KEYS[idx],1]);
@@ -2637,7 +2682,12 @@ var CAT_LOOK={
  zhima:{fur:"#4a4658",dark:"#2e2a3a",belly:"#8d87a3",cushion:"#c22f3d",cushion2:"#941c28"},
  naigai:{fur:"#d9a878",dark:"#b07a4a",belly:"#fff3e0",cushion:"#f28bb4",cushion2:"#d96a95"},
  archer:{fur:"#b08968",dark:"#6e4a2b",belly:"#f3e2c8",cushion:"#2e7d55",cushion2:"#22603f"},
- hajimi:{fur:"#fff1d6",dark:"#e8913f",belly:"#ffffff",cushion:"#f28bb4",cushion2:"#d96a95"}
+ hajimi:{fur:"#fff1d6",dark:"#e8913f",belly:"#ffffff",cushion:"#f28bb4",cushion2:"#d96a95"},
+ magnet:{fur:"#b9c4d4",dark:"#66738c",belly:"#eef3fa",cushion:"#c2432f",cushion2:"#9c3324"},
+ banker:{fur:"#ffd98a",dark:"#d99a2b",belly:"#fff6dd",cushion:"#c22f3d",cushion2:"#941c28"},
+ kite:{fur:"#f3e7d7",dark:"#8a6a4a",belly:"#fffaf2",cushion:"#3fae8c",cushion2:"#2e8268"},
+ rocket:{fur:"#4a4658",dark:"#2e2a3a",belly:"#8d87a3",cushion:"#7a3fc0",cushion2:"#5c2e96"},
+ medic:{fur:"#fff6ea",dark:"#d9b8a8",belly:"#ffffff",cushion:"#f28bb4",cushion2:"#d96a95"}
 };
 
 
@@ -2712,6 +2762,17 @@ function drawWaterCat(c,x,y,size,type,level,t,recoil){
     [[-18,-8],[16,-14],[20,6]].forEach(function(q){circ(c,q[0],q[1],3.6,"#e06a9c")});
     catFace(c,"#f28bb4","#d96a95","#4a1030",0);
     circ(c,-30,-18,7,"#3a2a4a"); circ(c,-33,-21,2.2,"rgba(255,255,255,.7)");
+  }else if(type==="coral"){
+    for(var cb=0;cb<7;cb++){ var cx2=-27+cb*9, ch=20+((cb*37)%18);
+      c.strokeStyle=cb%2?"#f2604c":"#e65d4f"; c.lineWidth=7; c.lineCap="round";
+      c.beginPath(); c.moveTo(cx2,30); c.quadraticCurveTo(cx2+Math.sin(t*3+cb)*4,30-ch*0.6,cx2+Math.sin(t*3+cb*1.4)*6,30-ch); c.stroke();
+      circ(c,cx2+Math.sin(t*3+cb*1.4)*6,30-ch,4.4,"#ffb3a0"); }
+    ell(c,0,16,26,18,"#f28b7a"); ell(c,0,21,16,11,"#ffe0d6");
+    catFace(c,"#f7a08c","#d96a52","#5c2418",-4);
+    [[-14,-30],[0,-38],[14,-30]].forEach(function(q,i){
+      c.strokeStyle="#f2604c"; c.lineWidth=5; c.lineCap="round";
+      c.beginPath(); c.moveTo(q[0]*0.5,-24); c.lineTo(q[0],q[1]+Math.sin(t*4+i)*2); c.stroke();
+      circ(c,q[0],q[1]+Math.sin(t*4+i)*2,4,"#ffb3a0"); });
   }else{ /* whale */
     for(var d=0;d<9;d++){ var ph=(t*1.4+d/9)%1, dx=(d%3-1)*13*ph+Math.sin(d*7)*3;
       circ(c,dx,-38-ph*26+ph*ph*20,3.4-ph*1.2,"rgba(189,234,255,"+(1-ph*.5)+")"); }
@@ -2798,6 +2859,19 @@ function drawWaterEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
     for(var b2=0;b2<6;b2++){ var ph2=(t*.9+b2/6)%1;
       c.save(); c.globalAlpha=1-ph2*.6; c.beginPath();
       c.arc(-34+(b2%3)*32,20-ph2*46,4+ph2*3,0,7); c.strokeStyle="#eafaff"; c.lineWidth=2.4; c.stroke(); c.restore(); }
+  }else if(type==="crab"){
+    [-1,1].forEach(function(s){
+      for(var lg=0;lg<3;lg++){ c.strokeStyle="#c2432f"; c.lineWidth=5.5; c.lineCap="round";
+        c.beginPath(); c.moveTo(s*22,12+lg*7); c.quadraticCurveTo(s*38,8+lg*8,s*42,22+lg*6+Math.sin(t*8+lg)*3); c.stroke(); }
+      c.save(); c.translate(s*34,-16+Math.sin(t*5+s)*3); c.rotate(s*0.4);
+      circ(c,0,0,13,"#e65d4f"); circ(c,s*7,-8,8,"#f28b7a");
+      c.beginPath(); c.moveTo(s*2,-6); c.lineTo(s*16,-16); c.lineTo(s*8,-2); c.closePath(); c.fillStyle="#c2432f"; c.fill();
+      c.restore(); });
+    ell(c,0,10,32,22,"#e65d4f"); ell(c,0,16,21,13,"#ffb3a0");
+    c.strokeStyle="rgba(148,44,32,.55)"; c.lineWidth=2.6;
+    [-16,0,16].forEach(function(o){ c.beginPath(); c.moveTo(o,-8); c.quadraticCurveTo(o+4,10,o,28); c.stroke(); });
+    mouseFace(c,"#f28b7a",-6,true);
+    [-1,1].forEach(function(s){ line(c,s*9,-24,s*13,-38,"#c2432f",3.4); circ(c,s*13,-40,5,"#fff"); circ(c,s*13,-40,2.6,"#1d1830"); });
   }else{ /* octomouse / 章鱼鼠皇 */
     var main=boss?"#7a3fa0":"#9a5fc0", dk=boss?"#5c2e7d":"#7a3fa0";
     for(var k2=0;k2<8;k2++){ var tx2=-36+k2*10.3, w2=Math.sin(t*3.6+k2*1.3)*6;
@@ -3437,6 +3511,79 @@ function drawCat(c,x,y,size,type,level,t,recoil){
     c.fillStyle="#eafaff"; c.fill();
     c.restore();
     circ(c,18,4,6.5,L.fur); circ(c,8-pull*0.5,0,5.5,L.fur);
+  }
+  if(type==="magnet"){
+    c.save(); c.translate(26,6-recoil*4); c.rotate(0.25+Math.sin(t*3)*0.08);
+    c.beginPath(); c.arc(0,0,17,Math.PI*0.95,Math.PI*2.05); c.lineTo(17,14); c.lineTo(7,14);
+    c.lineTo(7,2); c.arc(0,2,7,0,Math.PI,true); c.lineTo(-7,14); c.lineTo(-17,14); c.closePath();
+    c.fillStyle="#c2432f"; c.fill();
+    rrect(c,-17,8,10,9,2,"#c9ccd6"); rrect(c,7,8,10,9,2,"#c9ccd6");
+    c.restore();
+    [-1,1].forEach(function(s){ c.save(); c.globalAlpha=0.6+0.3*Math.sin(t*5+s);
+      c.strokeStyle="#f28b7a"; c.lineWidth=2.6;
+      c.beginPath(); c.arc(26,2,24+s*7,Math.PI*1.15,Math.PI*1.85); c.stroke(); c.restore(); });
+    ell(c,-20,9,6,9,L.fur);
+  }
+  if(type==="banker"){
+    ell(c,0,14,17,15,"#fff6dd");
+    circ(c,0,12,8,"#ffd166"); c.strokeStyle="#e08e00"; c.lineWidth=2.4;
+    c.beginPath(); c.arc(0,12,8,0,7); c.stroke();
+    c.fillStyle="#b96f00"; c.font="900 11px sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText("¥",0,12.5);
+    c.strokeStyle="#c22f3d"; c.lineWidth=6; c.lineCap="round";
+    c.beginPath(); c.arc(0,-3,14,0.3,Math.PI-0.3); c.stroke();
+    circ(c,0,5,5,"#ffd166"); circ(c,-1.4,3.4,1.6,"#fff3c9");
+    c.save(); c.translate(24,-6-recoil*5); c.rotate(Math.sin(t*6)*0.24);
+    ell(c,-8,10,6,10,L.fur);
+    c.beginPath(); c.arc(0,0,11,Math.PI,0); c.quadraticCurveTo(11,10,15,13); c.lineTo(-15,13);
+    c.quadraticCurveTo(-11,10,-11,0); c.closePath(); c.fillStyle="#ffd166"; c.fill();
+    c.strokeStyle="#e08e00"; c.lineWidth=2.4; c.stroke();
+    circ(c,0,16,3.6,"#e08e00"); c.restore();
+    ell(c,-20,9,6,9,L.fur);
+  }
+  if(type==="kite"){
+    c.save(); c.translate(30,-34+Math.sin(t*3.4)*5); c.rotate(0.3+Math.sin(t*2.6)*0.14);
+    c.beginPath(); c.moveTo(0,-24); c.lineTo(17,0); c.lineTo(0,28); c.lineTo(-17,0); c.closePath();
+    c.fillStyle="#3fae8c"; c.fill();
+    c.beginPath(); c.moveTo(0,-24); c.lineTo(17,0); c.lineTo(0,0); c.closePath(); c.fillStyle="#ffd166"; c.fill();
+    c.beginPath(); c.moveTo(0,28); c.lineTo(-17,0); c.lineTo(0,0); c.closePath(); c.fillStyle="#f2604c"; c.fill();
+    line(c,0,-24,0,28,"rgba(44,33,64,.5)",2); line(c,-17,0,17,0,"rgba(44,33,64,.5)",2);
+    c.restore();
+    c.beginPath(); c.moveTo(18,8); c.quadraticCurveTo(34,-8,30,-12+Math.sin(t*3.4)*5);
+    c.strokeStyle="rgba(90,80,100,.8)"; c.lineWidth=1.8; c.stroke();
+    [[36,-2],[40,12],[36,26]].forEach(function(q,i){
+      c.save(); c.translate(q[0],q[1]+Math.sin(t*4+i)*3); c.rotate(0.6);
+      c.beginPath(); c.moveTo(-7,0); c.lineTo(0,-4); c.lineTo(7,0); c.lineTo(0,4); c.closePath();
+      c.fillStyle=i%2?"#ffd166":"#f2604c"; c.fill(); c.restore(); });
+    circ(c,18,8,6.5,L.fur); ell(c,-20,9,6,9,L.fur);
+  }
+  if(type==="rocket"){
+    c.save(); c.translate(24,16); c.rotate(0.55-recoil*0.12);
+    rrect(c,-10,-38,20,44,8,"#7a3fc0");
+    rrect(c,-10,-38,20,10,5,"#5c2e96");
+    ell(c,0,-38,10,5,"#2e1e4a");
+    [[-5,-22],[5,-14],[-3,-6]].forEach(function(q){circ(c,q[0],q[1],3,"#ffd166")});
+    c.restore();
+    line(c,8,32,20,20,"#4a3a5c",4); line(c,38,32,28,20,"#4a3a5c",4);
+    c.save(); c.translate(-24,-24+Math.sin(t*5)*3);
+    for(var fi2=0;fi2<8;fi2++){ var fa3=fi2/8*6.28;
+      line(c,Math.cos(fa3)*4,Math.sin(fa3)*4,Math.cos(fa3)*13,Math.sin(fa3)*13,fi2%2?"#ffd166":"#f6a8c0",2.6);
+      circ(c,Math.cos(fa3)*14,Math.sin(fa3)*14,2.4,fi2%2?"#ffd166":"#f6a8c0"); }
+    c.restore();
+    ell(c,-19,9,6,9,L.fur);
+  }
+  if(type==="medic"){
+    c.save(); c.beginPath(); c.arc(0,-14,23.5,0,7); c.clip();
+    rrect(c,-24,-40,48,15,6,"#ffffff"); c.restore();
+    rrect(c,-3,-38,6,11,2,"#f2604c"); rrect(c,-6,-35,12,5,2,"#f2604c");
+    c.save(); c.translate(25,10-recoil*4); c.rotate(0.14);
+    rrect(c,-9,-16,18,30,7,"rgba(255,246,234,.96)");
+    c.strokeStyle="#e8c8b8"; c.lineWidth=2.2; rrect(c,-9,-16,18,30,7,null); c.stroke();
+    rrect(c,-9,0,18,14,6,"#fff0dd");
+    c.beginPath(); c.moveTo(-5,-16); c.quadraticCurveTo(0,-27,5,-16); c.closePath(); c.fillStyle="#f6a8b8"; c.fill();
+    rrect(c,-10,-18,20,5,2.5,"#f28bb4");
+    [4,9].forEach(function(yy){ line(c,-6,yy,2,yy,"#e8b8a8",2); });
+    c.restore();
+    circ(c,17,12,6,L.fur); ell(c,-20,9,6,9,L.fur);
   }
   if(!isHero&&level>=3){
     c.save(); c.translate(0,-40); c.rotate(Math.sin(t*2.4)*0.06);
@@ -4218,15 +4365,15 @@ function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
   e=e||{};
   var bossDef=(ENEMIES[type]&&ENEMIES[type].boss)?ENEMIES[type]:null;
   if(bossDef&&bossDef.final&&bossDef.final!=="pool"){ drawFinalBoss(c,x,y,size,bossDef.final,t,flip,flash,frozen,slowed,poisoned,e); return; }
-  if(["diver","jelly","pirate","octomouse","boss_pool","boss_dock2","boss_octoking"].indexOf(type)>=0){
+  if(["diver","jelly","pirate","octomouse","crab","boss_pool","boss_dock2","boss_octoking"].indexOf(type)>=0){
     drawWaterEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e); return; }
   if(type==="roller"){ drawRoller(c,x,y,size,t,flip,flash,frozen,slowed,poisoned,e); return; }
   if(type==="burrower"){ drawBurrower(c,x,y,size,t,flip,flash,frozen,slowed,poisoned,e); return; }
   if(bossDef&&bossDef.art) type=bossDef.art; /* 普通鼠王共用三套王袍，毛色披风各不同 */
-  var alt=type==="flyer"?(e.alt!==undefined?e.alt:40):0; /* 飞鼠离地高度（图鉴里压低些） */
+  var alt=(type==="flyer"||type==="bat")?(e.alt!==undefined?e.alt:40):0; /* 飞鼠离地高度（图鉴里压低些） */
   c.save(); c.translate(x,y); c.scale((flip?-1:1)*size/80,size/80);
   var step=Math.sin(t*11+x*0.2);
-  ell(c,0,34,type==="flyer"?18:26,type==="flyer"?5:7,"rgba(30,20,52,"+(type==="flyer"?".16":".22")+")");
+  ell(c,0,34,(type==="flyer"||type==="bat")?18:26,(type==="flyer"||type==="bat")?5:7,"rgba(30,20,52,"+((type==="flyer"||type==="bat")?".16":".22")+")");
   if(e.hidden) c.globalAlpha=0.16;
   if(type==="crow"){
     var fy=-8+Math.sin(t*6+x*0.1)*4; c.translate(0,fy);
@@ -4251,11 +4398,11 @@ function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
     var boss=isBossType(type);
     var big=(type==="tank"||boss);
     var FUR={speedy:"#c08a5e",tank:"#7d8496",dash:"#b9c4c9",armor:"#8d97a8",cheese:"#d8c3a5",
-      stealth:"#6e6390",bomber:"#a89a8c",summoner:"#9a8ab0",flyer:"#c4a184",bean:"#8a6a4a",foam:"#e8dcc8",steam:"#b8c4cc",lantern:"#c98a6a",drum:"#b07a5a",brick:"#a87a62",star:"#8a7ab8",comet:"#d8a86a",moon:"#c9b8e8",
+      stealth:"#6e6390",bomber:"#a89a8c",summoner:"#9a8ab0",flyer:"#c4a184",thief:"#c9a86a",shieldbearer:"#9a8a72",spitter:"#8ab86a",bat:"#5b548c",bean:"#8a6a4a",foam:"#e8dcc8",steam:"#b8c4cc",cake:"#f2c8d8",lantern:"#c98a6a",drum:"#b07a5a",brick:"#a87a62",gong:"#b08a5a",star:"#8a7ab8",comet:"#d8a86a",moon:"#c9b8e8",eclipse:"#6a6390",
       boss1:"#a8b8a0",boss2:"#8c7a6e",boss3:"#71659c"};
     var fur=(bossDef&&bossDef.fur)||FUR[type]||"#a8adba";
     var belly=(type==="speedy"||type==="flyer"||type==="cheese")?"#f4e2c8":type==="boss3"?"#a99bc9":"#dfe3ee";
-    c.translate(0,-alt+(type==="flyer"?Math.sin(t*7+x*0.1)*4:Math.abs(step)*-2.4));
+    c.translate(0,-alt+((type==="flyer"||type==="bat")?Math.sin(t*7+x*0.1)*4:Math.abs(step)*-2.4));
     /* 蓄力蹲下 / 冲刺前倾 */
     if(e.state==="warn"&&(type==="dash"||type==="boss2")){ c.translate(0,7); c.scale(1.08,0.86); }
     if(e.state==="sprint"||e.state==="charge"){
@@ -4294,6 +4441,22 @@ function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
           c.closePath(); c.fill(); c.restore();
         });
       }
+    }
+    /* 蝙蝠鼠翼膜 */
+    if(type==="bat"){
+      [-1,1].forEach(function(s){
+        c.save(); c.translate(s*8,-4); c.rotate(s*(-0.2+Math.sin(t*17)*0.5));
+        c.beginPath(); c.moveTo(0,-6);
+        c.quadraticCurveTo(s*32,-30,s*50,-22);
+        c.quadraticCurveTo(s*40,-12,s*44,-4);
+        c.quadraticCurveTo(s*34,-6,s*34,4);
+        c.quadraticCurveTo(s*22,0,s*20,10);
+        c.quadraticCurveTo(s*10,4,0,10); c.closePath();
+        c.fillStyle="#4a3a6e"; c.fill();
+        c.strokeStyle="#33285c"; c.lineWidth=2.6; c.lineCap="round";
+        line(c,0,-4,s*48,-21,"#33285c",2.8); line(c,s*4,0,s*42,-4,"#33285c",2.2);
+        c.restore();
+      });
     }
     /* 飞鼠翼膜 */
     if(type==="flyer"){
@@ -4383,7 +4546,7 @@ function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
     /* arms */
     ell(c,-(big?26:20),10+step*3,5.5,9,fur); ell(c,(big?26:20),10-step*3,5.5,9,fur);
 
-    var BADGE={bean:"豆",foam:"泡",steam:"汽",lantern:"灯",drum:"鼓",brick:"砖",star:"星",comet:"彗",moon:"月"};
+    var BADGE={bean:"豆",foam:"泡",steam:"汽",cake:"糕",lantern:"灯",drum:"鼓",brick:"砖",gong:"锣",star:"星",comet:"彗",moon:"月",eclipse:"食"};
     if(BADGE[type]){ circ(c,0,-38,13,ENEMIES[type].color); c.fillStyle="#fff"; c.font="bold 15px sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(BADGE[type],0,-37); }
     if(type==="speedy"){
       c.save(); c.beginPath(); c.arc(0,-13,19.5,Math.PI*1.08,Math.PI*1.92); c.lineTo(0,-13); c.closePath(); c.clip();
@@ -4557,6 +4720,62 @@ function drawEnemy(c,x,y,size,type,t,flip,flash,frozen,slowed,poisoned,e){
       circ(c,0,12,5,"#ffd166"); c.fillStyle="#b96f00";
       c.font="900 8px sans-serif"; c.textAlign="center"; c.textBaseline="middle";
       c.fillText("✈",0,12.5);
+    }
+    if(type==="thief"){
+      c.save(); c.translate(-26,8+step*2); c.rotate(-0.15);
+      ell(c,0,6,15,17,"#c98d2e"); ell(c,0,10,10,11,"#e8b44d");
+      rrect(c,-6,-14,12,7,3,"#8a5a2b"); circ(c,0,-10,4,"#ffd166");
+      c.fillStyle="#8a5a00"; c.font="900 15px sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText("¥",0,7);
+      c.restore();
+      c.save(); c.beginPath(); c.arc(0,-13,19.5,0,7); c.clip(); rrect(c,-22,-28,44,7,3,"#33303e"); c.restore();
+    }
+    if(type==="shieldbearer"){
+      c.save(); c.translate(24,10);
+      c.beginPath(); c.moveTo(0,-26); c.lineTo(17,-20); c.lineTo(17,8); c.quadraticCurveTo(17,24,0,30);
+      c.quadraticCurveTo(-17,24,-17,8); c.lineTo(-17,-20); c.closePath();
+      c.fillStyle="#a87a4a"; c.fill(); c.strokeStyle="#6e4a2b"; c.lineWidth=3.4; c.stroke();
+      line(c,0,-24,0,27,"#6e4a2b",3); line(c,-15,-6,15,-6,"#6e4a2b",2.6);
+      circ(c,0,4,7,"#c9ccd6"); circ(c,0,4,3.6,"#8d99b0");
+      c.restore();
+    }
+    if(type==="spitter"){
+      c.save(); c.translate(-24,2); var pulse=1+Math.sin(t*6)*0.08; c.scale(pulse,pulse);
+      ell(c,0,4,15,18,"#57a83d"); ell(c,-4,-2,8,10,"#8ad86a");
+      [[-6,10],[5,14],[2,2]].forEach(function(q){circ(c,q[0],q[1],3.6,"#3d7a2b")});
+      rrect(c,-5,-18,10,7,3,"#3d7a2b"); c.restore();
+    }
+    if(type==="bat"){
+      [-1,1].forEach(function(s){
+        c.beginPath(); c.moveTo(s*9,-28); c.lineTo(s*17,-48); c.lineTo(s*21,-26); c.closePath();
+        c.fillStyle="#4a3a6e"; c.fill();
+        c.beginPath(); c.moveTo(s*12,-30); c.lineTo(s*16,-42); c.lineTo(s*18,-28); c.closePath();
+        c.fillStyle="#f6a8c0"; c.fill(); });
+      c.beginPath(); c.moveTo(-6,-1); c.lineTo(-3,6); c.lineTo(0,-1); c.closePath(); c.fillStyle="#fff"; c.fill();
+      c.beginPath(); c.moveTo(1,-1); c.lineTo(4,6); c.lineTo(7,-1); c.closePath(); c.fillStyle="#fff"; c.fill();
+    }
+    if(type==="cake"){
+      c.save(); c.translate(0,-34);
+      rrect(c,-19,-2,38,13,5,"#fff3df"); rrect(c,-19,4,38,7,3,"#f6a8c0");
+      [[-13,2],[-4,5],[6,2],[14,5]].forEach(function(q){ell(c,q[0],q[1]+5,3.4,5,"#f6a8c0")});
+      circ(c,0,-8,6,"#e03a4c"); circ(c,-2,-10,2,"#ffb3ba");
+      c.beginPath(); c.moveTo(0,-13); c.quadraticCurveTo(5,-20,10,-20);
+      c.strokeStyle="#5c7a3a"; c.lineWidth=2.4; c.stroke(); c.restore();
+    }
+    if(type==="gong"){
+      c.save(); c.translate(28,8); c.rotate(Math.sin(t*5)*0.06);
+      circ(c,0,0,19,"#d9a441"); circ(c,0,0,14,"#e8b44d"); circ(c,0,0,7,"#c98d2e");
+      c.strokeStyle="#9c6f1f"; c.lineWidth=2.6; c.beginPath(); c.arc(0,0,19,0,7); c.stroke();
+      c.restore();
+      line(c,-22,-2,-34,-18,"#8a5a2b",4); circ(c,-35,-20,6,"#e65d4f");
+    }
+    if(type==="eclipse"){
+      c.save(); c.translate(0,-42);
+      c.save(); c.shadowColor="#ffd166"; c.shadowBlur=13; circ(c,0,0,15,"#ffd166"); c.restore();
+      circ(c,6,-3,13,"#3a3560");
+      c.restore();
+      c.beginPath(); c.moveTo(-15,0); c.lineTo(15,0); c.lineTo(18,28); c.lineTo(-18,28);
+      c.closePath(); c.fillStyle="#33285c"; c.fill();
+      circ(c,0,12,6,"#ffd166"); circ(c,2.4,10.6,5,"#33285c");
     }
     if(boss){
       /* 王袍腰带 + 勋章 */
@@ -5770,6 +5989,12 @@ var SND={
       SND._hn=((SND._hn||0)+1)%hn.length; var hf=hn[SND._hn];
       tone(hf,hf*1.012,0.24,"sine",0.075); tone(hf*2,hf*2.02,0.16,"sine",0.028,0.01);
       tone(hf*0.5,hf*0.5,0.18,"triangle",0.035); }
+    else if(k==="magnet"){ tone(320,180,0.16,"sawtooth",0.04); tone(640,360,0.12,"sine",0.04,0.03); }
+    else if(k==="banker"){ tone(1560,1560,0.07,"square",0.03); tone(2090,2090,0.1,"square",0.026,0.06); }
+    else if(k==="kite"){ noiseBurst(0.12,0.045,2400); tone(880,1320,0.12,"sine",0.04); }
+    else if(k==="coral"){ tone(420,240,0.14,"sine",0.055); noiseBurst(0.08,0.04,900,0.02); }
+    else if(k==="rocket"){ tone(180,900,0.3,"sawtooth",0.045); noiseBurst(0.14,0.06,1600,0.18); }
+    else if(k==="medic"){ tone(660,880,0.12,"sine",0.045); tone(990,1320,0.1,"sine",0.03,0.07); }
     else if(k==="yukino") tone(2100,2900,0.1,"sine",0.04);
     else if(k==="zhima") tone(1700,900,0.05,"square",0.02);
     else if(k==="pudding") tone(1560,1560,0.07,"square",0.028);
@@ -6036,7 +6261,7 @@ function seededRng(n){
 function hashStr(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
 
 /* ---- 生成波次（无尽 / 每日共用，种子决定、预览即实况） ---- */
-var ENEMY_BASE_COUNT={mouse:11,speedy:8,dash:7,crow:7,tank:3,armor:4,cheese:2,stealth:7,bomber:6,summoner:2,flyer:7,roller:4,bean:7,foam:5,steam:5,lantern:2,drum:2,brick:4,star:7,comet:6,moon:2,diver:7,jelly:6,pirate:3,octomouse:2};
+var ENEMY_BASE_COUNT={mouse:11,speedy:8,dash:7,crow:7,tank:3,armor:4,cheese:2,stealth:7,bomber:6,summoner:2,flyer:7,roller:4,thief:5,shieldbearer:4,spitter:5,bat:6,bean:7,foam:5,steam:5,cake:4,lantern:2,drum:2,brick:4,gong:3,star:7,comet:6,moon:2,eclipse:2,diver:7,jelly:6,pirate:3,octomouse:2,crab:3};
 function enemyPool(w){
   var pool=["mouse","speedy"];
   if(w>=3) pool.push("dash","crow");
@@ -6044,6 +6269,9 @@ function enemyPool(w){
   if(w>=5) pool.push("armor","flyer","tank");
   if(w>=6) pool.push("stealth");
   if(w>=7) pool.push("summoner","roller"); /* 滚动鼠波次中后期才混进来（遁地鼠不走波次表，随机偷袭） */
+  if(w>=6) pool.push("thief");
+  if(w>=7) pool.push("shieldbearer");
+  if(w>=8) pool.push("spitter","bat");
   return pool;
 }
 function genRecipe(w,rng,countScale,bossType){
@@ -6061,7 +6289,8 @@ function genRecipe(w,rng,countScale,bossType){
   var scale=(0.72+Math.min(0.95,w*0.055))*(countScale||1);
   var out=picked.map(function(k){
     var n=Math.max(1,Math.round(ENEMY_BASE_COUNT[k]*scale*(0.85+rng()*0.35)));
-    if(k==="cheese"||k==="summoner") n=Math.min(4,n);
+    if(k==="cheese"||k==="summoner"||k==="gong"||k==="eclipse"||k==="crab") n=Math.min(3,n);
+    if(k==="cake"||k==="shieldbearer") n=Math.min(4,n);
     if(k==="roller") n=Math.min(6,n);
     return [k,n];
   });
@@ -8073,6 +8302,10 @@ function spawn(type,opts){
   else if(type==="star") e.skillT=3.2+Math.random()*1.4;
   else if(type==="comet") e.skillT=2.2+Math.random()*1.4;
   else if(type==="moon") e.skillT=4.5+Math.random()*1.5;
+  else if(type==="thief") e.skillT=2.2+Math.random()*1.4;
+  else if(type==="bat") e.skillT=3.0+Math.random()*1.2;
+  else if(type==="gong") e.skillT=3.5+Math.random()*2;
+  else if(type==="eclipse") e.skillT=3.0+Math.random()*1.5;
   else if(b.boss){
     if(b.arch==="charge"){ e.skillT=8; e.skillT2=3.5; }
     else if(b.arch==="shadow"){ e.skillT=6.5; e.skillT2=10; }
@@ -8083,6 +8316,7 @@ function spawn(type,opts){
      没水路的图（无尽轮到水鼠王）水域降为陆地，不许出现打不到的怪 */
   if(type==="pirate") e.shield=e.maxHp*0.38; /* 船就是护盾 */
   if(type==="foam") e.shield=e.maxHp*0.42; /* 奶泡护盾 */
+  if(type==="shieldbearer") e.shield=e.maxHp*0.38; /* 木盾护身 */
   /* 精英词缀：第 4 波起混进来，越往后的关/波次/无尽深处越多，后期双词缀。
      硬是真硬，但金币 2.6 倍、必掉收集物，打扁就是赚。 */
   if(!b.boss&&!opts.summoned&&!opts.noElite&&G.wave>=4){
@@ -8635,11 +8869,28 @@ function updateEnemySkills(e,dt){
       if(healedAny){ SND.healSoft();
         G.parts.push({x:e.x,y:e.y+18,vx:0,vy:0,life:0.5,age:0,color:"#57c96b",kind:"ring",r:R,rot:0}); }
     }
-  }else if(type==="stealth"||type==="star"){
+  }else if(type==="thief"){
+    e.skillT-=dt;
+    if(e.skillT<=0){ e.skillT=3.6+Math.random()*1.2; e.hasteUntil=G.time+1.3;
+      addFloat(e.x,e.y-56,"抱钱跑！","#b96f00",18); burst(e.x,e.y+16,"#ffd166",7,"star"); SND.coin&&SND.coin(); }
+  }else if(type==="eclipse"){
+    e.skillT-=dt;
+    if(e.skillT<=0){
+      e.skillT=7/(e.pwr||1);
+      var R3=2.0*TILE, shielded=0;
+      G.enemies.forEach(function(a){
+        if(a===e||a.hp<=0||isBossType(a.type)||dist2(e.x,e.y,a.x,a.y)>R3*R3) return;
+        a.shield=Math.min(a.maxHp*0.45,(a.shield||0)+a.maxHp*0.16); shielded++;
+        burst(a.x,ecy(a)-16,"#8a7ab8",5,"spark");
+      });
+      if(shielded){ addFloat(e.x,e.y-64,"暗影庇护！","#57487e",19);
+        G.parts.push({x:e.x,y:e.y+18,vx:0,vy:0,life:0.5,age:0,color:"#57487e",kind:"ring",r:R3,rot:0}); SND.bossShield&&SND.bossShield(); }
+    }
+  }else if(type==="stealth"||type==="star"||type==="bat"){
     e.skillT-=dt;
     if(e.skillT<=0){
       e.hidden=!e.hidden;
-      e.skillT=curWeather()==="fog"?(e.hidden?3.1:2.7):(e.hidden?2.0:3.6); /* 雾天隐身更久 */
+      e.skillT=type==="bat"?(e.hidden?1.6:3.2):curWeather()==="fog"?(e.hidden?3.1:2.7):(e.hidden?2.0:3.6); /* 雾天隐身更久，蝙蝠藏得短 */
       burst(e.x,e.y-10,"#6a4fc0",10,"puff"); SND.stealth(e.hidden);
     }
   }else if(type==="summoner"){
@@ -8652,20 +8903,20 @@ function updateEnemySkills(e,dt){
       burst(e.x,e.y+10,"#bdeaff",10,"puff"); SND.dive(e.hidden);
       if(e.hidden) addFloat(e.x,e.y-40,"潜下去了","#1d7fb8",17);
     }
-  }else if(type==="jelly"){
+  }else if(type==="jelly"||type==="steam"||type==="gong"){
     e.skillT-=dt;
     if(e.skillT<=0){
-      e.skillT=type==="steam"?6.5:6;
+      e.skillT=type==="steam"?6.5:type==="gong"?7:6;
       var near=null,nd=Math.pow(2.2*TILE,2);
       G.towers.forEach(function(t){
         var d2=dist2((t.x+0.5)*TILE,(t.y+0.5)*TILE,e.x,e.y);
         if(d2<nd){ nd=d2; near=t; }
       });
       if(near){
-        near.stunUntil=Math.max(near.stunUntil||-1,G.time+(type==="steam"?1.2:1.0));
+        near.stunUntil=Math.max(near.stunUntil||-1,G.time+(type==="steam"?1.2:type==="gong"?1.3:1.0));
         G.beams.push({x1:e.x,y1:e.y-14,x2:(near.x+0.5)*TILE,y2:(near.y+0.5)*TILE-18,age:0,life:0.26,kind:"bolt"});
         burst((near.x+0.5)*TILE,(near.y+0.5)*TILE-18,"#cdbcf5",10,"spark");
-        addFloat(e.x,e.y-56,type==="steam"?"喷汽！":"放电！",type==="steam"?"#5c7a8a":"#7a3fa0",19); SND.zap();
+        addFloat(e.x,e.y-56,type==="steam"?"喷汽！":type==="gong"?"敲锣！":"放电！",type==="steam"?"#5c7a8a":type==="gong"?"#9c6f1f":"#7a3fa0",19); SND.zap();
       }
     }
   }else if(type==="octomouse"||type==="moon"){
@@ -8722,7 +8973,7 @@ function damage(e,amount,src){
   }
   if(isBossType(e.type)&&G.mods) amount*=G.mods.bossDmg;
   if(e.type==="bean"&&src!=="dot") e.hasteUntil=G.time+1.6; /* 咖啡因：挨打就亢奋 */
-  if(e.type==="armor"||e.type==="brick"){ /* 铁甲/砖墙：减伤 55%，毒/激光穿甲 +50% */
+  if(e.type==="armor"||e.type==="brick"||e.type==="crab"){ /* 铁甲/砖墙/蟹壳：减伤 55%，毒/激光穿甲 +50% */
     if(src==="poison"||src==="dot"||src==="laser") amount*=1.5;
     else{
       amount*=(curWeather()==="snow"?0.32:0.45); /* 雪天冰甲：物理再打折，毒/激光照样穿 */
@@ -8809,6 +9060,22 @@ function kill(e,src){
     }
     if(stunned) addFloat(e.x,e.y-66,"炸晕了 "+stunned+" 座塔！","#c22f3d",21);
   }
+  else if(e.type==="cake"&&!e.summoned){
+    burst(e.x,e.y,"#f6a8c0",16,"puff"); burst(e.x,e.y,"#fff3df",10,"puff");
+    addFloat(e.x,e.y-64,"切开蹦出两只！","#d96a95",19);
+    summonMinions(e,["mouse","mouse"]);
+  }
+  else if(e.type==="spitter"){
+    var Rp=1.45*TILE, pstun=0;
+    burst(e.x,e.y,"#57a83d",20,"puff"); burst(e.x,e.y,"#a8e6a1",10,"spark");
+    G.parts.push({x:e.x,y:e.y,vx:0,vy:0,life:0.4,age:0,color:"#57a83d",kind:"ring",r:Rp,rot:0});
+    G.towers.forEach(function(t){
+      if(dist2((t.x+0.5)*TILE,(t.y+0.5)*TILE,e.x,e.y)<=Rp*Rp){
+        t.stunUntil=Math.max(t.stunUntil||-1,G.time+0.9); pstun++; }
+    });
+    if(pstun) addFloat(e.x,e.y-64,"毒雾晕了 "+pstun+" 座塔！","#3d7a2b",19);
+    SND.poisonPop&&SND.poisonPop();
+  }
   else if(e.type==="tank"||e.type==="armor") SND.pop();
   if(G.streak>0&&G.streak%12===0){
     G.gold+=20; G.earned+=20;
@@ -8865,6 +9132,11 @@ function fire(t,target){
   /* 奶盖光环：身边的猫塔伤害 +18% */
   if(G.hero&&G.hero.key==="naigai"&&dist2(tx,ty,G.hero.x,G.hero.y)<=Math.pow(2.6*TILE,2)){
     s.dmg*=1.18; s.dot*=1.18;
+  }
+  /* 奶瓶猫光环：身边 2.2 格猫塔伤害 +12%（攻速在冷却结算处） */
+  if(t.type!=="medic"&&G.towers.some(function(o){ return o.type==="medic"&&!o.grabbedBy&&
+      dist2(tx,ty,(o.x+0.5)*TILE,(o.y+0.5)*TILE)<=Math.pow(2.2*TILE,2); })){
+    s.dmg*=1.12; s.dot*=1.12;
   }
   /* 暴击整发判定：天赋+特训+卡牌都并在 s.crit 里，溅射/激光/箭雨整发一起暴 */
   var critHit=s.crit>0&&Math.random()<s.crit;
@@ -8932,7 +9204,7 @@ function fire(t,target){
     return;
   }
   var projType=FUSIONS[t.type]?FUSIONS[t.type].proj:t.type;
-  var spd={fish:430,grenade:360,yarn:520,sniper:1500,poison:470,frost:640,puffer:820,octocat:560,whale:400,hajimi:600}[projType]||760;
+  var spd={fish:430,grenade:360,yarn:520,sniper:1500,poison:470,frost:640,puffer:820,octocat:560,whale:400,hajimi:600,magnet:560,banker:620,kite:700,coral:520,rocket:380,medic:560}[projType]||760;
   G.projs.push({type:projType,fusion:FUSIONS[t.type]?t.type:null,x:tx+(t.type==="fish"?22:t.type==="paw"?20:18),y:ty-(t.type==="paw"?22:t.type==="sniper"?18:0),
     target:target,tx:target.x,ty:ecy(target)-6,speed:spd,
     dmg:s.dmg,splash:s.splash,slow:s.slow,slowDur:s.slowDur,crit:s.crit,critMul:s.critMul,
@@ -9063,6 +9335,19 @@ function hitProj(p){
         damage(e,p.dmg,"hajimi");
       }
     });
+  }else if(p.type==="magnet"||p.type==="kite"||p.type==="coral"||p.type==="rocket"){
+    var mcol=p.type==="magnet"?"#f28b7a":p.type==="kite"?"#3fae8c":p.type==="coral"?"#f2604c":"#b07fe8";
+    burst(p.x,p.y,mcol,p.type==="rocket"?26:14,p.type==="rocket"?"star":"puff");
+    if(p.type==="rocket"){ burst(p.x,p.y,"#ffd166",16,"star"); G.shake=Math.max(G.shake,4); SND.boom(); }
+    if(p.splash) G.parts.push({x:p.x,y:p.y,vx:0,vy:0,life:0.42,age:0,color:mcol,kind:"ring",r:p.splash,rot:0});
+    if(p.critHit&&p.type==="rocket") addFloat(p.x,p.y-44,"烟花大暴击！","#7a3fc0",24);
+    G.enemies.slice().forEach(function(e){
+      if(e.hp<=0||!canHitDomain(p.type,e)||dist2(e.x,ecy(e),p.x,p.y)>p.splash*p.splash) return;
+      if(p.slow) applySlow(e,p.slow,p.slowDur);
+      if(p.dot){ e.dotUntil=G.time+p.dotDur; e.dotDps=Math.max(e.dotDps||0,p.dot); }
+      if(p.type==="magnet") knockBack(e,20+(p.level||1)*6);
+      damage(e,p.dmg,p.type);
+    });
   }else if(p.type==="naigai"){
     burst(p.x,p.y,"#fff3df",12,"puff"); burst(p.x,p.y,"#f28bb4",6,"puff");
     G.enemies.slice().forEach(function(e){
@@ -9101,6 +9386,8 @@ function hitProj(p){
         addFloat(e.x,e.y-54,"缠住+致盲！","#7a2e5c",19);
       }
     }
+    else if(p.type==="medic"){ applySlow(e,p.slow,p.slowDur); burst(p.x,p.y,"#fff3df",7,"puff"); }
+    else if(p.type==="banker") burst(p.x,p.y,"#ffd166",7,"star");
     else if(p.type==="pudding") burst(p.x,p.y,"#ffd166",6,"spark");
     else if(p.type==="zhima") burst(p.x,p.y,"#c9ccd6",4,"spark");
     else burst(p.x,p.y,"#ffe29a",5,"spark");
@@ -9220,6 +9507,17 @@ function update(dt){
     t.cd-=dt; t.recoil=Math.max(0,t.recoil-dt*5);
     if(G.time<(t.stunUntil||-1)) return; /* 被爆炸鼠炸晕了 */
     if(t.grabbedBy) return; /* 被遁地鼠抓住了，挣扎中开不了火 */
+    if(t.type==="banker"&&G.phase==="wave"){ /* 招财猫：战斗中摇铃生钱，布防期不刷钱 */
+      t.econT=(t.econT==null?6:t.econT-dt);
+      if(t.econT<=0){
+        t.econT=11;
+        var coin=7+t.level*4;
+        G.gold+=coin; G.earned+=coin; t.recoil=1;
+        addFloat((t.x+0.5)*TILE,(t.y+0.5)*TILE-64,"摇铃 +"+coin,"#b96f00",20);
+        burst((t.x+0.5)*TILE,(t.y+0.5)*TILE-30,"#ffd166",8,"star");
+        SND.coin(); popChip("goldChip"); refreshUI();
+      }
+    }
     if(t.type==="hajimi"){ /* 卖萌：每隔几秒原地撒娇，射程里的老鼠看呆定身 */
       t.cuteT=(t.cuteT==null?4.5:t.cuteT-dt);
       if(t.cuteT<=0){
@@ -9274,7 +9572,9 @@ function update(dt){
       if(hexN("p_double")&&best.hp>0&&Math.random()<0.22){ /* 双倍猫爪 */
         burst(tx,ty-34,"#c9a8f5",8,"star"); fire(t,best);
       }
-      t.cd=1/(s.rate*(G.time<G.buffUntil?1.3:1));
+      var medicRate=(t.type!=="medic"&&G.towers.some(function(o){ return o.type==="medic"&&!o.grabbedBy&&
+        dist2(tx,ty,(o.x+0.5)*TILE,(o.y+0.5)*TILE)<=Math.pow(2.2*TILE,2); }))?1.15:1;
+      t.cd=1/(s.rate*(G.time<G.buffUntil?1.3:1)*medicRate);
     }
     else t.cd=0.06;
   });
@@ -11748,7 +12048,7 @@ function setNameMode(mode,focus){
 /* ---------- 攻击特效层 ---------- */
 var FX_COLORS={paw:"#f6a94c",fish:"#ffb703",yarn:"#f28bb4",laser:"#b07fe8",sniper:"#ffd166",
   grenade:"#ffb703",poison:"#57c95c",frost:"#bdeaff",archer:"#bfe8c8",hajimi:"#f6a8c0",
-  puffer:"#7cc7e8",eel:"#cdbcf5",octocat:"#8a6fb8",whale:"#7cc7e8",yukino:"#bdeaff",
+  puffer:"#7cc7e8",eel:"#cdbcf5",octocat:"#8a6fb8",whale:"#7cc7e8",magnet:"#f28b7a",banker:"#ffd166",kite:"#3fae8c",coral:"#f2604c",rocket:"#b07fe8",medic:"#f6a8c0",yukino:"#bdeaff",
   pudding:"#ffd166",zhima:"#c9ccd6",naigai:"#fff3df"};
 function fxColor(type){ return FX_COLORS[type]||"#ffe29a"; }
 function fxFlash(x,y,color,r){
