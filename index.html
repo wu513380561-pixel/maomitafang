@@ -521,6 +521,11 @@ textarea{width:100%;min-height:74px;border:2.5px solid var(--line);border-radius
 .switch-row button.on{background:#bfe8c8}
 #sheet .btns{flex-wrap:wrap}
 .branch-note{width:100%;font-size:12px;font-weight:800;color:var(--ink2);line-height:1.6}
+.aim-row{width:100%;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.aim-row .aim-label{font-size:12px;font-weight:900;color:var(--ink2)}
+.aim-btn{flex:1;min-width:78px;min-height:40px;border-radius:12px;border:2.5px solid var(--line);background:#fff;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.aim-btn:active{transform:translateY(3px);box-shadow:none}
+.aim-btn.on{background:var(--teal);color:#fff}
 .towers{grid-template-columns:repeat(5,1fr)}
 .tower-card canvas{width:34px;height:34px}
 .tower-card .nm{font-size:11.5px}
@@ -1218,7 +1223,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
         </button>
       </div>
       </div>
-      <p class="hint">拐弯处先占。<b>铁甲鼠</b>用毒雾/激光，<b>奶酪鼠</b>先点名，<b>攻击域</b>看猫卡标签：陆地猫打不到天上，狙击/弓箭手只打天空，水猫只下水，<b>隐身鼠</b>靠溅射和毒雾扫。<b>点任意老鼠锁定集火</b>（红准星，再点它或点空地取消）；<b>滚动鼠</b>滚着时头顶盾牌、减伤 68%，展开犯晕再打；<b>遁地鼠</b>钻出来抓猫时必须点它锁定，猫们才会救援。掉在地上的<b>咖啡豆/铜钱/星星/珍珠要点着捡</b>，闪红圈就是老鼠要来偷吃了。鼠王出招前头上会冒预警。第一波手动开，之后每波间隔 <b>5 秒</b>自动下一波，提前开波有金币奖。快捷键 1–9 选猫，空格立即开波，Q 放英雄大招。</p>
+      <p class="hint">拐弯处先占。<b>铁甲鼠</b>用毒雾/激光，<b>奶酪鼠</b>先点名，<b>攻击域</b>看猫卡标签：陆地猫打不到天上，狙击/弓箭手陆空双打（点塔可切换只对空/只对地），水猫只下水，<b>隐身鼠</b>靠溅射和毒雾扫。<b>点任意老鼠锁定集火</b>（红准星，再点它或点空地取消）；<b>滚动鼠</b>滚着时头顶盾牌、减伤 68%，展开犯晕再打；<b>遁地鼠</b>钻出来抓猫时必须点它锁定，猫们才会救援。掉在地上的<b>咖啡豆/铜钱/星星/珍珠要点着捡</b>，闪红圈就是老鼠要来偷吃了。鼠王出招前头上会冒预警。第一波手动开，之后每波间隔 <b>5 秒</b>自动下一波，提前开波有金币奖。快捷键 1–9 选猫，空格立即开波，Q 放英雄大招。</p>
     </aside>
   </div>
 </main>
@@ -1274,7 +1279,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
       <li><b>猫爪拍</b>：全屏伤害。<b>冰冻</b>：全场停 4 秒。留给 Boss/鼠潮。</li>
       <li><b>锁定集火</b>：点老鼠锁定，猫/英雄优先打它。再点/点空地/Esc 取消。遁地鼠必须点它才会被打。</li>
       <li><b>设置</b>在首页右上，游戏里点顶栏<b>喇叭</b>或暂停里都能开（会自动暂停）：<b>总音量、音效、背景音乐</b>各一条滑杆直接拖，拖的时候就出声给你听大小，还有静音和单独开关，全部自动存档。<b>每张图一首曲子</b>：咖啡馆爵士摇摆、巷口老城笛子锣鼓、屋顶夜空八音盒、大水池马林巴海浪，菜单是钢琴小调；布防时收着打、开波全编制、鼠王在场自动变紧张变奏，雨雪雷雾还有环境声。</li>
-      <li><b>狙击</b>只打天空；<b>榴弹</b>大溅射；<b>毒雾</b>中毒；<b>冰霜</b>减速+概率冻结。</li>
+      <li><b>狙击/弓箭手</b>陆空双打，点塔切换<b>陆空双打/只对空/只对地</b>；<b>榴弹</b>大溅射；<b>毒雾</b>中毒；<b>冰霜</b>减速+概率冻结。</li>
       <li><b>磁力</b>拽退减速；<b>招财</b>生钱；<b>风筝</b>防空扫群；<b>珊瑚</b>减速中毒；<b>烟花</b>大爆发；<b>奶瓶</b>光环增益。</li>
     </ul>
     <h3>英雄</h3>
@@ -1295,7 +1300,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
       <li><b>疾跑</b>：蓄力猛冲，用减速。<b>铁甲</b>：重甲，怕毒雾/激光。</li>
       <li><b>奶酪</b>治疗、<b>召唤</b>喊小弟：优先击杀。</li>
       <li><b>隐身</b>：靠溅射/毒雾/激光。<b>爆炸</b>：死亡晕塔，远处击杀。</li>
-      <li><b>攻击域</b>：猫分只打陆地/只打天空/陆空双打/水猫，看猫卡标签。</li>
+      <li><b>攻击域</b>：猫分只打陆地/只打天空/陆空双打/水猫，看猫卡标签；弓箭手/奶牛狙击塔可切换只对空/只对地。</li>
       <li><b>水猫</b>：水格放水猫。<b>河豚</b>击退，<b>电鳗</b>连锁，<b>章鱼</b>定身致盲，<b>鲸鱼</b>溅射震晕。</li>
       <li><b>滚动鼠</b>：滚动 2.1 倍速、减伤 68%；展开晕约 1 秒时集火。</li>
       <li><b>遁地鼠</b>：第 6 波起抓走陆地猫。必须点它锁定，猫才集火救援。</li>
@@ -1328,7 +1333,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     </ul>
     <h3>弓箭手与天气</h3>
     <ul>
-      <li><b>弓箭手</b>：只打天空；2 级双箭，3 级选连珠箭/穿云箭。</li>
+      <li><b>弓箭手/奶牛狙击塔</b>：默认陆空双打，点塔（或放塔前）切换只对空/只对地，每座单独记。弓箭手 2 级双箭，3 级选连珠箭/穿云箭。</li>
       <li><b>天气</b>：每只猫加成/削弱/不受影响不同（±10~20%），面板和点猫可看数值。</li>
       <li><b>Boss 出场</b>：1 秒动画+台词，出场期无敌。Boss 移速 -20%、血量 +500。</li>
       <li><b>护甲/穿甲</b>：护甲减伤 0/10–15/20–30/55%；猫穿甲见图鉴，激光/毒雾 100%。</li>
@@ -1736,16 +1741,16 @@ var TOWERS={
       desc:"缠绕：减速 50%，持续 1.9 秒。", short:"缠脚减速"},
  laser:{name:"激光猫眼", role:"直线穿透", color:"#7a5fc0", cost:130, dmg:19, rate:1.2, range:3.1,
       desc:"激光：穿透一条直线。", short:"直线穿透"},
- sniper:{name:"奶牛狙击塔", role:"防空狙击", color:"#3f6fb5", cost:100, dmg:118, rate:0.5, range:4.3, crit:0.3, critMul:2.5,
-      desc:"狙击：只打天空，优先血量最高，暴击 30%。", short:"只打天空·超远暴击"},
+ sniper:{name:"奶牛狙击塔", role:"狙击 · 陆空可切换", color:"#3f6fb5", cost:100, dmg:118, rate:0.5, range:4.3, crit:0.3, critMul:2.5,
+      desc:"狙击：陆空双打，可切换只对空/只对地；优先血量最高，暴击 30%。", short:"陆空可切换·超远暴击"},
  grenade:{name:"橘猫榴弹塔", role:"大范围溅射", color:"#6b7f3e", cost:155, dmg:72, rate:0.38, range:2.9, splash:1.55,
       desc:"榴弹：慢速大溅射，只打陆地。", short:"慢速一发一窝"},
  poison:{name:"三花毒雾塔", role:"持续中毒", color:"#4f9d4d", cost:85, dmg:6, rate:1.0, range:2.5, dot:12, dotDur:4, splash:0.85,
       desc:"毒雾：溅射中毒，优先未中毒目标。", short:"中毒持续掉血"},
  frost:{name:"布偶冰霜塔", role:"概率冻结", color:"#3d9bc4", cost:105, dmg:11, rate:1.15, range:2.6, slow:0.68, slowDur:1.6, freeze:0.18, freezeDur:1.2,
       desc:"冰棱：减速 32%，18% 概率冻结 1.2 秒。", short:"减速·概率冻住"},
- archer:{name:"狸花弓箭手", role:"防空连射 · 分支", color:"#2e7d55", cost:95, dmg:24, rate:1.1, range:3.9, crit:0.14, critMul:2.0,
-      desc:"连射：只打天空；2 级双箭，满级二选一。", short:"只打天空·连射分支"},
+ archer:{name:"狸花弓箭手", role:"连射 · 陆空可切换 · 分支", color:"#2e7d55", cost:95, dmg:24, rate:1.1, range:3.9, crit:0.14, critMul:2.0,
+      desc:"连射：陆空双打，可切换只对空/只对地；2 级双箭，满级二选一。", short:"陆空可切换·连射分支"},
  hajimi:{name:"哈吉米", role:"音波打群 · 卖萌定身 · 分支", color:"#e08e00", cost:115, dmg:17, rate:0.95, range:2.9, splash:1.2, slow:0.74, slowDur:1.5,
       desc:"哈吉米之歌：音波溅射+减速；周期卖萌定身，满级二选一。", short:"音波一片减速·卖萌定身"},
  puffer:{name:"河豚猫", role:"水中 · 水柱击退", color:"#e0a100", cost:80, dmg:31, rate:1.1, range:2.7, water:1,
@@ -1777,7 +1782,7 @@ var TOWER_KEYS=["paw","fish","yarn","laser","sniper","grenade","poison","frost",
 /* 攻击域：每只猫能打哪一层。陆地专精便宜打群、防空专精伤害特化、双栖万金油、水猫管水里 */
 var TOWER_DOMAINS={
  paw:["land"], grenade:["land"], poison:["land"],
- sniper:["air"], archer:["air"], f_venomsniper:["air"],
+ sniper:["land","air"], archer:["land","air"], f_venomsniper:["air"],
  fish:["land","air"], yarn:["land","air"], laser:["land","air"], frost:["land","air"], hajimi:["land","air"],
  f_pawlaser:["land","air"], f_aurora:["land","air"], f_glacier:["land","air"], f_toxicfish:["land","air"],
  f_deepsea:["land","air","water"],
@@ -1788,6 +1793,7 @@ var TOWER_DOMAINS={
 var DOMAIN_NAME={land:"陆地",air:"天空",water:"水中"};
 var DOMAIN_COLOR={land:"#2e7d55",air:"#57487e",water:"#1d7fb8"};
 function domainLabel(type){
+  if(type==="archer"||type==="sniper") return "陆空可切换";
   var d=TOWER_DOMAINS[type]; if(!d) return "全域";
   if(d.length===3) return "水陆空全能";
   if(d.length===1) return "只打"+DOMAIN_NAME[d[0]];
@@ -1805,6 +1811,24 @@ function canHitDomain(srcType,e){
   if(e.type==="burrower"&&TOWER_DOMAINS[srcType]&&!(typeof G!=="undefined"&&G&&G.locked===e)) return false;
   var d=TOWER_DOMAINS[srcType]; if(!d) return true; /* 英雄/技能/卡牌全域 */
   return d.indexOf(effDomain(e))>=0;
+}
+/* 弓箭手/奶牛狙击塔攻击模式：both=陆空双打（默认），air=只对空，land=只对地。每座塔单独记。 */
+var AIM_MODE_TYPES={archer:1,sniper:1};
+var AIM_MODES=[["both","陆空双打"],["air","只对空"],["land","只对地"]];
+function aimModeOf(t){ return (t&&AIM_MODE_TYPES[t.type]&&t.aimMode)||"both"; }
+function aimModeLabel(mode){ return mode==="air"?"只对空":mode==="land"?"只对地":"陆空双打"; }
+function aimModeAllows(mode,e){
+  if(!mode||mode==="both") return true;
+  return effDomain(e)===mode;
+}
+function canTowerHit(t,e){ /* 带实例模式的攻击域判定（索敌/连射候选） */
+  if(!canHitDomain(t.type,e)) return false;
+  if(AIM_MODE_TYPES[t.type]) return aimModeAllows(aimModeOf(t),e);
+  return true;
+}
+function canTowerLock(t,e){
+  if(e.hidden||e.state==="intro") return false;
+  return canTowerHit(t,e);
 }
 var ARCHER_BRANCHES={
  volley:{name:"连珠箭",desc:"三箭分打，攻速 +20%。"},
@@ -8566,18 +8590,20 @@ function popChip(id,cls){
 /* selection sheet */
 function statLine(type,level,branch,train){
   var s=towerStats(type,level,branch,train), b=TOWERS[type];
-  var parts=["伤害 <b>"+Math.round(s.dmg)+"</b>","攻速 <b>"+s.rate.toFixed(1)+"/秒</b>","射程 <b>"+(s.range/TILE).toFixed(1)+"</b>","穿甲 <b>"+pierceOf(t.type)+"%</b>"];
+  var parts=["伤害 <b>"+Math.round(s.dmg)+"</b>","攻速 <b>"+s.rate.toFixed(1)+"/秒</b>","射程 <b>"+(s.range/TILE).toFixed(1)+"</b>","穿甲 <b>"+pierceOf(type)+"%</b>"];
   if(b.splash) parts.push((type==="poison"?"毒雾":"溅射")+" <b>"+(s.splash/TILE).toFixed(1)+" 格</b>");
   if(b.slow) parts.push("减速 <b>"+Math.round((1-s.slow)*100)+"%</b>");
   if(s.crit>0.005) parts.push("暴击 <b>"+Math.round(s.crit*100)+"% ×"+s.critMul.toFixed(1)+"</b>");
   if(b.dot) parts.push("中毒 <b>"+Math.round(s.dot)+"/秒 ×"+s.dotDur.toFixed(0)+"秒</b>");
   if(b.freeze) parts.push("冻结 <b>"+Math.round(s.freeze*100)+"%</b>");
   if(type==="laser") parts.push("<b>穿透一整排</b>");
-  if(type==="sniper") parts.push("<b>专挑血最厚的飞鼠</b>");
+  if(type==="sniper") parts.push("<b>专挑血最厚的老鼠</b>");
   if(type==="puffer") parts.push("<b>水柱冲退</b>");
   if(type==="eel") parts.push("<b>连锁 "+(3+level)+" 只</b>");
   if(type==="octocat") parts.push("<b>定身+致盲断技能</b>");
   if(type==="whale") parts.push("<b>喷泉冲退震晕一片</b>");
+  if(type==="sniper") parts.push("<b>陆空双打 · 可切换只对空/只对地</b>");
+  if(type==="archer") parts.push("<b>陆空双打 · 可切换只对空/只对地</b>");
   if(type==="archer") parts.push(level>=3&&branch?"<b>"+ARCHER_BRANCHES[branch].name+"</b>"
     :level>=2?"<b>一次两箭</b>":"<b>2 级两箭 · 满级选分支</b>");
   if(type==="hajimi") parts.push(level>=3&&branch?"<b>"+HAJIMI_BRANCHES[branch].name+"</b>":"<b>音波一片 · 卖萌定身 · 满级选分支</b>");
@@ -8652,6 +8678,27 @@ function renderSheet(){
   close.addEventListener("click",function(){ G.ghost=null; G.selected=null; if(isGhost)G.placing=null; refreshUI(); renderSheet(); });
   row.appendChild(close); sh.appendChild(row);
   var btns=document.createElement("div"); btns.className="btns";
+  if(AIM_MODE_TYPES[type]){ /* 攻击模式切换：放塔前选预设，放下后每座单独切 */
+    var aimRow=document.createElement("div"); aimRow.className="aim-row";
+    var aimLab=document.createElement("span"); aimLab.className="aim-label"; aimLab.textContent="攻击模式";
+    aimRow.appendChild(aimLab);
+    var curAim=isGhost?(G.pendingAimMode||"both"):aimModeOf(G.selected);
+    AIM_MODES.forEach(function(am){
+      var ab=document.createElement("button");
+      ab.className="aim-btn"+(curAim===am[0]?" on":"");
+      ab.textContent=am[1];
+      ab.setAttribute("aria-pressed",curAim===am[0]?"true":"false");
+      ab.addEventListener("click",function(){
+        if(isGhost) G.pendingAimMode=am[0];
+        else { G.selected.aimMode=am[0]; G.selected.cd=Math.min(G.selected.cd||0,0.06); }
+        SND.click();
+        toast(TOWERS[type].name+" · "+am[1]+(am[0]==="both"?"：地面和天空都打":am[0]==="air"?"：只打天空老鼠":"：只打地面老鼠"),2200);
+        renderSheet();
+      });
+      aimRow.appendChild(ab);
+    });
+    btns.appendChild(aimRow);
+  }
   if(isGhost){
     var place=document.createElement("button"); place.className="big-btn go";
     place.innerHTML='放这里 · <span class="coin"></span> '+b.cost;
@@ -8766,7 +8813,7 @@ function placeTower(){
   if(G.gold<b.cost){ toast("金币不够啦，先打一波赚点"); return; }
   if(!tileFree(G.ghost.x,G.ghost.y,G.placing)) return;
   G.gold-=b.cost;
-  var t={x:G.ghost.x,y:G.ghost.y,type:G.placing,level:1,cd:0,recoil:0,invested:b.cost,aim:0,born:G.time,train:newTrain(),trainSpent:0};
+  var t={x:G.ghost.x,y:G.ghost.y,type:G.placing,level:1,cd:0,recoil:0,invested:b.cost,aim:0,born:G.time,train:newTrain(),trainSpent:0,aimMode:AIM_MODE_TYPES[G.placing]?(G.pendingAimMode||"both"):undefined};
   G.towers.push(t);
   burst((t.x+0.5)*TILE,(t.y+0.5)*TILE+16,"#ffffff",10,"puff");
   SND.place(); SND.meow();
@@ -8843,7 +8890,7 @@ function startWave(auto){
   if(G.wave===8) openHole(); /* 第8波地面裂开新洞 */
   ["air","water"].forEach(function(dom){
     var has=recipe.some(function(g){ return enemyDomainOf(g[0])===dom; });
-    var covered=G.towers.some(function(t){ return (TOWER_DOMAINS[t.type]||[]).indexOf(dom)>=0; });
+    var covered=G.towers.some(function(t){ return (TOWER_DOMAINS[t.type]||[]).indexOf(dom)>=0&&(!AIM_MODE_TYPES[t.type]||aimModeAllows(aimModeOf(t),{domain:dom})); });
     if(has&&!covered) setTimeout(function(){ if(G&&!G.over) toast(dom==="air"
       ?"这一波有天空敌人，但你一只防空/双栖塔都没有！快补狙击、弓箭手或激光冰霜"
       :"这一波有水鼠，但水里一只猫都没有！快下河豚猫或电鳗猫",4600); },1400);
@@ -9309,7 +9356,7 @@ function burrowVictim(){
   function support(t){
     var tx=(t.x+0.5)*TILE, ty=(t.y+0.5)*TILE, n=0;
     G.towers.forEach(function(o){
-      if(o===t||(TOWER_DOMAINS[o.type]||[]).indexOf("land")<0) return;
+      if(o===t||(TOWER_DOMAINS[o.type]||[]).indexOf("land")<0||(AIM_MODE_TYPES[o.type]&&aimModeOf(o)==="air")) return;
       var rr=towerStats(o.type,o.level,o.branch,o.train).range+TILE*0.55; /* 救援射程留出地洞偏移 */
       if(dist2(tx,ty,(o.x+0.5)*TILE,(o.y+0.5)*TILE)<=rr*rr) n++;
     });
@@ -9935,14 +9982,14 @@ function fire(t,target){
     function shootArrow(tgt,dmgMul,pierce,delayOff){
       G.projs.push({type:"archer",x:tx+22,y:ty-16+(delayOff||0),target:tgt,tx:tgt.x,ty:ecy(tgt)-6,
         speed:1150,dmg:s.dmg*dmgMul,splash:0,slow:0,slowDur:0,crit:s.crit,critMul:s.critMul,
-        dot:0,dotDur:0,freeze:0,freezeDur:0,pierce:!!pierce,range:s.range,critHit:critHit,
+        dot:0,dotDur:0,freeze:0,freezeDur:0,pierce:!!pierce,range:s.range,critHit:critHit,aimMode:aimModeOf(t),
         rot:0,arc:0,t0:G.time,sx:tx,sy:ty-16});
     }
     var split=hexN("g_split")?1:0; /* 箭矢分裂 */
     if(branch==="pierce"){ shootArrow(target,split?1.4:1,true,0); return; }
     var nArrows=(branch==="volley"?3:t.level>=2?2:1)+split;
     var cands=G.enemies.filter(function(e){
-      return e.hp>0&&canLock("archer",e)&&dist2(tx,ty,e.x,e.y)<=s.range*s.range;
+      return e.hp>0&&canTowerLock(t,e)&&dist2(tx,ty,e.x,e.y)<=s.range*s.range;
     }).sort(function(a,b){ return progOf(b)-progOf(a); });
     if(cands.indexOf(target)>=0) cands.splice(cands.indexOf(target),1);
     cands.unshift(target); /* 锁定目标吃第一箭 */
@@ -10034,7 +10081,7 @@ function hitProj(p){
       G.beams.push({x1:p.sx,y1:p.sy,x2:p.sx+dx*(p.range+40),y2:p.sy+dy*(p.range+40),age:0,life:0.15,kind:"tracer"});
       var hitN=0;
       G.enemies.slice().forEach(function(e){
-        if(e.hp<=0||!canHitDomain("archer",e)) return;
+        if(e.hp<=0||!canHitDomain("archer",e)||!aimModeAllows(p.aimMode,e)) return;
         var vx=e.x-p.sx, vy=ecy(e)-p.sy, along=vx*dx+vy*dy;
         if(along<20||along>p.range+50||Math.abs(vx*dy-vy*dx)>42) return;
         hitN++; burst(e.x,ecy(e),"#bfe8c8",5,"spark");
@@ -10349,12 +10396,12 @@ function update(dt){
     var tx=(t.x+0.5)*TILE, ty=(t.y+0.5)*TILE, best=null;
     /* 玩家锁定的老鼠最优先（攻击域打得到才算）；救猫时探身，射程临时 +1 格 */
     var lk=G.locked;
-    if(lk&&lk.hp>0&&canLock(t.type,lk)){
+    if(lk&&lk.hp>0&&canTowerLock(t,lk)){
       var lr=s.range+(lk.type==="burrower"?TILE:0);
       if(dist2(tx,ty,lk.x,lk.y)<=lr*lr) best=lk;
     }
     if(!best) G.enemies.forEach(function(e){
-      if(e.hp<=0||!canLock(t.type,e)||dist2(tx,ty,e.x,e.y)>s.range*s.range) return;
+      if(e.hp<=0||!canTowerLock(t,e)||dist2(tx,ty,e.x,e.y)>s.range*s.range) return;
       if(!best){ best=e; return; }
       if(t.type==="sniper"||t.type==="f_venomsniper"){ /* 先点名奶酪/召唤鼠，再打血最厚的 */
         var pri=function(x){ return (x.type==="cheese"||x.type==="summoner")?1:0; };
