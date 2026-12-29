@@ -1277,7 +1277,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     </ul>
     <h3>英雄</h3>
     <ul>
-      <li>开局五选一：<b id="helpHeroName">主英雄</b>（名字你自己取，不限字数，随时能改）全屏冰封回血，<b>布丁</b>金币雨，<b>芝麻</b>影分身，<b>奶盖</b>治疗护盾加速全塔，<b>承太郎</b>替身欧拉连打+砸瓦鲁多时停。</li>
+      <li>开局五选一：<b id="helpHeroName">主英雄</b>（名字你自己取，不限字数，随时能改）全屏冰封回血，<b>布丁</b>金币雨，<b>芝麻</b>影分身，<b>奶盖</b>治疗护盾加速全塔，<b>承太喵</b>替身欧拉连打+砸瓦鲁多时停（时停无伤害，所有老鼠完全停住）。</li>
       <li>点英雄或「移动」按钮，再点草地<b>换站位</b>；英雄打怪攒经验，最高 5 级，大招按钮亮了就能放。</li>
       <li>护盾会先替咖啡馆挡漏怪，顶栏红心旁边的蓝数字就是剩余护盾。</li>
     </ul>
@@ -1328,7 +1328,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     <ul>
       <li><b>狸花弓箭手</b>：防空专精，只打天空（飞鼠、乌鸦），射程只输狙击。2 级一次两箭；升 3 级时二选一——<b>连珠箭</b>一次三箭清鸟群，或<b>穿云箭</b>一箭穿透一整排飞鼠。选了不能改，想换就卖了重放。</li>
       <li><b>天气</b>在选英雄时定：随机、晴、雨、雪、雾、雷。天气对每只猫的影响不一样（±10~20%），有些猫完全不受影响：比如晴天猫爪弓箭手狙击变强、冰霜被晒化；雨天毒雾水猫变强、鱼骨榴弹受潮；雪天冰霜激光狙击变强、猫爪毛线手冻僵；雾天只有激光穿雾变强、多数猫射程变短，狙击弓箭手毒雾不受影响；雷天激光电鳗变强、毛线哈吉米受扰。选天气面板和点任意猫塔都能看到它自己的加成/削弱/不受影响，融合猫按主形态算。老鼠也吃天气：雨天飞鼠飞不动，雪天全场变慢，雾天隐身鼠更难抓但金币多给，雷天落雷劈老鼠。每日挑战天气按日期固定，无尽每 7 波换一次天。</li>
-      <li><b>英雄双技能学习</b>：每位英雄自带两个技能——大招（Q）和二技能（E）：主英雄冰棱齐射、布丁招财铃、芝麻手里剑雨、奶盖珍珠奶茶、承太郎砸瓦鲁多（大招欧拉欧拉连打）。二技能开局未学习，点英雄头像在<b>技能学习</b>里花 80 金币学；两个技能各能升到 Lv.3（130/190 金币，需英雄 Lv.2/Lv.4），升级效果更强、冷却更短。学习只在本局内生效。</li>
+      <li><b>英雄双技能学习</b>：每位英雄自带两个技能——大招（Q）和二技能（E）：主英雄冰棱齐射、布丁招财铃、芝麻手里剑雨、奶盖珍珠奶茶、承太喵砸瓦鲁多·时停无伤害全鼠静止（大招欧拉欧拉连打）。二技能开局未学习，点英雄头像在<b>技能学习</b>里花 80 金币学；两个技能各能升到 Lv.3（130/190 金币，需英雄 Lv.2/Lv.4），升级效果更强、冷却更短。学习只在本局内生效。</li>
       <li><b>大胆路线</b>：部分关卡路线加宽或改形——咖啡馆小巷双车道、烘焙房分叉捷径、巷口黄昏环形绕行、青石老街与月下天台交叉斜切、荷叶大水池双岸夹击。老鼠分两路轮着进、尾段汇合，先守汇合口和交叉口。</li>
       <li><b>自动存档</b>：星星、纪录、成就、设置会自动存在这台设备上，刷新不丢。点菜单「账号」可以建本地账号分开存档，或接云存档跨设备同步；存档码照样能用。</li>
     </ul>
@@ -1944,11 +1944,11 @@ var HEROES={
    passive:"被动 · 光环里的猫塔伤害 +18%",
    quote:"「先喝杯奶茶，再慢慢打。」",
    lines:{intro:"奶盖来啦，不加冰哦。",skill:"奶盖结界，甜甜的！",level:"甜度升级啦！",wave:"大家加油，奶茶管够！",hurt:"哎呀，洒出来了…"}},
- jotaro:{name:"承太郎", title:"替身使者", color:"#5b4a9e", dmg:15, rate:1.7, range:2.7, splash:0.62,
+ jotaro:{name:"承太喵", title:"替身使者", color:"#5b4a9e", dmg:15, rate:1.7, range:2.7, splash:0.62,
    skill:"欧拉欧拉", cd:36, skillDesc:"白金之星拳影连打：对身边大范围内的老鼠轮番砸出十发拳影（升级更多），每拳主目标全额、身边一小片吃 55%。",
    passive:"被动 · 普攻是替身拳影，主目标全额、身边一小片吃 55%",
    quote:"「呀嘞呀嘞……老鼠就该有老鼠的样子。」",
-   lines:{intro:"呀嘞呀嘞。承太郎，参上。",skill:"欧拉欧拉欧拉欧拉！",level:"替身，又强了一点。",wave:"来了。站我身后别动。",hurt:"……大意了。"}}
+   lines:{intro:"呀嘞呀嘞。承太喵，参上。",skill:"欧拉欧拉欧拉欧拉！",level:"替身，又强了一点。",wave:"来了。站我身后别动。",hurt:"……大意了。"}}
 };
 var HERO_KEYS=["yukino","pudding","zhima","naigai","jotaro"];
 /* 英雄双技能学习模式（2026-12-29）：每位英雄自带大招（Q）+ 二技能（E）。
@@ -1959,7 +1959,7 @@ var HERO_SKILL2={
  pudding:{name:"招财铃",cd:22,desc:"摇响招财铃立刻掉一笔金币，金额随波次成长。冷却 22 秒。"},
  zhima:{name:"手里剑雨",cd:16,desc:"对跑在最前面的几只老鼠各掷一枚大手里剑，必暴击。冷却 16 秒。"},
  naigai:{name:"珍珠奶茶",cd:20,desc:"请全场喝奶茶：回 1 点生命（满血转护盾），全塔攻速 +30% 几秒。冷却 20 秒。"},
- jotaro:{name:"砸瓦鲁多",cd:42,desc:"时间暂停 3 秒（Lv.2 3.4 秒、Lv.3 3.8 秒）：全场老鼠停滞、出生和遁地偷袭也停，猫们照常开火。冷却 42 秒。"}
+ jotaro:{name:"砸瓦鲁多",cd:42,desc:"时间暂停 3 秒（Lv.2 3.4 秒、Lv.3 3.8 秒）：不造成伤害，全场所有老鼠完全停住——不能移动、不能放技能，出生、遁地偷袭、偷吃收集物也停；猫们照常攻击。冷却 42 秒。"}
 };
 var SKILL_LEARN_COST=[0,80,130,190]; /* 学到 Lv.1/2/3 的金币 */
 var SKILL_LEARN_HERO_LV=[0,1,2,4];    /* 学到该级需要的英雄等级 */
@@ -7342,7 +7342,7 @@ function updatePickups(dt){
         if(bar){ bar.classList.remove("pop"); void bar.offsetWidth; bar.classList.add("pop"); }
         if(G.collectN===FEATURE_NEED) toast("集齐 3 "+curFeature().unit+curFeature().item+"了！点面板上的「"+curFeature().shop+"」",3600);
       }
-    }else if(pk.state==="eaten"){
+    }else if(pk.state==="eaten"&&G.time>=(G.zawarudoUntil||-1)){ /* 时停中偷吃也停住 */
       var e=pk.eater;
       if(!e||e.hp<=0||G.enemies.indexOf(e)<0){ /* 偷吃贼半路被打扁：掉回来，还能捡 */
         pk.state="idle"; pk.born=G.playTime-2; pk.checkT=0.6; continue;
@@ -7354,7 +7354,7 @@ function updatePickups(dt){
       if(pk.t>=1){ G.pickups.splice(i,1); enemyStealsPickup(e); renderFeatureBar(); }
     }else{
       var age=G.playTime-pk.born;
-      if(age>PICKUP_SAFE){ /* 安全期过了：附近老鼠来偷吃 */
+      if(age>PICKUP_SAFE&&G.time>=(G.zawarudoUntil||-1)){ /* 安全期过了：附近老鼠来偷吃（时停中不偷） */
         pk.checkT-=dt;
         if(pk.checkT<=0){
           pk.checkT=0.4;
@@ -9817,7 +9817,7 @@ function update(dt){
     if(e.hp<=0){ G.enemies.splice(i,1); continue; }
     e.flash=Math.max(0,e.flash-dt);
     if(frozen&&e.type==="roller"&&e.state==="roll"){ e.state="dizzy"; e.stateT=1.15; } /* 全场冰冻也撞散滚动鼠 */
-    if(e.elite&&e.elite.indexOf("regen")>=0&&e.hp<e.maxHp&&G.time>=e.freezeUntil){
+    if(!frozen&&e.elite&&e.elite.indexOf("regen")>=0&&e.hp<e.maxHp&&G.time>=e.freezeUntil){ /* 时停/冰冻中再生也停 */
       e.hp=Math.min(e.maxHp,e.hp+e.maxHp*0.016*dt); /* 精英·再生：边跑边回 */
       if(Math.random()<dt*3) burst(e.x,ecy(e)-16,"#a8e6a1",2,"spark");
     }
