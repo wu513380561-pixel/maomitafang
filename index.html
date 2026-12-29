@@ -133,6 +133,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outl
 .tcg-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
 .tcg-stats span{background:rgba(255,255,255,.75);border:1.5px solid rgba(44,33,64,.25);border-radius:9px;font-size:11px;font-weight:900;padding:2px 2px;color:var(--ink);white-space:nowrap;overflow:hidden}
 .boss-card .tcg-stats span{background:rgba(255,255,255,.12);color:#efe8ff;border-color:rgba(255,209,102,.45)}
+.tcg-stats span.tcg-hp{background:#ffe3e8;border-color:#e03a4c;color:#b3122e;font-size:12.5px}
+.boss-card .tcg-stats span.tcg-hp{background:rgba(224,58,76,.32);border-color:#ff8a9a;color:#ffe3e8}
 .tcg-art{position:relative}
 .tcg-locked canvas{filter:grayscale(1);opacity:.45}
 .tcg-locked h3{color:#8a8296}
@@ -658,7 +660,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
 @media (max-width:900px){.feature-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.feature-grid,.elite-strip,.feature-pick{grid-template-columns:1fr}#featureBar .fname{font-size:14.5px}.feat-dots i{width:13px;height:13px}#featureBtn{padding:4px 9px;font-size:13px}}
 
-/* 手机面板压缩：20 只猫+天气+收集条也别把棋盘挤没了 */
+/* 手机面板压缩：22 只猫+天气+收集条也别把棋盘挤没了 */
 .towers{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:899px){
   .panel{gap:6px;padding:0 8px 8px}
@@ -679,8 +681,8 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   .hero-bar .portrait{width:40px;height:40px}
   #heroSkillBtn{min-height:42px}
   .skills .skill{min-height:40px}
-  /* 20 只猫正好 10×2 */
-  .towers{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+  /* 22 只猫正好 11×2 */
+  .towers{grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
   .tower-card{border-width:2px;border-radius:10px;box-shadow:0 3px 0 var(--line)}
   .tower-card canvas{width:27px;height:27px}
   .tower-card .nm{font-size:8.5px;letter-spacing:-.04em;white-space:nowrap;overflow:hidden}
@@ -1130,7 +1132,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
   <div class="section-head"><h2>英雄出战</h2><span>传说卡牌 · 点卡翻开详情 · 五位英雄 · 每局选一位 · 可移动站位 · 打怪升级 · 双技能学习</span></div>
   <section class="codex" id="heroCodex"></section>
 
-  <div class="section-head"><h2>猫咪防线</h2><span>卡牌图鉴 · 点卡翻开详情 · 二十只猫 · 哈吉米唱歌打群+卖萌定身 · 陆地 / 天空 / 双栖 / 水中四种攻击域</span></div>
+  <div class="section-head"><h2>猫咪防线</h2><span>卡牌图鉴 · 点卡翻开详情 · 二十二只猫 · 哈吉米唱歌打群+卖萌定身 · 陆地 / 天空 / 双栖 / 水中四种攻击域</span></div>
   <section class="codex" id="codex"></section>
 
   <div class="section-head"><h2>地图特色玩法 · 精英老鼠</h2><span>掉落要亲手点着捡，拖久了被老鼠偷吃 · 越往后老鼠越硬越快，精英越多</span></div>
@@ -1283,7 +1285,7 @@ input.vol-slider:focus-visible{outline:3px solid var(--gold);outline-offset:2px;
     </ul>
     <h3>渐进解锁</h3>
     <ul>
-      <li><b>猫一张张解锁</b>：开局默认 <b>6 只猫</b>（猫爪、鱼骨、毛线、激光、冰霜、弓箭手）+ <b>1 位英雄</b>。之后通关指定关解锁下一只：通关第 1 关毒雾、第 2 关河豚（第一次进大水池也直接送）、第 4 关榴弹、第 6 关狙击、第 8 关哈吉米、第 9 关磁力、第 11 关电鳗、第 13 关招财、第 15 关章鱼、第 17 关风筝、第 20 关鲸鱼、第 21 关珊瑚、第 24 关烟花、第 27 关奶瓶，一共 20 只猫。未解锁的猫在选猫栏和图鉴里带锁，写着解锁条件。老存档按已通关最高关直接折算，不倒退。</li>
+      <li><b>猫一张张解锁</b>：开局默认 <b>6 只猫</b>（猫爪、鱼骨、毛线、激光、冰霜、弓箭手）+ <b>1 位英雄</b>。之后通关指定关解锁下一只：通关第 1 关毒雾、第 2 关河豚（第一次进大水池也直接送）、第 4 关榴弹、第 6 关狙击、第 8 关哈吉米、第 9 关磁力、第 11 关电鳗、第 13 关招财、第 15 关章鱼、第 17 关风筝、第 20 关鲸鱼、第 21 关珊瑚、第 24 关烟花、第 25 关胶水、第 27 关奶瓶、第 29 关寒风，一共 22 只猫。未解锁的猫在选猫栏和图鉴里带锁，写着解锁条件。老存档按已通关最高关直接折算，不倒退。</li>
       <li><b>老鼠一关关登场</b>：每张图只出现已经登场的通用鼠，不会一上来全种类。疾跑第 2 关、铁甲奶酪第 3 关、乌鸦第 4 关、爆炸第 5 关、胖鼠飞鼠第 6 关、偷钱第 7 关、隐身第 8 关、召唤第 9 关、滚动第 10 关、遁地第 12 关、举盾第 13 关、毒囊第 16 关、蝙蝠第 19 关，一共 34 种小兵。</li>
       <li><b>每图池特色鼠</b>（只在自己图池出现）：咖啡馆——咖啡豆鼠（越打越快）、奶泡鼠（奶泡护盾）、蛋糕鼠（死亡分裂）、蒸汽鼠（喷汽晕塔）；巷口老城——灯笼鼠（提灯回血）、擂鼓鼠（敲鼓加速全队）、铜锣鼠（敲锣震塔）、砖墙鼠（砖墙减伤）；屋顶夜空——星尘鼠（星尘隐身）、彗星鼠（天空俯冲）、日食鼠（给队友套盾）、月亮鼠（喊星尘鼠）；大水池——潜水、水母、海盗、章鱼鼠、螃蟹鼠（蟹壳减伤怕毒）。</li>
     </ul>
@@ -1764,9 +1766,13 @@ var TOWERS={
  rocket:{name:"烟花猫", role:"爆发 · 烟花齐放", color:"#7a3fc0", cost:165, dmg:92, rate:0.32, range:3.1, splash:1.35, crit:0.2, critMul:2.2,
       desc:"扛着烟花筒的夜猫子。半天一发，但一发在鼠群头顶炸开花，陆地天上一起挨炸，还有概率炸出大暴击。贵，但清潮一绝。", short:"慢速大爆发·陆空齐炸"},
  medic:{name:"奶瓶猫", role:"辅助 · 奶香光环", color:"#f28bb4", cost:100, dmg:10, rate:1.0, range:2.6, slow:0.8, slowDur:1.2,
-      desc:"抱着大奶瓶的治愈系。自己打得不疼，但身边 2.2 格内的猫塔闻着奶香，伤害 +12%、攻速 +15%。摆在主力塔堆中间最赚。", short:"光环增益·身边猫变强"}
+      desc:"抱着大奶瓶的治愈系。自己打得不疼，但身边 2.2 格内的猫塔闻着奶香，伤害 +12%、攻速 +15%。摆在主力塔堆中间最赚。", short:"光环增益·身边猫变强"},
+ glue:{name:"胶水猫", role:"减速 · 粘液叠层", color:"#57a83d", cost:90, dmg:6, rate:1.6, range:2.5, slow:0.88, slowDur:2.4,
+      desc:"抱着一大瓶胶水，专往一只老鼠脚上糊。粘液能叠 5 层，每层再慢 9%，叠满几乎挪不动；停手几秒胶就干了。专粘跑最快的那只，和冰霜的概率冻结不是一回事。", short:"单体粘液叠层减速"},
+ coldwind:{name:"寒风猫", role:"减速 · 寒风光环", color:"#5aa9c9", cost:110, dmg:8, rate:0.9, range:2.7, slow:0.86, slowDur:1.4,
+      desc:"围着厚围巾吹寒风。射程内就是她的寒风圈：圈里的老鼠持续减速 26%（升级更狠），不用命中、走进来就慢，陆地天上都吹得着。自己还会吐冰碴子补刀。", short:"范围光环持续减速"}
 };
-var TOWER_KEYS=["paw","fish","yarn","laser","sniper","grenade","poison","frost","archer","hajimi","puffer","eel","octocat","whale","magnet","banker","kite","coral","rocket","medic"];
+var TOWER_KEYS=["paw","fish","yarn","laser","sniper","grenade","poison","frost","archer","hajimi","puffer","eel","octocat","whale","magnet","banker","kite","coral","rocket","medic","glue","coldwind"];
 /* 攻击域：每只猫能打哪一层。陆地专精便宜打群、防空专精伤害特化、双栖万金油、水猫管水里 */
 var TOWER_DOMAINS={
  paw:["land"], grenade:["land"], poison:["land"],
@@ -1776,7 +1782,7 @@ var TOWER_DOMAINS={
  f_deepsea:["land","air","water"],
  puffer:["water","land"], octocat:["water","land"], eel:["water","air"], whale:["water","land","air"],
  magnet:["land","air"], banker:["land","air"], kite:["air"], coral:["water","land"],
- rocket:["land","air"], medic:["land","air"]
+ rocket:["land","air"], medic:["land","air"], glue:["land","air"], coldwind:["land","air"]
 };
 var DOMAIN_NAME={land:"陆地",air:"天空",water:"水中"};
 var DOMAIN_COLOR={land:"#2e7d55",air:"#57487e",water:"#1d7fb8"};
@@ -1817,19 +1823,19 @@ var BRANCH_SETS={
 /* ---------- 天气：每局一种（无尽每 7 波换），老鼠和猫塔都有得有失，保证能通关 ---------- */
 var WEATHERS={
  sunny:{name:"晴空",ico:"晴",color:"#e08e00",
-   line:"猫爪/哈吉米攻速 +15%/+12%，弓箭手伤害射程 +10%/+12%，狙击射程 +15%，风筝伤害 +15%、磁力射程 +10%、烟花暴击 +8%；冰霜融化伤害 -15%、章鱼猫/珊瑚 -10%。招财、奶瓶不受影响。奶酪鼠回血 +60%，疾风鼠 +10% 速。",
+   line:"猫爪/哈吉米攻速 +15%/+12%，弓箭手伤害射程 +10%/+12%，狙击射程 +15%，风筝伤害 +15%、磁力射程 +10%、烟花暴击 +8%；冰霜融化伤害 -15%、章鱼猫/珊瑚 -10%。胶水晒干攻速 -10%、寒风被晒弱伤害 -12%；招财、奶瓶不受影响。奶酪鼠回血 +60%，疾风鼠 +10% 速。",
    desc:"<b>加成</b>：猫爪攻速 +15%、哈吉米攻速 +12%、弓箭手伤害 +10% 射程 +12%、狙击射程 +15%。<b>削弱</b>：冰霜伤害 -15% 攻速 -10%（晒化了）、章鱼猫伤害 -10%。<b>不受影响</b>：鱼骨、毛线、激光、榴弹、毒雾、河豚、电鳗、鲸鱼。<b>奶酪鼠</b>回血 +60%，<b>疾风鼠</b>移速 +10%。"},
  rain:{name:"下雨",ico:"雨",color:"#1d7fb8",
-   line:"毒雾中毒 +20%，河豚 +15%、电鳗 +20%、鲸鱼 +10% 伤害，冰霜冻结 +8%；珊瑚 +15%；鱼骨 -12%、榴弹/烟花 -15%（受潮）、弓箭手/磁力 -10%、风筝射程 -10%。招财、奶瓶不受影响。飞鼠 -32% 速。",
+   line:"毒雾中毒 +20%，河豚 +15%、电鳗 +20%、鲸鱼 +10% 伤害，冰霜冻结 +8%；珊瑚 +15%；鱼骨 -12%、榴弹/烟花 -15%（受潮）、弓箭手/磁力 -10%、风筝射程 -10%。胶水遇水更黏攻速 +12%、寒风夹雨伤害 +10%；招财、奶瓶不受影响。飞鼠 -32% 速。",
    desc:"<b>加成</b>：毒雾中毒 +20% 伤害 +10%、河豚伤害 +15% 攻速 +10%、电鳗伤害 +20%、鲸鱼伤害 +10%、冰霜冻结概率 +8%。<b>削弱</b>：鱼骨伤害 -12%、榴弹 -15%、弓箭手伤害射程 -10%、哈吉米攻速 -10%（唱歌进水）。<b>不受影响</b>：猫爪、毛线、激光、狙击、章鱼猫。<b>飞鼠</b>移速 -32%、<b>乌鸦</b> -15%，<b>爆炸鼠</b>引线受潮晕塔减半。"},
  snow:{name:"下雪",ico:"雪",color:"#3d9bc4",
-   line:"冰霜伤害 +20%、冻结 +12%，激光 +10%，狙击暴击 +10%，奶瓶热奶 +10%；猫爪/毛线攻速 -10%/-12%，哈吉米/河豚/风筝伤害 -10%、磁力攻速 -10%。招财、烟花、珊瑚不受影响。全场老鼠 -12% 速。",
+   line:"冰霜伤害 +20%、冻结 +12%，激光 +10%，狙击暴击 +10%，奶瓶热奶 +10%；猫爪/毛线攻速 -10%/-12%，哈吉米/河豚/风筝伤害 -10%、磁力攻速 -10%。寒风借雪伤害 +18%、胶水冻住攻速 -12%；招财、烟花、珊瑚不受影响。全场老鼠 -12% 速。",
    desc:"<b>加成</b>：冰霜伤害 +20% 冻结概率 +12%、激光伤害 +10%（雪地反光）、狙击暴击 +10%。<b>削弱</b>：猫爪攻速 -10%、毛线攻速 -12%（毛线冻硬）、哈吉米伤害 -10%、河豚伤害 -10%、电鳗攻速 -10%。<b>不受影响</b>：鱼骨、榴弹、毒雾、弓箭手、章鱼猫、鲸鱼。全场老鼠移速 -12%，<b>铁甲鼠</b>冰甲更硬但移速 -24%，毒和激光照样穿。"},
  fog:{name:"大雾",ico:"雾",color:"#6a5f8c",
-   line:"激光射程伤害 +10%，磁力靠磁场定位射程 +10%；猫爪/鱼骨/毛线/榴弹/哈吉米/水猫/风筝/烟花射程 -12%，冰霜/电鳗/奶瓶 -8%；狙击、弓箭手、招财不受影响。金币 +18%。",
+   line:"激光射程伤害 +10%，磁力靠磁场定位射程 +10%；猫爪/鱼骨/毛线/榴弹/哈吉米/水猫/风筝/烟花射程 -12%，冰霜/电鳗/奶瓶 -8%；胶水靠黏性定位不受影响；狙击、弓箭手、招财不受影响。金币 +18%。",
    desc:"<b>加成</b>：激光射程 +10% 伤害 +10%（光束穿雾）。<b>削弱</b>：猫爪、鱼骨、毛线、榴弹、哈吉米、河豚、章鱼猫、鲸鱼射程 -12%，冰霜、电鳗射程 -8%。<b>不受影响</b>：狙击、弓箭手、毒雾（雾里毒更散得开，照常）。<b>隐身鼠</b>隐身更久移速 +15%，击杀金币 +18%。"},
  thunder:{name:"雷暴",ico:"雷",color:"#57487e",
-   line:"激光/电鳗/磁力伤害 +20%，冰霜/鲸鱼/烟花/珊瑚 +10%，弓箭手攻速 +12%；毛线伤害 -12%，哈吉米/奶瓶攻速 -10%（怕打雷）。招财、风筝不受影响。落雷劈最前面的老鼠。",
+   line:"激光/电鳗/磁力伤害 +20%，冰霜/鲸鱼/烟花/珊瑚 +10%，弓箭手攻速 +12%；毛线伤害 -12%，哈吉米/奶瓶攻速 -10%（怕打雷）。寒风卷雷伤害 +10%、胶水怕电攻速 -10%；招财、风筝不受影响。落雷劈最前面的老鼠。",
    desc:"<b>加成</b>：激光伤害 +20%、电鳗伤害 +20% 攻速 +10%、冰霜伤害 +10%、鲸鱼伤害 +10%、弓箭手攻速 +12%。<b>削弱</b>：毛线伤害 -12%（静电粘毛）、哈吉米攻速 -10%（怕打雷）。<b>不受影响</b>：猫爪、鱼骨、狙击、榴弹、毒雾、河豚、章鱼猫。<b>爆炸鼠</b>带电连锁电晕邻塔，天上落雷劈最前面的老鼠。"}
 };
 var WEATHER_KEYS=["sunny","rain","snow","fog","thunder"];
@@ -1847,21 +1853,21 @@ function curWeather(){ return (typeof G!=="undefined"&&G&&G.weather)||null; }
 var WEATHER_CAT={
  sunny:{paw:{rate:1.15},hajimi:{rate:1.12},archer:{dmg:1.10,range:1.12},sniper:{range:1.15},
         kite:{dmg:1.15},magnet:{range:1.10},rocket:{crit:0.08},
-        frost:{dmg:0.85,rate:0.90},octocat:{dmg:0.90},coral:{dmg:0.90}},
+        frost:{dmg:0.85,rate:0.90},octocat:{dmg:0.90},coral:{dmg:0.90},glue:{rate:0.90},coldwind:{dmg:0.88}},
  rain:{poison:{dmg:1.10,dot:1.20},puffer:{dmg:1.15,rate:1.10},eel:{dmg:1.20},whale:{dmg:1.10},
        coral:{dmg:1.15,dot:1.10},
        frost:{freeze:0.08},fish:{dmg:0.88},grenade:{dmg:0.85},archer:{dmg:0.90,range:0.90},hajimi:{rate:0.90},
-       magnet:{dmg:0.90},rocket:{dmg:0.85},kite:{range:0.90}},
+       magnet:{dmg:0.90},rocket:{dmg:0.85},kite:{range:0.90},glue:{rate:1.12},coldwind:{dmg:1.10}},
  snow:{frost:{dmg:1.20,freeze:0.12},laser:{dmg:1.10},sniper:{crit:0.10},medic:{dmg:1.10},
        paw:{rate:0.90},yarn:{rate:0.88},hajimi:{dmg:0.90},puffer:{dmg:0.90},eel:{rate:0.90},
-       magnet:{rate:0.90},kite:{dmg:0.90}},
+       magnet:{rate:0.90},kite:{dmg:0.90},coldwind:{dmg:1.18},glue:{rate:0.88}},
  fog:{laser:{dmg:1.10,range:1.10},magnet:{range:1.10},
       paw:{range:0.88},fish:{range:0.88},yarn:{range:0.88},grenade:{range:0.88},hajimi:{range:0.88},
       puffer:{range:0.88},octocat:{range:0.88},whale:{range:0.88},frost:{range:0.92},eel:{range:0.92},
-      kite:{range:0.88},rocket:{range:0.88},coral:{range:0.88},medic:{range:0.92}},
+      kite:{range:0.88},rocket:{range:0.88},coral:{range:0.88},medic:{range:0.92},coldwind:{range:0.92}},
  thunder:{laser:{dmg:1.20},eel:{dmg:1.20,rate:1.10},frost:{dmg:1.10},whale:{dmg:1.10},archer:{rate:1.12},
           magnet:{dmg:1.20,rate:1.10},rocket:{dmg:1.10},coral:{dmg:1.10},
-          yarn:{dmg:0.88},hajimi:{rate:0.90},medic:{rate:0.90}}
+          yarn:{dmg:0.88},hajimi:{rate:0.90},medic:{rate:0.90},coldwind:{dmg:1.10},glue:{rate:0.90}}
 };
 var WEATHER_FUSION_BASE={f_pawlaser:"laser",f_aurora:"frost",f_deepsea:"grenade",
   f_toxicfish:"poison",f_glacier:"frost",f_venomsniper:"sniper"};
@@ -2096,7 +2102,7 @@ var ENEMY_KEYS=["mouse","speedy","dash","crow","tank","armor","cheese","stealth"
    老存档进度直接折算，不倒退）。河豚猫例外：第一次进大水池就报到送。
    老鼠：每张图只出现「登场关 <= 本关」的通用鼠 + 本图池特色鼠，
    不会每张图都把所有老鼠端上来。 */
-var CAT_UNLOCK={paw:0,fish:0,yarn:0,laser:0,frost:0,archer:0,poison:1,puffer:2,grenade:4,sniper:6,hajimi:8,eel:11,octocat:15,whale:20,magnet:9,banker:13,kite:17,coral:21,rocket:24,medic:27};
+var CAT_UNLOCK={paw:0,fish:0,yarn:0,laser:0,frost:0,archer:0,poison:1,puffer:2,grenade:4,sniper:6,hajimi:8,eel:11,octocat:15,whale:20,magnet:9,banker:13,kite:17,coral:21,rocket:24,medic:27,glue:25,coldwind:29};
 function highestCleared(){ var h=0; for(var i=0;i<progress.stars.length;i++) if(progress.stars[i]>0) h=i+1; return h; }
 function catUnlocked(k){
   var need=CAT_UNLOCK[k]; if(need===undefined) return true;
@@ -2979,6 +2985,8 @@ var CAT_LOOK={
  kite:{fur:"#f3e7d7",dark:"#8a6a4a",belly:"#fffaf2",cushion:"#3fae8c",cushion2:"#2e8268"},
  rocket:{fur:"#4a4658",dark:"#2e2a3a",belly:"#8d87a3",cushion:"#7a3fc0",cushion2:"#5c2e96"},
  medic:{fur:"#fff6ea",dark:"#d9b8a8",belly:"#ffffff",cushion:"#f28bb4",cushion2:"#d96a95"},
+ glue:{fur:"#e8f3d8",dark:"#7a9a52",belly:"#ffffff",cushion:"#57a83d",cushion2:"#3f7d2c"},
+ coldwind:{fur:"#eaf6fb",dark:"#7aa8c4",belly:"#ffffff",cushion:"#5aa9c9",cushion2:"#3d84a8"},
  jotaro:{fur:"#eec39b",dark:"#2b2b3a",belly:"#ffe6c6",cushion:"#1e3d3d",cushion2:"#12292c"}
 };
 
@@ -3905,6 +3913,34 @@ function drawCat(c,x,y,size,type,level,t,recoil){
     [4,9].forEach(function(yy){ line(c,-6,yy,2,yy,"#e8b8a8",2); });
     c.restore();
     circ(c,17,12,6,L.fur); ell(c,-20,9,6,9,L.fur);
+  }
+  if(type==="glue"){ /* 胶水瓶：绿瓶+橙盖+滴落的粘液丝 */
+    c.save(); c.translate(25,8-recoil*4); c.rotate(0.18);
+    rrect(c,-10,-14,20,30,7,"rgba(220,245,200,.96)");
+    c.strokeStyle="#7a9a52"; c.lineWidth=2.2; rrect(c,-10,-14,20,30,7,null); c.stroke();
+    rrect(c,-10,0,20,16,6,"#57a83d");
+    rrect(c,-6,-22,12,9,3,"#f06a2c"); rrect(c,-3,-27,6,6,2,"#c2432f");
+    circ(c,-4,8,2.6,"rgba(255,255,255,.75)"); circ(c,4,12,2,"rgba(255,255,255,.6)");
+    c.restore();
+    c.strokeStyle="rgba(87,168,61,.85)"; c.lineWidth=2.6; c.lineCap="round";
+    c.beginPath(); c.moveTo(30,-8-recoil*4); c.quadraticCurveTo(34,2,31,10+Math.sin(t*4)*2); c.stroke();
+    circ(c,31,12+Math.sin(t*4)*2,3.2,"#57a83d");
+    circ(c,17,12,6,L.fur); ell(c,-20,9,6,9,L.fur);
+  }
+  if(type==="coldwind"){ /* 厚围巾+耳罩+寒风雪花 */
+    c.save(); c.beginPath(); c.arc(0,-14,23.5,0,7); c.clip();
+    rrect(c,-24,-42,48,16,7,"#5aa9c9"); c.restore();
+    [-26,26].forEach(function(dx){ circ(c,dx,-20,6.5,"#7cc7e8"); circ(c,dx,-20,3.4,"#eaf6fb"); });
+    c.strokeStyle="#3d84a8"; c.lineWidth=3; c.beginPath(); c.arc(0,-38,17,Math.PI*1.08,Math.PI*1.92); c.stroke();
+    rrect(c,-17,-2,34,11,5,"#d94f6a"); rrect(c,-17,3,34,4,2,"#f28bb4");
+    c.save(); c.translate(13,12); c.rotate(0.16+Math.sin(t*3)*0.05);
+    rrect(c,-5,0,10,20,4,"#d94f6a"); [16,19].forEach(function(yy){line(c,-4,yy,4,yy,"#f28bb4",2)}); c.restore();
+    [[-30,-26],[30,-30],[-34,2]].forEach(function(q,i){
+      c.save(); c.translate(q[0],q[1]+Math.sin(t*3.4+i*2)*3); c.rotate(t*0.8+i);
+      c.strokeStyle="rgba(124,199,232,.95)"; c.lineWidth=2.2; c.lineCap="round";
+      for(var si=0;si<3;si++){ var sa=si/3*Math.PI; line(c,-Math.cos(sa)*6,-Math.sin(sa)*6,Math.cos(sa)*6,Math.sin(sa)*6,"rgba(124,199,232,.95)",2.2); }
+      c.restore(); });
+    ell(c,-20,10,6,9,L.fur); ell(c,20,10,6,9,L.fur);
   }
   if(type==="jotaro"){ /* 学帽+长风衣+金链子，帽檐压着黑发，眉头紧锁 */
     /* 长风衣：深青色大衣罩住身体，敞开的衣襟+金扣 */
@@ -6400,6 +6436,8 @@ var SND={
     else if(k==="coral"){ tone(420,240,0.14,"sine",0.055); noiseBurst(0.08,0.04,900,0.02); }
     else if(k==="rocket"){ tone(180,900,0.3,"sawtooth",0.045); noiseBurst(0.14,0.06,1600,0.18); }
     else if(k==="medic"){ tone(660,880,0.12,"sine",0.045); tone(990,1320,0.1,"sine",0.03,0.07); }
+    else if(k==="glue"){ tone(520,180,0.16,"sine",0.06); noiseBurst(0.08,0.04,500,0.03); } /* 胶水咕叽 */
+    else if(k==="coldwind"){ noiseBurst(0.22,0.05,1800); tone(1400,2200,0.16,"sine",0.035); } /* 寒风呼呼 */
     else if(k==="jotaro"){ noiseBurst(0.06,0.07,2200); tone(520,180,0.07,"triangle",0.07); tone(700,240,0.06,"triangle",0.05,0.05); } /* 欧拉拳风 */
     else if(k==="yukino") tone(2100,2900,0.1,"sine",0.04);
     else if(k==="zhima") tone(1700,900,0.05,"square",0.02);
@@ -7906,7 +7944,7 @@ function renderFinalBosses(){
     var body=document.createElement("div"); body.className="fbody";
     body.innerHTML="<h3>"+bossFullName(k)+"</h3>"+
       "<span class='where'>"+POOLS[MAPS[b.map].pool].name+" · 第 "+(b.map+1)+" 关 · "+MAPS[b.map].name+"</span>"+
-      "<p>"+b.skills.map(function(sk){return sk.name}).join(" · ")+"<br>"+b.passive+"</p>"+
+      "<p><b>血量约 "+bossCodexHp(k)+"</b> · "+b.skills.map(function(sk){return sk.name}).join(" · ")+"<br>"+b.passive+"</p>"+
       "<span class='see'>看大图模型</span>";
     d.appendChild(body);
     d.addEventListener("click",function(){ audio(); SND.click(); openFinalBoss(k); });
@@ -7915,6 +7953,14 @@ function renderFinalBosses(){
 }
 
 /* ---- 图鉴卡牌：稀有度/星级/卡面数值 ---- */
+function bossCodexHp(k){ /* 图鉴血量：按该关最后一波实战公式估算（一只耳固定 1500） */
+  if(k==="boss_oneear") return 1500;
+  var b=ENEMIES[k], map=MAPS[b.map], w=map.waves;
+  var lt=(typeof levelThreatOf==="function")?levelThreatOf(map):0;
+  var hp=(2050+w*410)*map.hp*1.32*(b.hpMul||0.88)*(1+lt*0.12);
+  if(typeof waveHpMul==="function") hp*=waveHpMul(b.map,w);
+  return Math.round(hp);
+}
 function tcgRarityCat(k){ var b=TOWERS[k], u=CAT_UNLOCK[k]||0;
   if(FUSIONS[k]||b.cost>=160||u>=24) return 5;
   if(b.cost>=115||u>=15) return 4;
@@ -7931,7 +7977,8 @@ function tcgFace(rarity,stats,locked,lockText){
   var stars=""; for(var i=1;i<=5;i++) stars+='<span class="'+(i<=rarity?"":"off")+'">★</span>';
   var d=document.createElement("div");
   d.innerHTML='<div class="tcg-stars">'+stars+'</div><span class="tcg-rarity">'+names[rarity]+'</span>'+
-    '<div class="tcg-stats">'+stats.map(function(x){return "<span>"+x+"</span>"}).join("")+"</div>"+
+    '<div class="tcg-stats">'+stats.map(function(x){
+      return '<span'+(/^(血|生命|耐久)/.test(x)?' class="tcg-hp"':"")+">"+x+"</span>"}).join("")+"</div>"+
     (locked?'<div class="tcg-lock">🔒 '+lockText+"</div>":"");
   return d;
 }
@@ -7964,7 +8011,7 @@ function renderMenu(){
     drawCat(c,104,108,168,k,1,1.4,0);
     d.appendChild(cv);
     tcgDecorate(d,tcgRarityCat(k),
-      ["攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","射程 "+b.range.toFixed(1),"费用 "+b.cost],
+      ["生命 ∞","攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","射程 "+b.range.toFixed(1)],
       !catUnlocked(k),catUnlockText(k));
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+b.role+"</span><p>"+b.desc+
@@ -7978,7 +8025,7 @@ function renderMenu(){
     var cv=miniCanvas(208,208), c=cv.getContext("2d");
     drawCat(c,104,110,172,k,1,1.4,0);
     d.appendChild(cv);
-    tcgDecorate(d,5,["攻 "+b.dmg,"速 "+b.rate.toFixed(1)+"/秒","射程 "+b.range.toFixed(1),"大招 "+b.cd+"秒"],false,"");
+    tcgDecorate(d,5,["生命 ∞","攻 "+b.dmg,"速 "+b.rate.toFixed(1)+"/秒","大招 "+b.cd+"秒"],false,"");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+escapeHtml(b.name)+'</h3><span class="role" style="background:'+b.color+'">'+b.title+"</span>"+
       '<p>'+b.quote+'</p><div class="skill-line"><b style="background:'+b.color+'">'+b.skill+"</b> "+b.skillDesc+"</div>"+
@@ -7995,7 +8042,7 @@ function renderMenu(){
     d.appendChild(cv);
     var unseen=highestCleared()<(ENEMY_UNLOCK[k]||1)-1;
     tcgDecorate(d,tcgRarityEnemy(k),
-      ["血 "+b.hp,"速 "+SPD(b.speed),"漏 -"+b.dmg+"♥","金币 "+b.gold],
+      ["血量 "+b.hp,"速 "+SPD(b.speed),"漏 -"+b.dmg+"♥","金币 "+b.gold],
       unseen,"第 "+ENEMY_UNLOCK[k]+" 关登场");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+b.role+"</span>"+
@@ -8016,14 +8063,14 @@ function renderMenu(){
     var cv=miniCanvas(250,250), c=cv.getContext("2d");
     drawEnemy(c,125,144,230,k,1.2,false,0,false,false);
     d.appendChild(cv);
-    tcgDecorate(d,5,["第 "+(b.map+1)+" 关","漏 -"+b.dmg+"♥","奖金 "+b.gold,"速 "+SPD(b.speed)],
+    tcgDecorate(d,5,["血量 "+bossCodexHp(k),"第 "+(b.map+1)+" 关","漏 -"+b.dmg+"♥","奖金 "+b.gold],
       highestCleared()<b.map,"通关第 "+b.map+" 关见");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+bossFullName(k)+'</h3><span class="where">第 '+(b.map+1)+" 关 · "+MAPS[b.map].name+" · "+b.role+"</span>"+
       '<div class="line"><b>技能</b> '+b.skill+"</div>"+
       '<div class="line"><b>被动</b> '+b.passive+"</div>"+
       '<div class="line counter">'+b.counter+"</div>"+
-      '<div class="line">漏掉扣 '+b.dmg+" 血 · 拍扁奖 "+b.gold+" 金币、全部技能冷却清零</div>";
+      '<div class="line"><b>血量</b> 约 '+bossCodexHp(k)+'（该关最后一波）· 漏掉扣 '+b.dmg+" 血 · 拍扁奖 "+b.gold+" 金币、全部技能冷却清零</div>";
     d.appendChild(rest); bcx.appendChild(d);
   });
   var er=$("enemyRow"); er.innerHTML="";
@@ -8043,7 +8090,7 @@ function renderMenu(){
     var cv=miniCanvas(240,208); drawCat(cv.getContext("2d"),112,108,168,k,3,1.4,0);
     cv.style.width="120px"; cv.style.height="104px";
     d.appendChild(cv);
-    tcgDecorate(d,5,["攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","射程 "+b.range.toFixed(1),"融合 "+FUSION_COST],false,"");
+    tcgDecorate(d,5,["生命 ∞","攻 "+Math.round(b.dmg*0.9),"速 "+(b.rate*0.95).toFixed(1)+"/秒","融合 "+FUSION_COST],false,"");
     var rest=document.createElement("div");
     rest.innerHTML="<h3>"+b.name+'</h3><span class="role" style="background:'+b.color+'">'+TOWERS[f.a].name+" + "+TOWERS[f.b].name+"</span><p>"+b.desc+"</p>"+
       '<div class="pass">'+domainBadge(k)+'</div><div class="price">满级相邻 · <span class="coin"></span> '+FUSION_COST+"</div>";
@@ -8453,6 +8500,8 @@ function statLine(type,level,branch,train){
   if(type==="archer") parts.push(level>=3&&branch?"<b>"+ARCHER_BRANCHES[branch].name+"</b>"
     :level>=2?"<b>一次两箭</b>":"<b>2 级两箭 · 满级选分支</b>");
   if(type==="hajimi") parts.push(level>=3&&branch?"<b>"+HAJIMI_BRANCHES[branch].name+"</b>":"<b>音波一片 · 卖萌定身 · 满级选分支</b>");
+  if(type==="glue") parts.push("<b>粘液叠 5 层 · 每层再慢 9%</b>");
+  if(type==="coldwind") parts.push("<b>寒风光环 · 圈内持续减速 "+Math.round((1-(0.74-(level-1)*0.06))*100)+"%</b>");
   parts.push(domainBadge(type)); if(TOWERS[type].water) parts.push("<b>只能放水格</b>");
   var wxn=weatherCatNote(type); if(wxn) parts.push("<b>天气</b> "+wxn);
   return parts.join(" · ");
@@ -8744,7 +8793,7 @@ function spawn(type,opts){
     dmg:b.dmg,summoned:!!opts.summoned,
     state:null,stateT:0,warnText:"",hidden:false,shield:0,enraged:false,castCount:0,
     skillT:0,skillT2:0,hasteUntil:-1,
-    slowUntil:-1,slowFactor:1,freezeUntil:-1,dotUntil:-1,dotDps:0,flash:0,
+    slowUntil:-1,slowFactor:1,freezeUntil:-1,dotUntil:-1,dotDps:0,flash:0,glueStacks:0,glueUntil:-1,
     wob:Math.random()*6.28,x:0,y:0,dx:0,dy:1};
   var NEW_SKILL_T={mouse:3.5,speedy:3,crow:4,tank:5,armor:6,flyer:3.5,pirate:5,foam:6,brick:6,crab:4.5,shieldbearer:5};
   if(NEW_SKILL_T[type]!==undefined) e.skillT=NEW_SKILL_T[type]+Math.random()*1.5;
@@ -8895,6 +8944,15 @@ function enemySpeedMul(e){
   if(G.time<(e.rushUntil||-1)) m*=(e.rushMul||1.25);                   /* 小兵技能加速 */
   if(e.hidden&&isBossType(e.type)) m*=0.85;
   var slow=e.slowFactor;
+  if(G.time<(e.glueUntil||-1)&&e.glueStacks>0)
+    slow*=Math.max(0.55,1-0.09*e.glueStacks);       /* 胶水猫粘液叠层：每层 -9%，5 层封顶 */
+  if(G.towers) G.towers.forEach(function(t){        /* 寒风猫光环：圈内持续减速，不用命中 */
+    if(t.type!=="coldwind"||t.grabbedBy) return;
+    var wr2=weatherCatRule("coldwind",curWeather());
+    var rr=(TOWERS.coldwind.range+LV_RANGE[t.level-1])*(wr2&&wr2.range?wr2.range:1)*TILE;
+    if(canHitDomain("coldwind",e)&&dist2(e.x,e.y,(t.x+0.5)*TILE,(t.y+0.5)*TILE)<=rr*rr)
+      slow*=0.74-(t.level-1)*0.06;
+  });
   if(e.state==="sprint") slow=1-(1-slow)*0.5;    /* 冲刺时减速减半 */
   if(e.state==="roll") slow=1-(1-slow)*0.45;     /* 滚动时毛线缠不太住 */
   if(e.state==="charge") slow=1-(1-slow)*0.2;    /* 铁头冲锋几乎拦不住 */
@@ -9386,7 +9444,7 @@ function tickNewEnemySkill(e,dt){
       G.parts.push({x:e.x,y:e.y+18,vx:0,vy:0,life:0.45,age:0,color:"#aab4c8",kind:"ring",r:2.0*TILE,rot:0});
     }
   }else if(type==="speedy"||type==="flyer"){
-    e.slowUntil=-1; e.slowFactor=1;
+    e.slowUntil=-1; e.slowFactor=1; e.glueStacks=0; e.glueUntil=-1;
     e.rushUntil=G.time+(type==="speedy"?1.2:1.4); e.rushMul=type==="speedy"?1.35:1.4;
     addFloat(e.x,e.y-56,type==="speedy"?"疾风甩尾！":"乘风滑翔！",type==="speedy"?"#e65d4f":"#3d7fc4",18);
     burst(e.x,e.y+14,"#bdeaff",8,"puff");
@@ -9829,7 +9887,7 @@ function fire(t,target){
     return;
   }
   var projType=FUSIONS[t.type]?FUSIONS[t.type].proj:t.type;
-  var spd={fish:430,grenade:360,yarn:520,sniper:1500,poison:470,frost:640,puffer:820,octocat:560,whale:400,hajimi:600,magnet:560,banker:620,kite:700,coral:520,rocket:380,medic:560}[projType]||760;
+  var spd={fish:430,grenade:360,yarn:520,sniper:1500,poison:470,frost:640,puffer:820,octocat:560,whale:400,hajimi:600,magnet:560,banker:620,kite:700,coral:520,rocket:380,medic:560,glue:600,coldwind:660}[projType]||760;
   G.projs.push({type:projType,fusion:FUSIONS[t.type]?t.type:null,x:tx+(t.type==="fish"?22:t.type==="paw"?20:18),y:ty-(t.type==="paw"?22:t.type==="sniper"?18:0),
     target:target,tx:target.x,ty:ecy(target)-6,speed:spd,
     dmg:s.dmg,splash:s.splash,slow:s.slow,slowDur:s.slowDur,crit:s.crit,critMul:s.critMul,
@@ -9869,6 +9927,12 @@ function applySlow(e,factor,dur){
   if(G.time>e.slowUntil) e.slowFactor=1;
   e.slowUntil=Math.max(e.slowUntil,G.time+dur);
   e.slowFactor=Math.min(e.slowFactor||1,factor);
+}
+function applyGlue(e,level){
+  if(G.time>(e.glueUntil||-1)) e.glueStacks=0;
+  e.glueStacks=Math.min(5,(e.glueStacks||0)+1);
+  e.glueUntil=G.time+2.4+(level-1)*0.4;
+  if(e.glueStacks>=3) addFloat(e.x,e.y-56,"粘住了 ×"+e.glueStacks,"#3f7d2c",18);
 }
 function hitProj(p){
   fxFlash(p.x,p.y,fxColor(p.type),p.splash?Math.min(110,p.splash*0.55):36);
@@ -10034,6 +10098,9 @@ function hitProj(p){
       }
     }
     else if(p.type==="medic"){ applySlow(e,p.slow,p.slowDur); burst(p.x,p.y,"#fff3df",7,"puff"); }
+    else if(p.type==="glue"){ applySlow(e,p.slow,p.slowDur); applyGlue(e,p.level||1);
+      burst(p.x,p.y,"#57a83d",8,"puff"); burst(p.x,p.y,"#c8e6a8",4,"spark"); }
+    else if(p.type==="coldwind"){ applySlow(e,p.slow,p.slowDur); burst(p.x,p.y,"#bdeaff",7,"spark"); }
     else if(p.type==="banker") burst(p.x,p.y,"#ffd166",7,"star");
     else if(p.type==="pudding") burst(p.x,p.y,"#ffd166",6,"spark");
     else if(p.type==="zhima") burst(p.x,p.y,"#c9ccd6",4,"spark");
@@ -10518,6 +10585,21 @@ function render(){
     c.strokeStyle="#ffffff"; c.lineWidth=4; c.stroke();
   }
 
+  /* 寒风猫光环圈：圈内老鼠持续减速 */
+  G.towers.forEach(function(t){
+    if(t.type!=="coldwind"||t.grabbedBy) return;
+    var wr3=weatherCatRule("coldwind",curWeather());
+    var rr3=(TOWERS.coldwind.range+LV_RANGE[t.level-1])*(wr3&&wr3.range?wr3.range:1)*TILE;
+    var cx3=(t.x+0.5)*TILE, cy3=(t.y+0.5)*TILE;
+    c.save();
+    c.beginPath(); c.arc(cx3,cy3,rr3,0,7);
+    c.fillStyle="rgba(124,199,232,.08)"; c.fill();
+    c.strokeStyle="rgba(90,169,201,.6)"; c.lineWidth=2.6;
+    c.setLineDash([8,10]); c.lineDashOffset=-G.time*26; c.stroke(); c.setLineDash([]);
+    for(var wi=0;wi<6;wi++){ var wa=G.time*0.9+wi/6*6.28;
+      circ(c,cx3+Math.cos(wa)*rr3,cy3+Math.sin(wa)*rr3,3.6,"rgba(189,234,255,.9)"); }
+    c.restore();
+  });
   /* 奶酪鼠回血光环 */
   G.enemies.forEach(function(e){
     if(e.type!=="cheese"||e.hp<=0) return;
@@ -10679,6 +10761,10 @@ function render(){
         c.fillStyle="#fff"; c.textAlign="center"; c.textBaseline="middle";
         c.fillText(label,e.x,ly+1);
         c.restore();
+      }
+      if(G.time<(e.glueUntil||-1)&&e.glueStacks>0&&!e.hidden){ /* 粘液层数小绿点 */
+        for(var gi=0;gi<e.glueStacks;gi++)
+          circ(c,e.x-(e.glueStacks-1)*7+gi*14,ecy(e)+size*0.34,4.6,"#57a83d");
       }
       if(e.ate&&!e.hidden){
         c.save();
@@ -11014,6 +11100,17 @@ function render(){
       c.strokeStyle="rgba(234,246,255,.9)"; c.lineWidth=2.2;
       c.beginPath(); c.arc(2,0,12,0,7); c.stroke();
       line(c,-4,-6,6,-6,"rgba(44,33,64,.5)",2); line(c,-2,1,9,1,"rgba(44,33,64,.4)",2);
+    }else if(p.type==="glue"){
+      circ(c,0,0,10,"rgba(140,210,90,.92)"); circ(c,-7,5,6,"rgba(87,168,61,.9)");
+      circ(c,7,-5,5,"rgba(200,230,168,.95)"); circ(c,-3,-4,2.6,"rgba(255,255,255,.8)");
+      c.strokeStyle="rgba(87,168,61,.7)"; c.lineWidth=2.4;
+      c.beginPath(); c.moveTo(-8,4); c.quadraticCurveTo(-20,8,-28,2); c.stroke();
+    }else if(p.type==="coldwind"){
+      var cwa=Math.atan2(p.ty-p.y,p.tx-p.x); c.rotate(cwa);
+      c.save(); c.shadowColor="#7cc7e8"; c.shadowBlur=10;
+      c.beginPath(); c.moveTo(18,0); c.lineTo(0,-6); c.lineTo(-14,-2); c.lineTo(-8,0);
+      c.lineTo(-14,2); c.lineTo(0,6); c.closePath(); c.fillStyle="#dff3fc"; c.fill(); c.restore();
+      circ(c,-16,-6,3,"#bdeaff"); circ(c,-20,4,2.4,"#eaf6fb");
     }else if(p.type==="naigai"){
       c.rotate(Math.sin(p.rot)*0.4);
       circ(c,0,2,13,"#e8c39a");
@@ -12796,7 +12893,7 @@ function setNameMode(mode,focus){
 /* ---------- 攻击特效层 ---------- */
 var FX_COLORS={paw:"#f6a94c",fish:"#ffb703",yarn:"#f28bb4",laser:"#b07fe8",sniper:"#ffd166",
   grenade:"#ffb703",poison:"#57c95c",frost:"#bdeaff",archer:"#bfe8c8",hajimi:"#f6a8c0",
-  puffer:"#7cc7e8",eel:"#cdbcf5",octocat:"#8a6fb8",whale:"#7cc7e8",magnet:"#f28b7a",banker:"#ffd166",kite:"#3fae8c",coral:"#f2604c",rocket:"#b07fe8",medic:"#f6a8c0",jotaro:"#8a6fe0",yukino:"#bdeaff",
+  puffer:"#7cc7e8",eel:"#cdbcf5",octocat:"#8a6fb8",whale:"#7cc7e8",magnet:"#f28b7a",banker:"#ffd166",kite:"#3fae8c",coral:"#f2604c",rocket:"#b07fe8",medic:"#f6a8c0",glue:"#57a83d",coldwind:"#7cc7e8",jotaro:"#8a6fe0",yukino:"#bdeaff",
   pudding:"#ffd166",zhima:"#c9ccd6",naigai:"#fff3df"};
 function fxColor(type){ return FX_COLORS[type]||"#ffe29a"; }
 function fxFlash(x,y,color,r){
